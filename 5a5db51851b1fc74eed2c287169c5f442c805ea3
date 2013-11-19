@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e08f1da_a4780bdc",
+        "filename": "chip/stm32/config_chip.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000122
+      },
+      "writtenOn": "2013-11-19T22:32:33Z",
+      "side": 1,
+      "message": "#undef CONFIG_UART_RX_DMA  ?",
+      "revId": "5a5db51851b1fc74eed2c287169c5f442c805ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
