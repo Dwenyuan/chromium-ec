@@ -144,6 +144,15 @@ static void battery_led(void)
 	if (!led_auto_control_is_enabled(EC_LED_ID_BATTERY_LED))
 		return;
 
+	/* If charging error, blink orange, 50% duty cycle,
+	 * 2 sec period.
+	 */
+	if (chstate == PWR_STATE_ERROR) {
+		set_color_battery_led((battery_ticks & 0x4) ?
+				      LED_ORANGE : LED_OFF);
+		return;
+	}
+
 	/* If Battery critical Low, blink orange, 50% duty cycle,
 	 * 2 sec period.
 	 */
