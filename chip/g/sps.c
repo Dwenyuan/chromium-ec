@@ -86,8 +86,6 @@ int sps_transmit(uint8_t *data, size_t data_size)
 	if (GREAD_FIELD_I(SPS, inst, ISTATE, TXFIFO_EMPTY))
 		tx_empty_count++; /* Inside packet this means underrun. */
 
-	sps_tx_fifo = (volatile uint32_t *)SPS_TX_FIFO_BASE_ADDR;
-
 	wptr = GREG32_I(SPS, inst, TXFIFO_WPTR);
 	rptr = GREG32_I(SPS, inst, TXFIFO_RPTR);
 	fifo_room = (rptr - wptr - 1) & SPS_FIFO_MASK;
@@ -99,37 +97,19 @@ int sps_transmit(uint8_t *data, size_t data_size)
 		bytes_sent = data_size;
 	}
 
-	sps_tx_fifo += (wptr & SPS_FIFO_MASK) / sizeof(*sps_tx_fifo);
+	sps_tx_fifo = (volatile uint32_t *)SPS_TX_FIFO_BASE_ADDR +
+		(wptr & SPS_FIFO_MASK) / sizeof(*sps_tx_fifo);
 
 	while (data_size) {
 
-		if ((wptr & 3) || (data_size < 4) || ((uintptr_t)data & 3)) {
-			/*
-			 * Either we have less then 4 bytes to send, or one of
-			 * the pointers is not 4 byte aligned. Need to go byte
-			 * by byte.
-			 */
-			uint32_t fifo_contents;
-			int bit_shift;
-
-			fifo_contents = *sps_tx_fifo;
+		if ((wptr & 3) ||
+		    (data_size < sizeof(*sps_tx_fifo)) ||
+		    ((uintptr_t)data & 3)) {
 			do {
-				/*
-				 * CR50 SPS controller does not allow byte
-				 * accesses for writes into the FIFO, so read
-				 * modify/write is requred. Tracked uder
-				 * http://b/20894727
-				 */
-				bit_shift = 8 * (wptr & 3);
-				fifo_contents &= ~(0xff << bit_shift);
-				fifo_contents |=
-					(((uint32_t)(*data++)) << bit_shift);
+				*((volatile uint8_t *)sps_tx_fifo + (wptr++ & 3)) = *data++;
 				data_size--;
-				wptr++;
-
 			} while (data_size && (wptr & 3));
 
-			*sps_tx_fifo++ = fifo_contents;
 		} else {
 			/*
 			 * Both fifo wptr and data are aligned and there is
