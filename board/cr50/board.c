@@ -229,6 +229,10 @@ static void device_powered_off(enum device_type device, int uart)
 
 	device_state_changed(device, DEVICE_STATE_OFF);
 
+	/* Disable RX and TX on the UART peripheral */
+	uartn_disable(uart);
+
+	/* Disconnect the TX pin from the UART peripheral */
 	uartn_tx_disconnect(uart);
 
 	gpio_enable_interrupt(device_states[device].detect_on);
@@ -286,6 +290,9 @@ BUILD_ASSERT(ARRAY_SIZE(device_states) == DEVICE_COUNT);
 static void device_powered_on(enum device_type device, int uart)
 {
 	device_state_changed(device, DEVICE_STATE_ON);
+
+	/* Enable RX and TX on the UART peripheral */
+	uartn_enable(uart);
 
 	if (!uartn_enabled(uart) &&
 	    device_get_state(DEVICE_SERVO) != DEVICE_STATE_ON)
