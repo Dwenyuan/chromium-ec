@@ -22,6 +22,30 @@
       "revId": "bd152e4915d37c599f8c6f4f272c2f01e84b78f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad125f45_7a808e1d",
+        "filename": "board/cr50/tpm2/post_reset.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000039
+      },
+      "writtenOn": "2016-11-28T18:46:02Z",
+      "side": 1,
+      "message": "it probably does, I just did not know it existed, let me fix this and check",
+      "parentUuid": "ad125f45_9acb620a",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 14
+      },
+      "revId": "bd152e4915d37c599f8c6f4f272c2f01e84b78f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
