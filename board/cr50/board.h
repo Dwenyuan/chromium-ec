@@ -133,6 +133,10 @@
 #define CONFIG_DCRYPTO
 #define CONFIG_UPTO_SHA512
 
+/* Need base32 encoding for RMA auth */
+#define CONFIG_BASE32
+#define CONFIG_RMA_AUTH
+
 #ifndef __ASSEMBLER__
 
 #include "gpio_signal.h"
