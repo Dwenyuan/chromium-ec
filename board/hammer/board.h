@@ -11,6 +11,14 @@
 /* TODO: Remove CONFIG_SYSTEM_UNLOCKED prior to building MP FW. */
 #define CONFIG_SYSTEM_UNLOCKED
 
+/*
+ * TODO(b:63378217): Disable this option prior to building MP FW, and enable
+ * CONFIG_FLASH_PROTECT_RO_MATCH_WP.
+ */
+#define CONFIG_FLASH_PSTATE
+/* Do not use a dedicated PSTATE bank */
+#undef CONFIG_FLASH_PSTATE_BANK
+
 /* 48 MHz SYSCLK clock frequency */
 #define CPU_CLOCK 48000000
 
@@ -21,7 +29,6 @@
 #undef _IMAGE_SIZE
 #undef CONFIG_ROLLBACK_OFF
 #undef CONFIG_ROLLBACK_SIZE
-#undef CONFIG_FLASH_PSTATE
 #undef CONFIG_FW_PSTATE_SIZE
 #undef CONFIG_FW_PSTATE_OFF
 #undef CONFIG_SHAREDLIB_SIZE
@@ -37,10 +44,6 @@
 #undef CONFIG_EC_WRITABLE_STORAGE_SIZE
 #undef CONFIG_WP_STORAGE_OFF
 #undef CONFIG_WP_STORAGE_SIZE
-
-#define CONFIG_FLASH_PSTATE
-/* Do not use a dedicated PSTATE bank */
-#undef CONFIG_FLASH_PSTATE_BANK
 
 #define CONFIG_SHAREDLIB_SIZE	0
 
