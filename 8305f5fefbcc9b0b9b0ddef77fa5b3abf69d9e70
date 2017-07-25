@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "34ff7777_406eb47b",
+        "filename": "board/cr50/wp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000187
+      },
+      "writtenOn": "2017-07-25T18:28:20Z",
+      "side": 1,
+      "message": "Then parse_bool() returns false, and we\u0027ll print an error that parameter 1 was invalid.",
+      "parentUuid": "e41adfbf_4d60ea93",
+      "range": {
+        "startLine": 97,
+        "startChar": 11,
+        "endLine": 97,
+        "endChar": 36
+      },
+      "revId": "8305f5fefbcc9b0b9b0ddef77fa5b3abf69d9e70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a601a42b_2eab6c13",
         "filename": "board/cr50/wp.c",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-07-21T03:53:44Z",
       "side": 1,
       "message": "I won\u0027t claim that I fully understand this logic, but if this is supposed to be called only once after ccd config is loaded, why not call this once  explicitly instead of making this a hook which would be always bypassed after the first invocation.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 9
+      },
+      "revId": "8305f5fefbcc9b0b9b0ddef77fa5b3abf69d9e70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7ef35e7_23078b49",
+        "filename": "board/cr50/wp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000187
+      },
+      "writtenOn": "2017-07-25T18:28:20Z",
+      "side": 1,
+      "message": "I suppose I could call this from board_init().",
+      "parentUuid": "a601a42b_2eab6c13",
       "range": {
         "startLine": 138,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "756de51b_c5b046af",
+        "filename": "board/cr50/wp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000187
+      },
+      "writtenOn": "2017-07-25T18:28:20Z",
+      "side": 1,
+      "message": "I copied it from the previous implementation.  I think the original idea was that if force\u003d0, value\u003ddon\u0027t care.",
+      "parentUuid": "60c9aa64_f182784a",
+      "range": {
+        "startLine": 169,
+        "startChar": 25,
+        "endLine": 169,
+        "endChar": 27
+      },
+      "revId": "8305f5fefbcc9b0b9b0ddef77fa5b3abf69d9e70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "71509f73_ced42630",
         "filename": "board/cr50/wp.c",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2017-07-21T03:53:44Z",
       "side": 1,
       "message": "this could be rewritten as\n\n\tif (physical_detect_press() !\u003d EC_SUCCESS) {\n#ifdef CONFIG_U2F\n\t\tpower_button_record();\n#endif\n        }",
+      "range": {
+        "startLine": 342,
+        "startChar": 0,
+        "endLine": 350,
+        "endChar": 0
+      },
+      "revId": "8305f5fefbcc9b0b9b0ddef77fa5b3abf69d9e70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b66dbf8b_922d3181",
+        "filename": "board/cr50/wp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1000187
+      },
+      "writtenOn": "2017-07-25T18:28:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71509f73_ced42630",
       "range": {
         "startLine": 342,
         "startChar": 0,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "ef144235_ccdc9d4a",
+        "filename": "board/cr50/wp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1000187
+      },
+      "writtenOn": "2017-07-25T18:28:20Z",
+      "side": 1,
+      "message": "Yes.  New vendor commands are coming in a subsequent CL.",
+      "parentUuid": "118c9e87_6e827fc1",
+      "range": {
+        "startLine": 406,
+        "startChar": 2,
+        "endLine": 406,
+        "endChar": 52
+      },
+      "revId": "8305f5fefbcc9b0b9b0ddef77fa5b3abf69d9e70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "30855195_52aa063b",
         "filename": "board/cr50/wp.c",
         "patchSetId": 3
@@ -128,6 +248,30 @@
       "writtenOn": "2017-07-21T03:53:44Z",
       "side": 1,
       "message": "let\u0027s not add dead code.",
+      "range": {
+        "startLine": 422,
+        "startChar": 0,
+        "endLine": 422,
+        "endChar": 5
+      },
+      "revId": "8305f5fefbcc9b0b9b0ddef77fa5b3abf69d9e70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79728add_c45be283",
+        "filename": "board/cr50/wp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1000187
+      },
+      "writtenOn": "2017-07-25T18:28:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30855195_52aa063b",
       "range": {
         "startLine": 422,
         "startChar": 0,
