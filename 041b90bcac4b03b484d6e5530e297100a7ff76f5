@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9a31e40_10c9ec0c",
+        "filename": "board/coral/gpio.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1123814
+      },
+      "writtenOn": "2017-08-15T17:47:32Z",
+      "side": 0,
+      "message": "I think this signal name should be kept as it matches what\u0027s on the schematic. Instead the USB1_ENABLE should be removed and then change const int usb_port_enable[CONFIG_USB_PORT_POWER_SMART_PORT_COUNT] \u003d {\n\tGPIO_USB1_ENABLE,\n};\nTo use EN_USB_A_5V",
+      "range": {
+        "startLine": 125,
+        "startChar": 5,
+        "endLine": 125,
+        "endChar": 16
+      },
+      "revId": "041b90bcac4b03b484d6e5530e297100a7ff76f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
