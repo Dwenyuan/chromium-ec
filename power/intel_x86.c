@@ -547,6 +547,7 @@ void power_chipset_handle_host_sleep_event(enum host_sleep_event state)
 		 */
 		s0ix_notify = S0IX_NOTIFY_SUSPEND;
 		lpc_s0ix_suspend_clear_masks();
+		power_set_active_wake_mask(POWER_S0ix);
 		power_signal_enable_interrupt(sleep_sig[SYS_SLEEP_S0IX]);
 	} else if (state == HOST_SLEEP_EVENT_S0IX_RESUME) {
 		/*

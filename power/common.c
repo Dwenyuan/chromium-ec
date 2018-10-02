@@ -230,7 +230,7 @@ enum power_state power_get_state(void)
   *
   * @param state New sleep state
   */
-static void power_set_active_wake_mask(enum power_state state)
+void power_set_active_wake_mask(enum power_state state)
 {
 	host_event_t wake_mask;
 
