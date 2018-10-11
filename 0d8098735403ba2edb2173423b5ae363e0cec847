@@ -16,6 +16,24 @@
       "revId": "0d8098735403ba2edb2173423b5ae363e0cec847",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bff914b4_1a0aaed2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-10-11T12:13:15Z",
+      "side": 1,
+      "message": "Or, do we have a bug specifically about external display?",
+      "parentUuid": "4aee4d50_6dd1357c",
+      "revId": "0d8098735403ba2edb2173423b5ae363e0cec847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
