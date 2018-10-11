@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4aee4d50_6dd1357c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-10-11T12:05:33Z",
+      "side": 1,
+      "message": "Maybe tap on a generic EC bug like b:80159522 ?",
+      "revId": "0d8098735403ba2edb2173423b5ae363e0cec847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
