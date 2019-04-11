@@ -1991,7 +1991,13 @@
 #undef CONFIG_HOSTCMD_AP_SET_SKUID
 
 /* Command to issue AP reset */
-#undef  CONFIG_HOSTCMD_AP_RESET
+#undef CONFIG_HOSTCMD_AP_RESET
+
+/* Flash commands over PD */
+#define CONFIG_HOSTCMD_USB_PD_FW_UPDATE
+
+/* Set entry in PD MCU's device rw_hash table */
+#define CONFIG_HOSTCMD_RW_HASH_PD
 
 /* List of host commands whose debug output will be suppressed */
 #undef CONFIG_SUPPRESSED_HOST_COMMANDS
