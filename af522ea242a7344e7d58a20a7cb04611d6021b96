@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bd0aeb5_425b27dc",
+        "filename": "util/ectool.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 5608,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2019-08-22T15:43:30Z",
+      "side": 1,
+      "message": "this is confusing. Can we write \"NORMAL\" of \"INVERTED\" instead of 0 and 1",
+      "range": {
+        "startLine": 5608,
+        "startChar": 3,
+        "endLine": 5608,
+        "endChar": 47
+      },
+      "revId": "af522ea242a7344e7d58a20a7cb04611d6021b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
