@@ -22,6 +22,30 @@
       "revId": "f01d57c703848a7b8d0df5aa671429d567baddec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfea445f_7789ff63",
+        "filename": "util/flash_ec",
+        "patchSetId": 1
+      },
+      "lineNbr": 1348,
+      "author": {
+        "id": 1283719
+      },
+      "writtenOn": "2019-08-22T22:51:26Z",
+      "side": 1,
+      "message": "Done.\n\nQuote from flash_ec output:\n...\nINFO: Verifying EC firmware image.\ncmp -n 524288 /Downloads/ec_firmware/hatch_12205.0.0/hatch/ec.bin /tmp/tmp.1Nvc99Ru6I.flash_ec.npcx_uut.170182/ec.read.bin\nINFO: Flashing done.\nINFO: Restoring servo settings...\n...",
+      "parentUuid": "a814c283_5f76fbc8",
+      "range": {
+        "startLine": 1348,
+        "startChar": 12,
+        "endLine": 1348,
+        "endChar": 13
+      },
+      "revId": "f01d57c703848a7b8d0df5aa671429d567baddec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
