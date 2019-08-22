@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a814c283_5f76fbc8",
+        "filename": "util/flash_ec",
+        "patchSetId": 1
+      },
+      "lineNbr": 1348,
+      "author": {
+        "id": 1000407
+      },
+      "writtenOn": "2019-08-22T22:05:44Z",
+      "side": 1,
+      "message": "Show the command with -n \"${IMG_SIZE}\"? It\u0027d be easily to reproduce it by typing the command with the same argument, in case of any failure.",
+      "range": {
+        "startLine": 1348,
+        "startChar": 12,
+        "endLine": 1348,
+        "endChar": 13
+      },
+      "revId": "f01d57c703848a7b8d0df5aa671429d567baddec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
