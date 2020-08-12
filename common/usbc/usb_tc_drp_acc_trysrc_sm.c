@@ -2198,6 +2198,13 @@ static void tc_attached_snk_run(const int port)
 			sink_power_sub_states(port);
 	}
 
+	if (TC_CHK_FLAG(port, TC_FLAGS_REQUEST_VC_SWAP_OFF)) {
+		CPRINTF("C%d: VCONN swap off requested\n", port);
+		CPRINTF("    tc_get_pd_enabled() = %d\n", tc_get_pd_enabled(port));
+		CPRINTF("    prl_is_running()    = %d\n", prl_is_running(port));
+		CPRINTF("    TC flags = 0x%08x\n", tc[port].flags);
+	}
+
 	/*
 	 * PD swap commands
 	 */
