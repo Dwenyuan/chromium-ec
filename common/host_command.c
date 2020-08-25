@@ -834,16 +834,18 @@ static int parse_params(char *s, uint8_t *params)
 static int command_host_command(int argc, char **argv)
 {
 	struct host_cmd_handler_args args;
-	char *cmd_params;
+	char *cmd_params, *response;
 	uint16_t res;
 	char *e;
 	int rv;
 
 	/* Use shared memory for command params space */
-	if (SHARED_MEM_ACQUIRE_CHECK(EC_PROTO2_MAX_PARAM_SIZE, &cmd_params)) {
+	if (SHARED_MEM_ACQUIRE_CHECK(EC_PROTO2_MAX_PARAM_SIZE * 2,
+				     &cmd_params)) {
 		ccputs("Can't acquire shared memory buffer.\n");
 		return EC_ERROR_UNKNOWN;
 	}
+	response = &cmd_params[EC_PROTO2_MAX_PARAM_SIZE];
 
 	/* Assume no version or params unless proven otherwise */
 	args.version = 0;
@@ -878,7 +880,7 @@ static int command_host_command(int argc, char **argv)
 		args.params_size = rv;
 	}
 
-	args.response = cmd_params;
+	args.response = response;
 	args.response_max = EC_PROTO2_MAX_PARAM_SIZE;
 	args.response_size = 0;
 
@@ -888,7 +890,7 @@ static int command_host_command(int argc, char **argv)
 		ccprintf("Command returned %d\n", res);
 	else if (args.response_size)
 		ccprintf("Response: %ph\n",
-			 HEX_BUF(cmd_params, args.response_size));
+			 HEX_BUF(response, args.response_size));
 	else
 		ccprintf("Command succeeded; no response.\n");
 
