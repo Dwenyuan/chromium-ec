@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "feaf68a5_782b68bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1265046
+      },
+      "writtenOn": "2020-09-01T10:32:12Z",
+      "side": 1,
+      "message": "Will octopus project adopt the pcb supplier field?",
+      "revId": "ab217a411a47465a7e999fae37bec7c7f2aea649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
