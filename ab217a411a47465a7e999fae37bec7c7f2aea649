@@ -16,6 +16,41 @@
       "revId": "ab217a411a47465a7e999fae37bec7c7f2aea649",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3781017_560e90b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1176029
+      },
+      "writtenOn": "2020-09-01T12:14:50Z",
+      "side": 1,
+      "message": "* No, would not leverage either fw_config or pcb supplier but will use SSFC.\n* The reason of cherry-picking fw_config and pcb supplier:\n    * ease the cherry-picking of ssfc\n    * need to keep the tag enum value consistent between octopus fw branch and ToT\n    * one reason is in the comment.",
+      "parentUuid": "feaf68a5_782b68bb",
+      "revId": "ab217a411a47465a7e999fae37bec7c7f2aea649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "321b344d_ae91388c",
+        "filename": "util/cbi-util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1176029
+      },
+      "writtenOn": "2020-09-01T12:14:50Z",
+      "side": 1,
+      "message": "If cherry-picking SSFC as enum value - 8 in order to keep consistent with ToT then the field_name here will be empty for index of 6 and 7.",
+      "revId": "ab217a411a47465a7e999fae37bec7c7f2aea649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
