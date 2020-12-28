@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e24dbbe_d02e2bcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115020
+      },
+      "writtenOn": "2020-12-28T22:49:05Z",
+      "side": 1,
+      "message": "Please use \"BRANCH\u003ddedede\" in future commit messages.\n\nI\u0027m approving this change; we have similar logic for waddledee.",
+      "revId": "db394ce90704e863cdab384e44b8c3474a001edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
