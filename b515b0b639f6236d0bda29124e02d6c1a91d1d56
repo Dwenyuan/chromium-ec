@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "993e4160_360c2c4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 73
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1287197
+      },
+      "writtenOn": "2021-02-25T17:36:30Z",
+      "side": 1,
+      "message": "Adding Aseda, Courageous Captain of the Common Code\n\nI\u0027m not sure about the approach of stubbing out the PPC versus setting up our EC configuration to be more flexible.  It does look like we track a ppc_cnt that we use to gate driver access to PPC functions so there\u0027s some ability to only have PPCs on your lower ports there.  But then we\u0027ll return EC_ERROR_INVAL for larger ports, which may create red herrings in calling code if they\u0027re checking returns. \n\nIt does seem like the functions actually performing actions here are only called in board code and not common code, correct?  And the board could be set up with \"if\" branches according to the port\u0027s HW.  I\u0027m not as sure how many other ppc functions are called outside of board code though. ",
+      "revId": "b515b0b639f6236d0bda29124e02d6c1a91d1d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
