@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e2fe68e_09d739a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411064
+      },
+      "writtenOn": "2021-03-19T10:18:01Z",
+      "side": 1,
+      "message": "Since all boards have the ADC .shift parameter configured as 0, I haven\u0027t added support for it.",
+      "revId": "ec437eb1b4c9cf28f6fea90f76a8dbb9502ba2c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
