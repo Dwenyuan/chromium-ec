@@ -16,6 +16,29 @@
       "message": "Thanks for adding the mul/div support.",
       "revId": "74dab0faf6a1fad41dc9b02e3b6ce019eb4cf401",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5f8c188_c878f9d9",
+        "filename": "zephyr/shim/src/adc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000407
+      },
+      "writtenOn": "2021-03-19T18:14:08Z",
+      "side": 1,
+      "message": "adc_raw_to_millivolts() will do:\n  raw * ref_mv * gain \u003e\u003e resolution\n\nDoing multiplication here has more risky to overflow. Moving it after adc_raw_to_millivolts() is more safe.",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 36
+      },
+      "revId": "74dab0faf6a1fad41dc9b02e3b6ce019eb4cf401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
