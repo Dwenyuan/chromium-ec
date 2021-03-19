@@ -39,6 +39,30 @@
       },
       "revId": "74dab0faf6a1fad41dc9b02e3b6ce019eb4cf401",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cbd650e_0ccd8a1b",
+        "filename": "zephyr/shim/src/adc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000407
+      },
+      "writtenOn": "2021-03-19T18:25:02Z",
+      "side": 1,
+      "message": "Doing it after adc_raw_to_millivolts() results less precision for some cases. I think it is a trade-off between avoiding overflow and precision. I\u0027d prefer the safer way.\n\nThis is a limitation coming from the Zephyr adc_raw_to_millivolt() call. We can\u0027t hack the (value \u003e\u003e resolution) operation.",
+      "parentUuid": "a5f8c188_c878f9d9",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 36
+      },
+      "revId": "74dab0faf6a1fad41dc9b02e3b6ce019eb4cf401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
