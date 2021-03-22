@@ -80,6 +80,30 @@
       },
       "revId": "74dab0faf6a1fad41dc9b02e3b6ce019eb4cf401",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daa1142b_db1ec45e",
+        "filename": "zephyr/shim/src/adc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1411064
+      },
+      "writtenOn": "2021-03-22T07:29:23Z",
+      "side": 1,
+      "message": "I placed the multiplication before adc_raw_to_millivolt for, as you said, the precision reason. Assuming 16-bits resolution, 5v ref, 10 gain - 2^16 * 5000 * 10, there is actually overflow, so I changed that. My original calculations did not take into account the higher resolution. Thanks for the comment.",
+      "parentUuid": "5cbd650e_0ccd8a1b",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 36
+      },
+      "revId": "74dab0faf6a1fad41dc9b02e3b6ce019eb4cf401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
