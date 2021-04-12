@@ -55,6 +55,7 @@ static const uint32_t busyloop_us[I2C_FREQ_COUNT] = {
 	[I2C_FREQ_400KHZ] = 40,  /* Enough for 2 bytes */
 	[I2C_FREQ_100KHZ] = 0,   /* No busy looping at 100kHz (bus is slow) */
 };
+uint32_t cr2_for_debugger;
 
 /**
  * Wait for ISR register to contain the specified mask.
@@ -70,10 +71,15 @@ static int wait_isr(int port, int mask)
 	do {
 		int isr = STM32_I2C_ISR(port);
 
+		if (cr2_for_debugger == 0x1233254)
+			return -1;
+
 		/* Check for errors */
 		if (isr & (STM32_I2C_ISR_ARLO | STM32_I2C_ISR_BERR |
-			STM32_I2C_ISR_NACK))
+			STM32_I2C_ISR_NACK)) {
+			while (1) {};
 			return EC_ERROR_UNKNOWN;
+		}
 
 		/* Check for desired mask */
 		if ((isr & mask) == mask)
@@ -504,6 +510,14 @@ int chip_i2c_xfer(const int port, const uint16_t addr_flags,
 			| (xfer_start ? STM32_I2C_CR2_START : 0);
 
 		for (i = 0; i < out_bytes; i++) {
+			cr2_for_debugger = STM32_I2C_CR2(port);
+			if ((addr_8bit == (I2C_STRIP_FLAGS(0x23) << 1)) && out_bytes > 1) {
+				if ((cr2_for_debugger & (((out_bytes & 0xFF) << 16) |
+				    STM32_I2C_CR2_AUTOEND | addr_8bit)) !=
+				    (((out_bytes & 0xFF) << 16) |
+				    STM32_I2C_CR2_AUTOEND | addr_8bit))
+				    	while (1) {};
+			}
 			rv = wait_isr(port, STM32_I2C_ISR_TXIS);
 			if (rv)
 				goto xfer_exit;
