@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "139c55ec_a11a8a2c",
+        "filename": "board/primus/gpio.inc",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1479762
+      },
+      "writtenOn": "2021-06-07T21:29:44Z",
+      "side": 0,
+      "message": "Those pins should be moved to the \"unused\" section",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 104
+      },
+      "revId": "734e66f93f4e6640bc2a66662812d83b54587784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
