@@ -22,6 +22,30 @@
       },
       "revId": "734e66f93f4e6640bc2a66662812d83b54587784",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07544b17_0aeed588",
+        "filename": "board/primus/gpio.inc",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1329118
+      },
+      "writtenOn": "2021-06-08T06:59:15Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "139c55ec_a11a8a2c",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 104
+      },
+      "revId": "734e66f93f4e6640bc2a66662812d83b54587784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
