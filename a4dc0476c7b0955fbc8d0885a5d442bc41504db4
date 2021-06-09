@@ -22,6 +22,30 @@
       },
       "revId": "a4dc0476c7b0955fbc8d0885a5d442bc41504db4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffb954da_09fdc5e5",
+        "filename": "board/primus/board.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1329118
+      },
+      "writtenOn": "2021-06-09T06:47:09Z",
+      "side": 0,
+      "message": "Yes, we don\u0027t have ALS sensor.",
+      "parentUuid": "bd9180e2_a885cf32",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 18
+      },
+      "revId": "a4dc0476c7b0955fbc8d0885a5d442bc41504db4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
