@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd9180e2_a885cf32",
+        "filename": "board/primus/board.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1190764
+      },
+      "writtenOn": "2021-06-09T06:41:05Z",
+      "side": 0,
+      "message": "this is not a motion sensor. it\u0027s a light sensor for automatically\nsetting the screen brightness. you won\u0027t use one?",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 18
+      },
+      "revId": "a4dc0476c7b0955fbc8d0885a5d442bc41504db4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
