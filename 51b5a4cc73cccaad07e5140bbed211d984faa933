@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71e6067f_0f77566d",
+        "filename": "zephyr/Kconfig.pd_console_cmd",
+        "patchSetId": 11
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1149894
+      },
+      "writtenOn": "2022-02-14T21:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0157ad61_8e37fe11",
+      "revId": "51b5a4cc73cccaad07e5140bbed211d984faa933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "912d7daf_48b73672",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-02-14T16:06:35Z",
       "side": 1,
       "message": "Move to top.",
+      "revId": "51b5a4cc73cccaad07e5140bbed211d984faa933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bfe4a35_5acdc729",
+        "filename": "zephyr/Kconfig.usbc",
+        "patchSetId": 11
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1149894
+      },
+      "writtenOn": "2022-02-14T21:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "912d7daf_48b73672",
       "revId": "51b5a4cc73cccaad07e5140bbed211d984faa933",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
