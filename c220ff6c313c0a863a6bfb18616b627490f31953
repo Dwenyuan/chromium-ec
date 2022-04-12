@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f494680_60974ec9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2022-04-12T16:51:31Z",
+      "side": 1,
+      "message": "There is no bug for this as we are in the early phases of enabling features I can make one for the follow on patches",
+      "parentUuid": "2d25949d_5776073e",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 8
+      },
+      "revId": "c220ff6c313c0a863a6bfb18616b627490f31953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9056d1aa_783d81f1",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-04-07T00:29:27Z",
       "side": 1,
       "message": "nit: pls update if you can see Retimers getting enumerated upon enabling power \u0026 reset lines",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 23
+      },
+      "revId": "c220ff6c313c0a863a6bfb18616b627490f31953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4b24c8f_b4bc4cc4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2022-04-12T16:51:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9056d1aa_783d81f1",
       "range": {
         "startLine": 14,
         "startChar": 5,
