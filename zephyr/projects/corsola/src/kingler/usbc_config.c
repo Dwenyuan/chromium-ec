@@ -16,6 +16,7 @@
 #include "driver/usb_mux/ps8743.h"
 #include "gpio/gpio_int.h"
 #include "hooks.h"
+#include "i2c.h"
 #include "timer.h"
 #include "usb_charge.h"
 #include "usb_mux.h"
@@ -391,4 +392,17 @@ __override int board_get_vbus_voltage(int port)
 		return 0;
 	}
 	return voltage;
+}
+
+__override int board_nx20p348x_init(int port)
+{
+	/* Shutdown LDO on nx20p3483 as not used to save power. */
+	int rv = i2c_write8(ppc_chips[port].i2c_port,
+			    ppc_chips[port].i2c_addr_flags,
+			    NX20P348X_DEVICE_CONTROL_REG,
+			    1 << NX20P348X_CTRL_LDO_SD);
+	if (rv) {
+		return rv;
+	}
+	return EC_SUCCESS;
 }
