@@ -34,6 +34,24 @@
       "parentUuid": "d12bcea4_41cae634",
       "revId": "63ec7c0882d47defb46d2d80933455ef948d62f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6f7fc1b_7afaa47c",
+        "filename": "zephyr/emul/emul_smart_battery.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1425418
+      },
+      "writtenOn": "2022-08-10T21:43:53Z",
+      "side": 0,
+      "message": "Nvm again.",
+      "parentUuid": "a78b1e86_d5c8a415",
+      "revId": "63ec7c0882d47defb46d2d80933455ef948d62f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
