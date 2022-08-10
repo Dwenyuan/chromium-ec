@@ -52,6 +52,24 @@
       "parentUuid": "a78b1e86_d5c8a415",
       "revId": "63ec7c0882d47defb46d2d80933455ef948d62f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9be241bf_663d22a2",
+        "filename": "zephyr/emul/emul_smart_battery.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1425418
+      },
+      "writtenOn": "2022-08-10T21:54:14Z",
+      "side": 0,
+      "message": "Okay now it\u0027s fixed 😊",
+      "parentUuid": "d6f7fc1b_7afaa47c",
+      "revId": "63ec7c0882d47defb46d2d80933455ef948d62f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
