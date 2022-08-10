@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d12bcea4_41cae634",
+        "filename": "zephyr/emul/emul_smart_battery.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1425418
+      },
+      "writtenOn": "2022-08-10T17:27:55Z",
+      "side": 0,
+      "message": "Hold off on +2ing this CL. This should be replaced by the same thing except using an instance number.",
+      "revId": "63ec7c0882d47defb46d2d80933455ef948d62f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
