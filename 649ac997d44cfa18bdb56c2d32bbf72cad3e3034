@@ -34,6 +34,24 @@
       "parentUuid": "c3c1de6f_c20ca71e",
       "revId": "649ac997d44cfa18bdb56c2d32bbf72cad3e3034",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "910661d2_6fb95d15",
+        "filename": "zephyr/include/emul/emul_isl923x.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1333748
+      },
+      "writtenOn": "2022-08-12T16:40:08Z",
+      "side": 1,
+      "message": "ACK, strange that ctrl-f didn\u0027t find that for me.",
+      "parentUuid": "de3c1b6e_ee01bf02",
+      "revId": "649ac997d44cfa18bdb56c2d32bbf72cad3e3034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
