@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3c1de6f_c20ca71e",
+        "filename": "zephyr/include/emul/emul_isl923x.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1333748
+      },
+      "writtenOn": "2022-08-12T16:21:22Z",
+      "side": 1,
+      "message": "I\u0027m only seeing this in the header and in the .c file, can it just go away or did we miss a reference?",
+      "revId": "649ac997d44cfa18bdb56c2d32bbf72cad3e3034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
