@@ -16,6 +16,24 @@
       "message": "I\u0027m only seeing this in the header and in the .c file, can it just go away or did we miss a reference?",
       "revId": "649ac997d44cfa18bdb56c2d32bbf72cad3e3034",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de3c1b6e_ee01bf02",
+        "filename": "zephyr/include/emul/emul_isl923x.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1425418
+      },
+      "writtenOn": "2022-08-12T16:28:47Z",
+      "side": 1,
+      "message": "We use it here:\nhttps://crrev.com/c/3821052/6/zephyr/test/drivers/default/src/isl923x.c#493\n\nStrictly speaking this isn\u0027t necessary and I could remove the function as part of this change and have the test just directly get the config since it\u0027ll be coerced to the correct type but I think we should move away from that pattern.\n\nLeaving unresolved for comment in case you\u0027d like me to remove it in favor of direct access.",
+      "parentUuid": "c3c1de6f_c20ca71e",
+      "revId": "649ac997d44cfa18bdb56c2d32bbf72cad3e3034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
