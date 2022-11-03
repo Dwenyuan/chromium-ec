@@ -16,6 +16,24 @@
       "message": "Note - I opened b:251812799 and assigned to Michal Barnas.  Can you check in with Michal to make sure you\u0027re not duplicating work?",
       "revId": "a2e81ac4c3910906a12488d2b8c52805c4d6f81c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfc2a787_be8e6236",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2022-11-03T18:42:28Z",
+      "side": 1,
+      "message": "Hey, thanks wasn\u0027t aware of that, was meaning to do this for a while and did not realize Michal was also on it, I\u0027ll check against what he has in flight, at first sight we did not duplicate much.",
+      "parentUuid": "d65742b3_2d409d96",
+      "revId": "a2e81ac4c3910906a12488d2b8c52805c4d6f81c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
