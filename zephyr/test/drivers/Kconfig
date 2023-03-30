@@ -231,4 +231,7 @@ config LINK_TEST_SUITE_LED_COMMON
 config LINK_TEST_SUITE_HOST_COMMAND_MEMORY_DUMP
 	bool "Link and test memory dump host commands tests"
 
+config LINK_TEST_SUITE_UPSTREAM_FUEL_GAUGE
+	bool "Link and test usage of upstream fuel-gauge API"
+
 source "Kconfig.zephyr"
