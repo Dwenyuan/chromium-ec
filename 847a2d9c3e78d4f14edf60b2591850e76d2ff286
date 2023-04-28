@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fc20136_0625d274",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2023-04-28T23:51:12Z",
+      "side": 1,
+      "message": "Replied by email.",
+      "parentUuid": "e140f9bb_1fe8427c",
+      "revId": "847a2d9c3e78d4f14edf60b2591850e76d2ff286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9add4537_51053526",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-04-28T02:25:43Z",
       "side": 1,
       "message": "What h/w support does charger_get_actual_current() expects from the platform?",
+      "range": {
+        "startLine": 174,
+        "startChar": 23,
+        "endLine": 174,
+        "endChar": 49
+      },
+      "revId": "847a2d9c3e78d4f14edf60b2591850e76d2ff286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "750ddbf0_6022d04b",
+        "filename": "common/charger.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2023-04-28T23:51:12Z",
+      "side": 1,
+      "message": "Replied by email.",
+      "parentUuid": "9add4537_51053526",
       "range": {
         "startLine": 174,
         "startChar": 23,
