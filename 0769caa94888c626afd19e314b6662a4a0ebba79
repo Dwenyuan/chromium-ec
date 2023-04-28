@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5f389b8_5d0ee0c7",
+        "filename": "common/usbc/dp_alt_mode.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2023-04-28T17:29:57Z",
+      "side": 1,
+      "message": "nit: \nmsg_type \u003d dp_sop_prime_needed(port) ? TCPCI_MSG_SOP_PRIME : TCPCI_MSG_SOP;\n\nvdo_count_ret \u003d\tsvdm_dp_config(port, vdm, msg_type);\nif (vdo_count_ret \u003d\u003d 0)\n\treturn MSG_SETUP_ERROR;\n*tx_type \u003d msg_type;",
+      "range": {
+        "startLine": 420,
+        "startChar": 0,
+        "endLine": 432,
+        "endChar": 3
+      },
+      "revId": "0769caa94888c626afd19e314b6662a4a0ebba79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
