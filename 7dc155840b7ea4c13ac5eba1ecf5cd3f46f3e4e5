@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29eb96e8_cffe1f72",
+        "filename": "common/charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2023-05-01T16:57:33Z",
+      "side": 1,
+      "message": "You can find some examples in the existing Zephyr tests of checking console command output. There\u0027s probably already a test for this command.",
+      "revId": "7dc155840b7ea4c13ac5eba1ecf5cd3f46f3e4e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
