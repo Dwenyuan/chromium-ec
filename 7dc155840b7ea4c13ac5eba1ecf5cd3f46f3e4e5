@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4061778_bc4989bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2023-05-02T17:01:16Z",
+      "side": 1,
+      "message": "The log says:\n```\nld.lld: error: No room left in the flash\n...\nERROR:root:The following boards failed to compile:\ndamu\nwillow\n```\nHowever, firmware_builder.py locally succeeds and make BOARD\u003dwillow also passes. So, I assume this error doesn\u0027t reproduce locally because of toolchain differences.",
+      "revId": "7dc155840b7ea4c13ac5eba1ecf5cd3f46f3e4e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29eb96e8_cffe1f72",
