@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5efa1bc0_0a2b91aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 35
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523797
+      },
+      "writtenOn": "2023-05-02T15:36:02Z",
+      "side": 1,
+      "message": "Reviewed for style; added Diana to comment on the PD logic",
+      "revId": "0769caa94888c626afd19e314b6662a4a0ebba79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f040f4d0_00591da5",
+        "filename": "common/usbc/dp_alt_mode.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1523797
+      },
+      "writtenOn": "2023-05-02T15:36:02Z",
+      "side": 1,
+      "message": "NIT - just do `return (get_usb_pd_ ... _REDRIVER_CABLE);` instead of an if statement here and in the below function.",
+      "range": {
+        "startLine": 151,
+        "startChar": 1,
+        "endLine": 155,
+        "endChar": 14
+      },
+      "revId": "0769caa94888c626afd19e314b6662a4a0ebba79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5f389b8_5d0ee0c7",
