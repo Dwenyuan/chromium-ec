@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bc34018_35ecbab3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2023-05-02T22:46:42Z",
+      "side": 1,
+      "message": "Looks like clang builds are failing for some boards because of flash space. Still can\u0027t reproduce locally.",
+      "revId": "25268fcdc3ced192efcebe8a99c56123578b086e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
