@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7633f416_bbe58dc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2023-05-03T21:03:16Z",
+      "side": 1,
+      "message": "Actually, this isn\u0027t very helpful because charge current and voltages can be also read from the battery. We need input current measurement.",
+      "revId": "7eba793d9f9d9eb1515076fc99883cfa7fbbcbea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
