@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc8735a9_666b445d",
+        "filename": "common/usbc/dp_alt_mode.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1523717
+      },
+      "writtenOn": "2023-05-10T11:41:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e5f389b8_5d0ee0c7",
+      "range": {
+        "startLine": 420,
+        "startChar": 0,
+        "endLine": 432,
+        "endChar": 3
+      },
+      "revId": "0769caa94888c626afd19e314b6662a4a0ebba79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1df3989_bc0e6375",
