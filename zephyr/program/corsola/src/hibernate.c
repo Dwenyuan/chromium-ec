@@ -18,5 +18,10 @@ __override void board_hibernate(void)
 
 __override void board_hibernate_late(void)
 {
+#ifdef CONFIG_BOARD_STARMIE
+	gpio_pin_set_dt(GPIO_DT_FROM_NODELABEL(en_pp5000_z2), 1);
+
+	udelay(30 * MSEC);
+#endif
 	gpio_pin_set_dt(GPIO_DT_FROM_NODELABEL(gpio_en_ulp), 1);
 }
