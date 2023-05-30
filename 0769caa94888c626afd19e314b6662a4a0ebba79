@@ -129,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d09b897c_54e3bb5b",
+        "filename": "common/usbc/dp_alt_mode.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1523717
+      },
+      "writtenOn": "2023-05-30T18:13:49Z",
+      "side": 1,
+      "message": "This change was done to fix compilation issue after my changes. Removing board specific changes and fixing this in different way using #ifdef compilation flag...",
+      "parentUuid": "c1df3989_bc0e6375",
+      "revId": "0769caa94888c626afd19e314b6662a4a0ebba79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16ef0dd5_f3d09410",
@@ -142,6 +160,24 @@
       "writtenOn": "2023-05-02T16:50:57Z",
       "side": 1,
       "message": "Why update this struct?  It\u0027s only used in TCPMv1 at this point since the TCPMv2 code now has modules set up to handle mode-specific things",
+      "revId": "0769caa94888c626afd19e314b6662a4a0ebba79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76314d4f_9570a782",
+        "filename": "include/usb_pd.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1523717
+      },
+      "writtenOn": "2023-05-30T18:13:49Z",
+      "side": 1,
+      "message": "This change was done to fix compilation issues. Removing this change and handled in different way using #ifdef...",
+      "parentUuid": "16ef0dd5_f3d09410",
       "revId": "0769caa94888c626afd19e314b6662a4a0ebba79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
