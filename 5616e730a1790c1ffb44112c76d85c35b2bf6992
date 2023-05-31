@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2db66cd2_0cf6029a",
+        "filename": "zephyr/test/drivers/ap_vdm_control/src/ap_vdm_control.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1523797
+      },
+      "writtenOn": "2023-05-31T20:08:23Z",
+      "side": 1,
+      "message": "Please be sure to run the presubmit checks before uploading; it will catch style issues like this trailing whitespace.",
+      "range": {
+        "startLine": 839,
+        "startChar": 28,
+        "endLine": 839,
+        "endChar": 30
+      },
+      "revId": "5616e730a1790c1ffb44112c76d85c35b2bf6992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
