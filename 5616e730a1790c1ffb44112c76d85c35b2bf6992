@@ -22,6 +22,30 @@
       },
       "revId": "5616e730a1790c1ffb44112c76d85c35b2bf6992",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de68b9f7_db28b063",
+        "filename": "zephyr/test/drivers/ap_vdm_control/src/ap_vdm_control.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1523717
+      },
+      "writtenOn": "2023-06-01T17:23:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2db66cd2_0cf6029a",
+      "range": {
+        "startLine": 839,
+        "startChar": 28,
+        "endLine": 839,
+        "endChar": 30
+      },
+      "revId": "5616e730a1790c1ffb44112c76d85c35b2bf6992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
