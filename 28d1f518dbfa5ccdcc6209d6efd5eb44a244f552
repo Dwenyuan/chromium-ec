@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73c44841_8a5e7a77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 42
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-06-15T17:53:44Z",
+      "side": 1,
+      "message": "I\u0027m pasting my comment from another CL somewhere in this series, since I haven\u0027t received a satisfactory response for it.\n\n```\nTable 5-5 doesn\u0027t show anything related to Cable entry, it\u0027s just \"Table 5-5: DP Capabilities (VDO in the Responder USB PD Discover Modes VDM)\"\n\nPerhaps you mean Figure 5-5?\n\nSection 4.11 doesn\u0027t talk about legacy cables. It just says that since legacy hosts don\u0027t support new DP messaging (to cables), Active cables should snoop the messages to SOP. Here is the text (emphasis mine):\n\n\"\nTo support operation from legacy DFP_Us that do not generate the DisplayPort Messages that are\ndefined in this section, an active cable shall snoop the USB PD DisplayPort Alt Mode Messages\nthat are transmitted from the DFP_U to the UFP_U (addressed to SOP), as follows:\n• If the active cable observes an Enter Mode Command request with the DP_SID addressed to\nSOP without having previously received an Enter Mode Command request addressed to SOP\u0027,\nthe active cable shall obey the Enter Mode Command request as if the request is addressed\nto SOP\u0027, but without responding (including not issuing a USB PD GoodCRC Message)\n• Active cable shall obey any Configure and Exit Mode Command requests that are addressed\nto SOP without having previously received similar requests addressed to SOP as if\nthey were addressed to SOP\u0027, but without responding (including not issuing a USB PD\nGoodCRC Message)\n• USB-C-to-USB-C active cable shall behave as if it has received an HPD high when the cable\nreceives a DisplayPort Configure Command\nA command that is addressed to SOP\u0027 shall take precedence over the same command addressed\nto SOP, regardless of the order in which the commands are received.\"\n\nThere is nothing about legacy (on non-legacy) active cables mentioned above. New active cables are supposed to snoop EnterMode and DisplayPort Configure commands.\n\nBesides the above, why do we need a new host command to surface cable information to the kernel? This is already being transmitted to the kernel connector class. See EC_CMD_TYPEC_DISCOVERY. Please use the existing interfaces which should surface all the necessary cable information.\n```\n\nThe TL;DR is that sending enter mode for DP 2.1 to active cables is optional. Newer active cables which support DP 2.1 will snoop the EnterMode command automatically.\n\nAll the rest of the cable detection code is already part of the SOP` discovery that the EC does right now.",
+      "revId": "28d1f518dbfa5ccdcc6209d6efd5eb44a244f552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
