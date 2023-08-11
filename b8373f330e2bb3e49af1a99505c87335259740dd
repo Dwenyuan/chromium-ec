@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b80b0772_89d00f23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 56
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2023-08-11T22:17:09Z",
+      "side": 1,
+      "message": "This looks pretty straightforward but needs some slight structural changes. I\u0027ll wait to pore over the new VDO contents until then.",
+      "revId": "b8373f330e2bb3e49af1a99505c87335259740dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da7a1242_9449b648",
+        "filename": "common/usbc/dp_alt_mode.c",
+        "patchSetId": 56
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2023-08-11T22:17:09Z",
+      "side": 1,
+      "message": "This should probably still check that the SOP\u0027 makes sense for the cable type, similar to `tbt_response_valid`.",
+      "revId": "b8373f330e2bb3e49af1a99505c87335259740dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f275b54c_a6a5da9c",
+        "filename": "common/usbc/dp_alt_mode.c",
+        "patchSetId": 56
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2023-08-11T22:17:09Z",
+      "side": 1,
+      "message": "Rather than reuse this state to send SOP\u0027 and SOP messages, this check should set the state to an SOP\u0027-specific state if SOP\u0027 is needed, similar to how `tbt_setup_next_vdm` works. The overall logic will be the same as it is now, but you\u0027ll be switching on state instead of checking what the next transmit type should be every time.\n\nNB: Please don\u0027t replicate the retry states that this module has for SOP and that TBT has for all traffic types. That \"feature\" is no longer needed and should be removed.",
+      "revId": "b8373f330e2bb3e49af1a99505c87335259740dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4896d38a_73627fb8",
+        "filename": "common/usbc/dp_alt_mode.c",
+        "patchSetId": 56
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2023-08-11T22:17:09Z",
+      "side": 1,
+      "message": "This is kind of a weird thing to do, especially considering that this is an overridable function. This file contains the only use of this function, and the overrides are generally boilerplate. I\u0027d just add this parameter to the prototype and to each implementation but only use it in this one.",
+      "revId": "b8373f330e2bb3e49af1a99505c87335259740dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c0ba0eb_1b88a223",
+        "filename": "common/usbc/dp_alt_mode.c",
+        "patchSetId": 56
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2023-08-11T22:17:09Z",
+      "side": 1,
+      "message": "If you get rid of the `#ifdef` for the parameter, the `IS_ENABLED` should be sufficient here.",
+      "revId": "b8373f330e2bb3e49af1a99505c87335259740dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
