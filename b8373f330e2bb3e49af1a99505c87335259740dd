@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c803ddd8_b45f4cc0",
+        "filename": "common/usbc/dp_alt_mode.c",
+        "patchSetId": 56
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2023-08-14T22:31:44Z",
+      "side": 1,
+      "message": "looking at the way this is done even now I don\u0027t think this retry needs to be reused. Can simply use DP_START to check if SOP\u0027 is needed then either send it to SP_ENTER_RETRY or to DP_ENTER_SOP_PRIME_ACKED if my understanding of this code is correct. This change will just require some flow change but should be pretty straightforward",
+      "parentUuid": "f275b54c_a6a5da9c",
+      "revId": "b8373f330e2bb3e49af1a99505c87335259740dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4896d38a_73627fb8",
         "filename": "common/usbc/dp_alt_mode.c",
         "patchSetId": 56
@@ -65,6 +83,24 @@
       "writtenOn": "2023-08-11T22:17:09Z",
       "side": 1,
       "message": "This is kind of a weird thing to do, especially considering that this is an overridable function. This file contains the only use of this function, and the overrides are generally boilerplate. I\u0027d just add this parameter to the prototype and to each implementation but only use it in this one.",
+      "revId": "b8373f330e2bb3e49af1a99505c87335259740dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9edb4db_314bdfbd",
+        "filename": "common/usbc/dp_alt_mode.c",
+        "patchSetId": 56
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2023-08-14T22:31:44Z",
+      "side": 1,
+      "message": "Attempted to make this standard and unfortunately in TCPMv1 it is passed in a supported_modes struct which is looking for int, uint32_t * as the parameters only. could change this to be a different function for DP2.1 but I\u0027m not sure I see a benefit in that either",
+      "parentUuid": "4896d38a_73627fb8",
       "revId": "b8373f330e2bb3e49af1a99505c87335259740dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
