@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0be0e352_66189317",
+        "filename": "common/usbc/dp_alt_mode.c",
+        "patchSetId": 56
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2023-08-15T16:28:53Z",
+      "side": 1,
+      "message": "Ack. I didn\u0027t mention the retry stuff because I thought you\u0027d need to change it. I just didn\u0027t want to imply that you should copy the TBT state machine warts and all.",
+      "parentUuid": "c803ddd8_b45f4cc0",
+      "revId": "b8373f330e2bb3e49af1a99505c87335259740dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4896d38a_73627fb8",
         "filename": "common/usbc/dp_alt_mode.c",
         "patchSetId": 56
