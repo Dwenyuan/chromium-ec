@@ -107,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f9b9c07_fbfb9b62",
+        "filename": "common/usbc/dp_alt_mode.c",
+        "patchSetId": 56
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2023-08-15T16:26:01Z",
+      "side": 1,
+      "message": "That\u0027s awkward. I created b:296066754 to track cleaning up this interface. Can you add something like this here and in the header file?\n```\n/* TODO(b/296066754): Provide a consistent interface to this function. */\n```",
+      "parentUuid": "a9edb4db_314bdfbd",
+      "revId": "b8373f330e2bb3e49af1a99505c87335259740dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c0ba0eb_1b88a223",
         "filename": "common/usbc/dp_alt_mode.c",
         "patchSetId": 56
