@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c11ea5c0_45c10d51",
+        "filename": "common/usbc/dp_alt_mode.c",
+        "patchSetId": 56
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1427817
+      },
+      "writtenOn": "2023-08-15T16:29:01Z",
+      "side": 1,
+      "message": "yup will add it in my next pass of the code. I was trying to think of ways to avoid this change but I haven\u0027t come up with any yet if I come up with something I\u0027ll do that if not I\u0027ll add the comment",
+      "parentUuid": "1f9b9c07_fbfb9b62",
+      "revId": "b8373f330e2bb3e49af1a99505c87335259740dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c0ba0eb_1b88a223",
         "filename": "common/usbc/dp_alt_mode.c",
         "patchSetId": 56
