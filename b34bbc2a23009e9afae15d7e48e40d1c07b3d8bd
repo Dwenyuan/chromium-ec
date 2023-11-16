@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ecf7b7c_3aeb7ff0",
+        "filename": "util/iteflash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2023-11-16T20:26:35Z",
+      "side": 1,
+      "message": "Does it compile if this is removed entirely? I don\u0027t think we need this forward declaration since all the callers are below its definition.",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 33
+      },
+      "revId": "b34bbc2a23009e9afae15d7e48e40d1c07b3d8bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
