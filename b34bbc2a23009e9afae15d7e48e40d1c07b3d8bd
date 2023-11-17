@@ -22,6 +22,30 @@
       },
       "revId": "b34bbc2a23009e9afae15d7e48e40d1c07b3d8bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b4d8d7c_7264814b",
+        "filename": "util/iteflash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2023-11-17T19:47:07Z",
+      "side": 1,
+      "message": "Actually, this change is not needed at all. I accidentally forgot to add `const` in the forward declaration in https://crrev.com/c/5038591, which changed the signature.",
+      "parentUuid": "0ecf7b7c_3aeb7ff0",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 33
+      },
+      "revId": "b34bbc2a23009e9afae15d7e48e40d1c07b3d8bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
