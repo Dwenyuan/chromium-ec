@@ -369,4 +369,14 @@ uint8_t pdc_power_mgmt_get_product_type(int port);
  */
 int pdc_power_mgmt_connector_reset(int port, enum connector_reset reset_type);
 
+/**
+ * @brief Enable/disable BBR retimer test mode
+ *
+ * @param port USB-C port number
+ * @param enable True to enter test mode, false to exit.
+ *
+ * @retval 0 on success, otherwise error code.
+ */
+int pdc_power_mgmt_set_bbr_cts(int port, bool enable);
+
 #endif /* __CROS_EC_PDC_POWER_MGMT_H */

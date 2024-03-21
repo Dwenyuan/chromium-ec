@@ -100,6 +100,8 @@ enum pdc_cmd_t {
 	CMD_PDC_CONNECTOR_RESET,
 	/** CMD_PDC_GET_IDENTITY_DISCOVERY */
 	CMD_PDC_GET_IDENTITY_DISCOVERY,
+	/** CMD_PDC_SET_BBR_CTS */
+	CMD_PDC_SET_BBR_CTS,
 
 	/** CMD_PDC_COUNT */
 	CMD_PDC_COUNT
@@ -265,6 +267,7 @@ static const char *const pdc_cmd_names[] = {
 	[CMD_PDC_GET_VDO] = "PDC_GET_VDO",
 	[CMD_PDC_CONNECTOR_RESET] = "PDC_CONNECTOR_RESET",
 	[CMD_PDC_GET_IDENTITY_DISCOVERY] = "PDC_GET_IDENTITY_DISCOVERY",
+	[CMD_PDC_SET_BBR_CTS] = "PDC_SET_BBR_CTS",
 };
 
 /**
@@ -482,6 +485,8 @@ struct pdc_port_t {
 	uint32_t vdo[VDO_NUM];
 	/** CONNECTOR_RESET temp variable used with CMD_PDC_CONNECTOR_RESET */
 	union connector_reset_t connector_reset;
+	/** CMD_SET_BBR_CTS temp variable to communicate the desired state */
+	bool bbr_cts_enable;
 	/** PD Port Partner discovery state: True if discovery is complete, else
 	 * false */
 	bool discovery_state;
@@ -1181,6 +1186,9 @@ static int send_pdc_cmd(struct pdc_port_t *port)
 	case CMD_PDC_GET_IDENTITY_DISCOVERY:
 		rv = pdc_get_identity_discovery(port->pdc,
 						&port->discovery_state);
+		break;
+	case CMD_PDC_SET_BBR_CTS:
+		rv = pdc_set_bbr_cts(port->pdc, port->bbr_cts_enable);
 		break;
 	default:
 		LOG_ERR("Invalid command: %d", port->cmd->cmd);
@@ -2438,4 +2446,17 @@ uint8_t pdc_power_mgmt_get_product_type(int port)
 	}
 
 	return ptype;
+}
+
+int pdc_power_mgmt_set_bbr_cts(int port, bool enable)
+{
+	/* Make sure port is in range and that an output buffer is provided */
+	if (!is_pdc_port_valid(port)) {
+		return -ERANGE;
+	}
+
+	pdc_data[port]->port.bbr_cts_enable = enable;
+
+	/* Block until command completes */
+	return public_api_block(port, CMD_PDC_SET_BBR_CTS);
 }

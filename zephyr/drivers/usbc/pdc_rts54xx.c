@@ -147,7 +147,7 @@ const struct smbus_cmd_t UCSI_READ_POWER_LEVEL = { 0x0E, 0x05, 0x1E };
 const struct smbus_cmd_t GET_IC_STATUS = { 0x3A, 0x03, 0x00 };
 const struct smbus_cmd_t SET_RETIMER_FW_UPDATE_MODE = { 0x20, 0x03, 0x00 };
 const struct smbus_cmd_t GET_CABLE_PROPERTY = { 0x0E, 0x02, 0x11 };
-
+const struct smbus_cmd_t SET_BBR_CTS = { 0x08, 0x03, 0x27 };
 /**
  * @brief PDC Command states
  */
@@ -273,6 +273,8 @@ enum cmd_t {
 	CMD_GET_VDO,
 	/** CMD_GET_IDENTITY_DISCOVERY */
 	CMD_GET_IDENTITY_DISCOVERY,
+	/** CMD_SET_BBR_CTS - used for retimer compliance testing */
+	CMD_SET_BBR_CTS,
 };
 
 /**
@@ -386,6 +388,7 @@ static const char *const cmd_names[] = {
 	[CMD_GET_CABLE_PROPERTY] = "GET_CABLE_PROPERTY",
 	[CMD_GET_VDO] = "GET VDO",
 	[CMD_GET_IDENTITY_DISCOVERY] = "CMD_GET_IDENTITY_DISCOVERY",
+	[CMD_SET_BBR_CTS] = "CMD_SET_BBR_CTS",
 };
 
 /**
@@ -2054,6 +2057,28 @@ static int rts54_get_vdo(const struct device *dev, union get_vdo_t vdo_req,
 				  (uint8_t *)vdo);
 }
 
+static int rts54_set_bbr_cts(const struct device *dev, bool enable)
+{
+	const struct pdc_config_t *cfg = dev->config;
+
+	struct pdc_data_t *data = dev->data;
+
+	if (get_state(data) != ST_IDLE) {
+		return -EBUSY;
+	}
+
+	uint8_t payload[] = {
+		SET_BBR_CTS.cmd,      SET_BBR_CTS.len,
+		SET_BBR_CTS.sub,      0x00, /* Port */
+		enable ? 0x01 : 0x00,
+	};
+
+	LOG_INF("C%d: SET_BBR_CTS = %d", cfg->connector_number, enable);
+
+	return rts54_post_command(dev, CMD_SET_BBR_CTS, payload,
+				  ARRAY_SIZE(payload), NULL);
+}
+
 static const struct pdc_driver_api_t pdc_driver_api = {
 	.is_init_done = rts54_is_init_done,
 	.get_ucsi_version = rts54_get_ucsi_version,
@@ -2082,6 +2107,7 @@ static const struct pdc_driver_api_t pdc_driver_api = {
 	.get_cable_property = rts54_get_cable_property,
 	.get_vdo = rts54_get_vdo,
 	.get_identity_discovery = rts54_get_identity_discovery,
+	.set_bbr_cts = rts54_set_bbr_cts,
 };
 
 static void pdc_interrupt_callback(const struct device *dev,

@@ -210,6 +210,35 @@ static int cmd_pdc_connector_reset(const struct shell *sh, size_t argc,
 	return rv;
 }
 
+static int cmd_pdc_set_bbr_cts(const struct shell *sh, size_t argc, char **argv)
+{
+	int rv;
+	uint8_t port;
+	bool enable;
+
+	/* Get PD port number */
+	rv = cmd_get_pd_port(sh, argv[1], &port);
+	if (rv)
+		return rv;
+
+	if (!strcmp(argv[2], "on")) {
+		enable = true;
+	} else if (!strcmp(argv[2], "off")) {
+		enable = false;
+	} else {
+		shell_error(sh, "Must be on/off");
+		return -EINVAL;
+	}
+
+	rv = pdc_power_mgmt_set_bbr_cts(port, enable);
+
+	if (rv) {
+		shell_error(sh, "SET_BBR_CTS failed on port %u (%d)", port, rv);
+	}
+
+	return rv;
+}
+
 SHELL_STATIC_SUBCMD_SET_CREATE(
 	sub_pdc_cmds,
 	SHELL_CMD_ARG(status, NULL,
@@ -240,6 +269,10 @@ SHELL_STATIC_SUBCMD_SET_CREATE(
 		      "Trigger hard or data reset\n"
 		      "Usage: pdc conn_reset  <port> [hard|data]",
 		      cmd_pdc_connector_reset, 3, 0),
+	SHELL_CMD_ARG(set_bbr_cts, NULL,
+		      "Enable/disable BBR compliance test mode\n"
+		      "Usage: pdc set_bbr_cts  <port> [on|off]",
+		      cmd_pdc_set_bbr_cts, 3, 0),
 	SHELL_SUBCMD_SET_END);
 
 SHELL_CMD_REGISTER(pdc, &sub_pdc_cmds, "PDC console commands", NULL);
