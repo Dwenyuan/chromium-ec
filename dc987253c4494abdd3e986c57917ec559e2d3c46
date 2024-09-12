@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00d6b537_48914b1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1352056
+      },
+      "writtenOn": "2024-09-12T04:30:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db63ae1c_674ad2b9",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 9
+      },
+      "revId": "dc987253c4494abdd3e986c57917ec559e2d3c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a433a639_fbb06407",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-11T20:06:40Z",
       "side": 1,
       "message": "is code 0x00 a non-event?\nif so, we should update `enum port_80_event`.\n\nalso, this logic is inconsistent with `printed++` above.",
+      "range": {
+        "startLine": 135,
+        "startChar": 7,
+        "endLine": 135,
+        "endChar": 8
+      },
+      "revId": "dc987253c4494abdd3e986c57917ec559e2d3c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c5b1e3b_5c47f741",
+        "filename": "common/port80.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1352056
+      },
+      "writtenOn": "2024-09-12T04:30:33Z",
+      "side": 1,
+      "message": "Correct, I updated patch and added more details in commit message.",
+      "parentUuid": "a433a639_fbb06407",
       "range": {
         "startLine": 135,
         "startChar": 7,
