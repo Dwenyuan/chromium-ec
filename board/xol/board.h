@@ -23,7 +23,16 @@
 #define CONFIG_CHIPSET_RESUME_INIT_HOOK
 
 #define CONFIG_MP2964
+<<<<<<< PATCH SET (63b985 Xol: Enable CONFIG_KEYBOARD_REFRESH_ROW3)
+<<<<<<< HEAD   (f321ae bujia: Remove powerindebug)
+#define CONFIG_FEATURE_FINCH
+=======
 #define CONFIG_KEYBOARD_STRAUSS
+#define CONFIG_KEYBOARD_REFRESH_ROW3
+>>>>>>> CHANGE (a920f0 Xol: Enable CONFIG_KEYBOARD_REFRESH_ROW3)
+=======
+#define CONFIG_KEYBOARD_STRAUSS
+>>>>>>> BASE      (bbbf47 Strauss: Rename config macros and APIs)
 
 #define CONFIG_CMD_ACCEL_INFO
 #define CONFIG_CMD_ACCELS
