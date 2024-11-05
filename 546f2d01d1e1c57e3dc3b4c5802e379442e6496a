@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb8d1385_869931b8",
+        "filename": "common/port80.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2024-11-05T23:26:12Z",
+      "side": 1,
+      "message": "nit: pls add comment why only 8 bit is considered",
+      "range": {
+        "startLine": 153,
+        "startChar": 11,
+        "endLine": 153,
+        "endChar": 15
+      },
+      "revId": "546f2d01d1e1c57e3dc3b4c5802e379442e6496a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
