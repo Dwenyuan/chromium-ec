@@ -22,6 +22,30 @@
       },
       "revId": "546f2d01d1e1c57e3dc3b4c5802e379442e6496a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69ad6094_e5a9d0e2",
+        "filename": "common/port80.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2024-12-06T16:50:12Z",
+      "side": 1,
+      "message": "I agree.  `display_7seg_write()` takes a 16-bit parameter.",
+      "parentUuid": "cb8d1385_869931b8",
+      "range": {
+        "startLine": 153,
+        "startChar": 11,
+        "endLine": 153,
+        "endChar": 15
+      },
+      "revId": "546f2d01d1e1c57e3dc3b4c5802e379442e6496a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
