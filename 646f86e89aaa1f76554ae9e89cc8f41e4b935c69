@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60cbca0d_ef36d2d4",
+        "filename": "zephyr/drivers/dsp_comms/service/dsp_service.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2025-05-02T16:43:17Z",
+      "side": 1,
+      "message": "Use `DT_PROP(node_id, prop)` to get a boolean\u0027s value.\n`DT_NODE_HAS_PROP()` will always return true for a boolean property.",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 58
+      },
+      "revId": "646f86e89aaa1f76554ae9e89cc8f41e4b935c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
