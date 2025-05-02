@@ -22,6 +22,70 @@
       },
       "revId": "646f86e89aaa1f76554ae9e89cc8f41e4b935c69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf1a86c3_a45b80c5",
+        "filename": "zephyr/dts/bindings/dsp_comms/cros,dsp_service.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2025-05-02T16:45:28Z",
+      "side": 1,
+      "message": "This naming is a little confusing.  How about `fw-config-runtime-control` or just `runtime-control`.",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 19
+      },
+      "revId": "646f86e89aaa1f76554ae9e89cc8f41e4b935c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8198b83f_ae77afa4",
+        "filename": "zephyr/dts/bindings/dsp_comms/cros,dsp_service.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2025-05-02T16:45:28Z",
+      "side": 1,
+      "message": "CBI",
+      "range": {
+        "startLine": 16,
+        "startChar": 53,
+        "endLine": 16,
+        "endChar": 56
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6da1fe39_c0218f45",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "zephyr/dts/bindings/dsp_comms/cros,dsp_service.yaml",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "      ISH with value ISH_DISABLED. This requires the CBI devicetree node to\n"
+            }
+          ]
+        }
+      ],
+      "revId": "646f86e89aaa1f76554ae9e89cc8f41e4b935c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
