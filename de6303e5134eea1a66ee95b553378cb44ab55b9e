@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06eaf578_e1df385b",
+        "filename": "zephyr/drivers/dsp_comms/service/dsp_service.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1333748
+      },
+      "writtenOn": "2025-05-06T16:37:51Z",
+      "side": 1,
+      "message": "No longer needed. I previously included gpio.h which defined DT_DRV_COMPAT in the header.",
+      "parentUuid": "8e35b5df_31d30bdc",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "de6303e5134eea1a66ee95b553378cb44ab55b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1cd9bc5_aba86b94",
@@ -108,6 +132,30 @@
       "writtenOn": "2025-04-30T15:45:35Z",
       "side": 1,
       "message": "Can you do a CBI lookup by the enum name?  Requiring a specific node name is fragile.  `cros_cbi_get_fw_config(ISH, \u0026value)`",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 80
+      },
+      "revId": "de6303e5134eea1a66ee95b553378cb44ab55b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0301753_7ead8e1c",
+        "filename": "zephyr/drivers/dsp_comms/service/include/cros/dsp/service/driver.hh",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1333748
+      },
+      "writtenOn": "2025-05-06T16:37:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82673e76_9882a448",
       "range": {
         "startLine": 76,
         "startChar": 0,

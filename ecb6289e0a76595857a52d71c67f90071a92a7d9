@@ -22,6 +22,30 @@
       },
       "revId": "ecb6289e0a76595857a52d71c67f90071a92a7d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d4199e9_6344ba2a",
+        "filename": "zephyr/drivers/dsp_comms/service/dsp_service.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1333748
+      },
+      "writtenOn": "2025-05-06T16:37:51Z",
+      "side": 1,
+      "message": "I seemed to have clobbered this in a different CL above and didn\u0027t build at this CL. Fixed.",
+      "parentUuid": "f02e03ab_f3a70ceb",
+      "range": {
+        "startLine": 279,
+        "startChar": 4,
+        "endLine": 279,
+        "endChar": 53
+      },
+      "revId": "ecb6289e0a76595857a52d71c67f90071a92a7d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
