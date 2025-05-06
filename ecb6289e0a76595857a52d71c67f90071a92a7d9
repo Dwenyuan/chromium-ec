@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f02e03ab_f3a70ceb",
+        "filename": "zephyr/drivers/dsp_comms/service/dsp_service.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2025-05-06T15:57:17Z",
+      "side": 1,
+      "message": "Did this compile?  `inst` isn\u0027t defined.  The DSP comms only supports instance 0, correct?\nThis should be `DT_INST_PROP(0, allow_runtime_disable)`",
+      "range": {
+        "startLine": 279,
+        "startChar": 4,
+        "endLine": 279,
+        "endChar": 53
+      },
+      "revId": "ecb6289e0a76595857a52d71c67f90071a92a7d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
