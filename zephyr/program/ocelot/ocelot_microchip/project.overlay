@@ -12,6 +12,11 @@
 #include "include/board.h"
 
 #include "gpio.dtsi"
+#include "i2c.dtsi"
+
+/* ocelot program DTS includes */
+
+#include "../i2c.dtsi"
 #include "../interrupts.dtsi"
 #include "../power_signals.dtsi"
 
