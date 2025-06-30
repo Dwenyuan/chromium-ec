@@ -335,6 +335,141 @@ int raa489000_debug_detach(int port)
 	return rv;
 }
 
+<<<<<<< PATCH SET (6d61310522ef934d78ab1e96c3388f73c6c74899 Meliks: PRS test)
+int raa489000_debug_prs(int port)
+{
+	int rv;
+
+	rv = tcpc_write(port, 0xc4, 0xb1);
+	if (rv) {
+		CPRINTS("c(%d): Failed to write 0xb1 to 0xc4 reg ", port);
+		return rv;
+	}
+
+	rv = tcpc_write(port, 0xc4, 0xb3);
+	if (rv) {
+		CPRINTS("c(%d): Failed to write 0xb3 to 0xc4 reg ", port);
+		return rv;
+	}
+
+	rv = tcpc_write(port, TCPC_REG_ROLE_CTRL, 0x45);
+	if (rv) {
+		CPRINTS("c(%d): Failed to write to role control reg ", port);
+		return rv;
+	}
+
+	return EC_SUCCESS;
+}
+
+static bool raa489000_tcpm_should_enter_bist_mode(int port, uint32_t *payload,
+						  int *head)
+{
+	uint32_t hdr = *head;
+	/*
+	 * Detect bist message here and enable bist mode.
+	 */
+	if ((PD_HEADER_EXT(hdr) == 0) && (PD_HEADER_CNT(hdr) > 0) &&
+	    (PD_HEADER_TYPE(hdr) == PD_DATA_BIST) &&
+	    (BIST_MODE(payload[0]) == BIST_TEST_DATA) &&
+	    (!raa489000_bist_mode[port]) && pd_vbus_valid_for_bist(port)) {
+		return true;
+	}
+
+	return false;
+}
+
+int raa489000_tcpm_get_message_raw(int port, uint32_t *payload, int *head)
+{
+	int ret = tcpci_tcpm_get_message_raw(port, payload, head);
+
+	if (ret != EC_SUCCESS)
+		return ret;
+
+	if (raa489000_tcpm_should_enter_bist_mode(port, payload, head)) {
+		raa489000_bist_mode[port] = true;
+		ret = tcpci_set_bist_test_mode(port, true);
+	}
+	return ret;
+}
+
+enum ec_error_list raa489000_set_bist_test_mode(const int port,
+						const bool enable)
+{
+	raa489000_bist_mode[port] = enable;
+
+	/*
+	 * If BIST test mode is being enabled, it will already have been enabled
+	 * in raa489000_tcpm_get_message_raw, so don't repeat that work here.
+	 */
+	if (!raa489000_bist_mode[port]) {
+		return tcpci_set_bist_test_mode(port, enable);
+	}
+	return EC_SUCCESS;
+}
+
+enum ec_error_list raa489000_get_bist_test_mode(const int port, bool *enable)
+{
+	*enable = raa489000_bist_mode[port];
+
+	return EC_SUCCESS;
+}
+
+||||||| BASE      (bd81b2cce3e623ca7a220ea68fb5f87ac4ba987e ocelot: enable ec ppm driver)
+static bool raa489000_tcpm_should_enter_bist_mode(int port, uint32_t *payload,
+						  int *head)
+{
+	uint32_t hdr = *head;
+	/*
+	 * Detect bist message here and enable bist mode.
+	 */
+	if ((PD_HEADER_EXT(hdr) == 0) && (PD_HEADER_CNT(hdr) > 0) &&
+	    (PD_HEADER_TYPE(hdr) == PD_DATA_BIST) &&
+	    (BIST_MODE(payload[0]) == BIST_TEST_DATA) &&
+	    (!raa489000_bist_mode[port]) && pd_vbus_valid_for_bist(port)) {
+		return true;
+	}
+
+	return false;
+}
+
+int raa489000_tcpm_get_message_raw(int port, uint32_t *payload, int *head)
+{
+	int ret = tcpci_tcpm_get_message_raw(port, payload, head);
+
+	if (ret != EC_SUCCESS)
+		return ret;
+
+	if (raa489000_tcpm_should_enter_bist_mode(port, payload, head)) {
+		raa489000_bist_mode[port] = true;
+		ret = tcpci_set_bist_test_mode(port, true);
+	}
+	return ret;
+}
+
+enum ec_error_list raa489000_set_bist_test_mode(const int port,
+						const bool enable)
+{
+	raa489000_bist_mode[port] = enable;
+
+	/*
+	 * If BIST test mode is being enabled, it will already have been enabled
+	 * in raa489000_tcpm_get_message_raw, so don't repeat that work here.
+	 */
+	if (!raa489000_bist_mode[port]) {
+		return tcpci_set_bist_test_mode(port, enable);
+	}
+	return EC_SUCCESS;
+}
+
+enum ec_error_list raa489000_get_bist_test_mode(const int port, bool *enable)
+{
+	*enable = raa489000_bist_mode[port];
+
+	return EC_SUCCESS;
+}
+
+=======
+>>>>>>> BASE      (38bcfc5bc04f255ef341f464a66948d5bc69a7e7 fpsensor: introduce fp_info_v3)
 /* RAA489000 is a TCPCI compatible port controller */
 const struct tcpm_drv raa489000_tcpm_drv = {
 	.init = &raa489000_init,
