@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a55b2e38_76a3a095",
+        "filename": "zephyr/program/brox/gpio.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1523797
+      },
+      "writtenOn": "2025-07-02T21:23:34Z",
+      "side": 1,
+      "message": "*cros-ec,hibernate-z5",
+      "range": {
+        "startLine": 153,
+        "startChar": 33,
+        "endLine": 153,
+        "endChar": 52
+      },
+      "revId": "f99a2c3095366dd9151c14468c7945126b4ca5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
