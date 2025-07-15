@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3539fa51_72829541",
+        "filename": "zephyr/program/brox/brtk/rtk_interrupts.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1523797
+      },
+      "writtenOn": "2025-07-15T00:49:37Z",
+      "side": 0,
+      "message": "Was this superfluous?",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 3
+      },
+      "revId": "9be77a73ed24e16d1a192bd02847802125a0e24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
