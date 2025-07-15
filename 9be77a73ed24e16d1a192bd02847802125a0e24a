@@ -22,6 +22,30 @@
       },
       "revId": "9be77a73ed24e16d1a192bd02847802125a0e24a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e19851d_16b6c410",
+        "filename": "zephyr/program/brox/brtk/rtk_interrupts.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2025-07-15T15:59:08Z",
+      "side": 0,
+      "message": "Yes.  `cros_system_it8xxx2_hibernate()` calls `board_hibernate_late()` before configuring the wake pins.  Because `board_hibernate_late()` never returns, the handling `hibernate-wake-pins` was dead code.\n\nThe `cros-ec,hibernate-z5` and `cros-ec,hibernate-wake-pins` drivers are now mutually exclusive, enforced through the Kconfig choice.",
+      "parentUuid": "3539fa51_72829541",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 3
+      },
+      "revId": "9be77a73ed24e16d1a192bd02847802125a0e24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
