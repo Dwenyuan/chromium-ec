@@ -554,8 +554,20 @@ static void print_current_state(struct pdc_data_t *data)
 		LOG_INF("ST%d: %s %s %d", cfg->connector_number,
 			state_names[st], cmd_names[data->cmd],
 			data->error_recovery_counter);
+<<<<<<< HEAD   (c89eca831fce85f5a5cb2caadc9bf8613247bfa5 padme: Modify Type-C disable function)
 	} else {
 		LOG_INF("ST%d: %s", cfg->connector_number,
+||||||| BASE   (a07635add050fc4dc3161d80d2d0fc9d5424c40b tps6699x: Print IDLE and TASK_WAIT states at debug level)
+	} else {
+		LOG_INF("RTK%d: %s", cfg->connector_number,
+=======
+	} else if (st == ST_DISABLE || st == ST_SUSPENDED || st == ST_INIT) {
+		LOG_INF("RTK%d: %s", cfg->connector_number,
+>>>>>>> CHANGE (cdf59a11c01ec932b6aec47c7a159b80f815f5bd rts545x: Print IDLE, PING_STATUS, and READ states at debug l)
+			state_names[get_state(data)]);
+	} else {
+		/* IDLE, PING_STATUS, READ */
+		LOG_DBG("RTK%d: %s", cfg->connector_number,
 			state_names[get_state(data)]);
 	}
 }
