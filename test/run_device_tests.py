@@ -780,6 +780,10 @@ class AllTests:
                 toggle_power=True,
             ),
             TestConfig(
+                test_name="flash_protection_rw",
+                imagetype_to_use=ImageType.RO,
+            ),
+            TestConfig(
                 test_name="flash_write_protect",
                 imagetype_to_use=ImageType.RO,
                 toggle_power=True,
