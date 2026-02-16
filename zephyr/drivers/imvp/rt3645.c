@@ -284,13 +284,22 @@ static void rt3645_initiate_update(const struct device *dev)
 	/* Reasonable delay for voltage to stabilize */
 	k_msleep(30);
 
+/*
+ * As mchp EC is not reading gpiostate correctly, assume that
+ * gpio is set and hence continue, without check
+ */
+#ifndef CONFIG_BOARD_OCELOTRVP_MCHP
 	if (gpio_pin_get_dt(&config->enable_gpio) == 1) {
+#endif
 		/* Start Updation */
 		if (!rt3645_update(rt3645_dev))
 			LOG_INF("IMVP Update Success! ");
 		else
 			LOG_ERR("IMVP update Failed! ");
+#ifndef CONFIG_BOARD_OCELOTRVP_MCHP
 	}
+#endif
+
 }
 
 #if defined(CONFIG_IMVP_FACTORY_UPDATE)
