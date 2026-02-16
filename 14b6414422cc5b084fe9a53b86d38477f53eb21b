@@ -62,6 +62,30 @@
       },
       "revId": "14b6414422cc5b084fe9a53b86d38477f53eb21b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b94dcca_3d602e16",
+        "filename": "zephyr/subsys/pd_controller/pdc_power_mgmt.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 5846,
+      "author": {
+        "id": 3773521
+      },
+      "writtenOn": "2026-02-16T09:47:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d28736a2_59d662f5",
+      "range": {
+        "startLine": 5846,
+        "startChar": 0,
+        "endLine": 5846,
+        "endChar": 72
+      },
+      "revId": "14b6414422cc5b084fe9a53b86d38477f53eb21b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
