@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ed2c768_3af3d035",
+        "filename": "zephyr/shim/src/led_driver/led.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1548775
+      },
+      "writtenOn": "2026-02-19T22:46:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24cb6ff6_3944f6e5",
+      "range": {
+        "startLine": 736,
+        "startChar": 4,
+        "endLine": 736,
+        "endChar": 5
+      },
+      "revId": "3826b80edcbb2e9ccb6622ab0a4aa13d443cca95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9d4373d_5cdb8e1e",
@@ -84,6 +108,30 @@
       "writtenOn": "2026-02-18T18:11:28Z",
       "side": 1,
       "message": "When the `led_auto_control` is disabled, the `led_execute_patterns` sets the `g_custom_patterns` to `NULL` (as the custom pattern is inactive). As a result, this falls back to the standard policy, instead of the custom pattern. It somehow passes as White is the `led_custom_before` default policy.\n\nBetter to explicit define a standard policy at the beginning. It uses a different color, OFF, i.e. `set_board_led_alt_policy(7)`. This step verifies it `OFF`.",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 4
+      },
+      "revId": "3826b80edcbb2e9ccb6622ab0a4aa13d443cca95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d69b5a76_bc8bb0de",
+        "filename": "zephyr/test/drivers/led_driver/src/led_custom.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1548775
+      },
+      "writtenOn": "2026-02-19T22:46:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9d4373d_5cdb8e1e",
       "range": {
         "startLine": 251,
         "startChar": 0,
