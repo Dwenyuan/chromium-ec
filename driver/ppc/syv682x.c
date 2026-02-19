@@ -135,6 +135,29 @@ static int syv682x_wait_for_ready(int port, int reg)
 static int write_reg(uint8_t port, int reg, int regval)
 {
 	int rv;
+	int val;
+
+	if (reg == SYV682X_CONTROL_1_REG) {
+		rv = read_reg(port, SYV682X_STATUS_REG, &val);
+		if (!rv)
+			CPRINTS("L-144 read_reg: port=%d reg=0x%02x val=0x%02x",
+				port, SYV682X_STATUS_REG, val);
+
+		rv = read_reg(port, SYV682X_CONTROL_1_REG, &val);
+		if (!rv)
+			CPRINTS("L-149 read_reg: port=%d reg=0x%02x val=0x%02x",
+				port, SYV682X_CONTROL_1_REG, val);
+
+		rv = read_reg(port, SYV682X_CONTROL_2_REG, &val);
+		if (!rv)
+			CPRINTS("L-154 read_reg: port=%d reg=0x%02x val=0x%02x",
+				port, SYV682X_CONTROL_2_REG, val);
+
+		rv = read_reg(port, SYV682X_CONTROL_3_REG, &val);
+		if (!rv)
+			CPRINTS("L-159 read_reg: port=%d reg=0x%02x val=0x%02x",
+				port, SYV682X_CONTROL_3_REG, val);
+	}
 
 	rv = syv682x_wait_for_ready(port, reg);
 	if (rv)
