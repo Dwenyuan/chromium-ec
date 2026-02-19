@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09271686_05fc25d9",
+        "filename": "zephyr/shim/src/led_driver/led.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1548775
+      },
+      "writtenOn": "2026-02-19T22:33:13Z",
+      "side": 1,
+      "message": "If auto was turned off and then on within 250ms, the `led_animation_worker` loop would terminate but the tick update would not recognize the flag as changed and so would not start it back up.\n\nIt\u0027s unlikely to come up in any manual tests using `ectool`, but I thought it would be safer to cover it.",
+      "parentUuid": "dac0dbd9_7acdf8dd",
+      "range": {
+        "startLine": 422,
+        "startChar": 2,
+        "endLine": 422,
+        "endChar": 47
+      },
+      "revId": "3826b80edcbb2e9ccb6622ab0a4aa13d443cca95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "24cb6ff6_3944f6e5",
         "filename": "zephyr/shim/src/led_driver/led.c",
         "patchSetId": 1
