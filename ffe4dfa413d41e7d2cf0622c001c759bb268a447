@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24287900_c6781488",
+        "filename": "util/run_device_tests_to_resultdb.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-02-19T17:51:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19e5aeee_15e3dd52",
+      "revId": "ffe4dfa413d41e7d2cf0622c001c759bb268a447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d70979fc_4dd55b53",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-02-19T05:27:32Z",
       "side": 1,
       "message": "nit, check that results are not empty.",
+      "revId": "ffe4dfa413d41e7d2cf0622c001c759bb268a447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48bcef59_85f3c9b3",
+        "filename": "util/run_device_tests_to_resultdb.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-02-19T17:51:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d70979fc_4dd55b53",
       "revId": "ffe4dfa413d41e7d2cf0622c001c759bb268a447",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
