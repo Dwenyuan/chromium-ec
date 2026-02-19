@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37d09308_26328cee",
+        "filename": "zephyr/shim/src/led_driver/led.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1000407
+      },
+      "writtenOn": "2026-02-19T23:43:10Z",
+      "side": 1,
+      "message": "Right, that makes more sense.",
+      "parentUuid": "09271686_05fc25d9",
+      "range": {
+        "startLine": 422,
+        "startChar": 2,
+        "endLine": 422,
+        "endChar": 47
+      },
+      "revId": "3826b80edcbb2e9ccb6622ab0a4aa13d443cca95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24cb6ff6_3944f6e5",
