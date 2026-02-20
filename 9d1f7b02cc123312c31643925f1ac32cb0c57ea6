@@ -16,6 +16,24 @@
       "message": "We don\u0027t use RTS5912 on atria, please consult latest AIC schematics",
       "revId": "9d1f7b02cc123312c31643925f1ac32cb0c57ea6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ea3be8f_0cdb9a67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-02-20T17:48:26Z",
+      "side": 1,
+      "message": "RTS5915 is a repackage of 5912 so these GPIOs are still the correct values. I can change the wording in the commit message to reflect that we are using 5915 but the macro values all say 5912",
+      "parentUuid": "87746f50_a18cb544",
+      "revId": "9d1f7b02cc123312c31643925f1ac32cb0c57ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
