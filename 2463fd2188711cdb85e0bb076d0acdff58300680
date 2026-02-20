@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d8d9135_ede0d63f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1453582
+      },
+      "writtenOn": "2026-02-20T20:43:53Z",
+      "side": 1,
+      "message": "Ok, was just concerned because the schematic for Atria AIC is not exactly the same as for Ocelot AIC. If the GPIO connections are all the same, then should be fine",
+      "revId": "2463fd2188711cdb85e0bb076d0acdff58300680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
