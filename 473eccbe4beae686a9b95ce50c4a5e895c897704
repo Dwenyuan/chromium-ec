@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2378145e_b51e80e1",
+        "filename": "zephyr/program/atria/src/rvp_usbc_runtime.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-02-20T15:47:24Z",
+      "side": 1,
+      "message": "Should this and the 3-PDC config just be part of `enum rvp_tcss_modules`? Would that also eliminate the need for type punning below?",
+      "revId": "473eccbe4beae686a9b95ce50c4a5e895c897704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf4b5b7e_a6315b9e",
+        "filename": "zephyr/program/atria/src/rvp_usbc_runtime.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-02-20T15:47:24Z",
+      "side": 1,
+      "message": "If you\u0027re going to `|` the bit values together, it seems like this should be an `int`.",
+      "revId": "473eccbe4beae686a9b95ce50c4a5e895c897704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eb8c8b0_bc5a3dd1",
+        "filename": "zephyr/program/atria/src/rvp_usbc_runtime.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-02-20T15:47:24Z",
+      "side": 1,
+      "message": "This cast strikes me as unnecessary, but if you change this field to an `int`, the point will be moot.",
+      "revId": "473eccbe4beae686a9b95ce50c4a5e895c897704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
