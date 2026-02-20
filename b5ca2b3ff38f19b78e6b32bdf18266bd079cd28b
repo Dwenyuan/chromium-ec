@@ -33,6 +33,24 @@
       "message": "atria",
       "revId": "b5ca2b3ff38f19b78e6b32bdf18266bd079cd28b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e8c65d6_5023782d",
+        "filename": "zephyr/program/atria/src/rvp_board_power.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-02-20T16:42:18Z",
+      "side": 1,
+      "message": "Dang I missed some ocelot stuff...would it be valuable to eventually make the rvp_board_power file common? seems like we just copy past the file every program",
+      "parentUuid": "3a96d9ce_0398cfe9",
+      "revId": "b5ca2b3ff38f19b78e6b32bdf18266bd079cd28b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
