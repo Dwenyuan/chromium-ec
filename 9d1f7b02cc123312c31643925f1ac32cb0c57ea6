@@ -34,6 +34,24 @@
       "parentUuid": "87746f50_a18cb544",
       "revId": "9d1f7b02cc123312c31643925f1ac32cb0c57ea6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f0c1fc7_090f92f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-02-20T18:28:01Z",
+      "side": 1,
+      "message": "Updated the commit message to reflect that the GPIOs say 5912 but in fact they are the same for 5915",
+      "parentUuid": "9ea3be8f_0cdb9a67",
+      "revId": "9d1f7b02cc123312c31643925f1ac32cb0c57ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
