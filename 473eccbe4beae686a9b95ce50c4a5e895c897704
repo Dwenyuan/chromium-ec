@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c38d97f_5db2bed5",
+        "filename": "zephyr/program/atria/src/rvp_usbc_runtime.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-02-20T16:46:38Z",
+      "side": 1,
+      "message": "Probably makes sense to just define them all in the enum and eliminate the ors. I\u0027m still working on this patch a little cause looks like the cases with only port 1 or only port 2 are not actually supported by the runtime usbc driver. The RVP board does support having a card in only 1 or 2 but with the driver not having that support yet should I remove them here?",
+      "parentUuid": "2378145e_b51e80e1",
+      "revId": "473eccbe4beae686a9b95ce50c4a5e895c897704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf4b5b7e_a6315b9e",
         "filename": "zephyr/program/atria/src/rvp_usbc_runtime.c",
         "patchSetId": 2
@@ -48,6 +66,24 @@
       "writtenOn": "2026-02-20T15:47:24Z",
       "side": 1,
       "message": "This cast strikes me as unnecessary, but if you change this field to an `int`, the point will be moot.",
+      "revId": "473eccbe4beae686a9b95ce50c4a5e895c897704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea63046e_95afbfc7",
+        "filename": "zephyr/program/atria/src/rvp_usbc_runtime.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-02-20T16:46:38Z",
+      "side": 1,
+      "message": "I was following the way it was done in Ocelot but I can see this not being needed.",
+      "parentUuid": "2eb8c8b0_bc5a3dd1",
       "revId": "473eccbe4beae686a9b95ce50c4a5e895c897704",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
