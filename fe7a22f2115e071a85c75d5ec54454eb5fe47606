@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dbcdad2_c5b79a74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-02-20T11:02:01Z",
+      "side": 1,
+      "message": "having a hard time wrapping my head around this, wouldn\u0027t this just narrow the race condition window? it\u0027s odd that this happens if the host commands are supposedly serialized",
+      "revId": "fe7a22f2115e071a85c75d5ec54454eb5fe47606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
