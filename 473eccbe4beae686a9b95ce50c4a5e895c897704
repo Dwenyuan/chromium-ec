@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "411f7629_6802de15",
+        "filename": "zephyr/program/atria/src/rvp_usbc_runtime.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-02-20T18:27:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c38d97f_5db2bed5",
+      "revId": "473eccbe4beae686a9b95ce50c4a5e895c897704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf4b5b7e_a6315b9e",
@@ -49,6 +67,24 @@
       "writtenOn": "2026-02-20T15:47:24Z",
       "side": 1,
       "message": "If you\u0027re going to `|` the bit values together, it seems like this should be an `int`.",
+      "revId": "473eccbe4beae686a9b95ce50c4a5e895c897704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ff91253_f0b1a355",
+        "filename": "zephyr/program/atria/src/rvp_usbc_runtime.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-02-20T18:27:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf4b5b7e_a6315b9e",
       "revId": "473eccbe4beae686a9b95ce50c4a5e895c897704",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -84,6 +120,24 @@
       "side": 1,
       "message": "I was following the way it was done in Ocelot but I can see this not being needed.",
       "parentUuid": "2eb8c8b0_bc5a3dd1",
+      "revId": "473eccbe4beae686a9b95ce50c4a5e895c897704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d5fdbb0_abf416af",
+        "filename": "zephyr/program/atria/src/rvp_usbc_runtime.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-02-20T18:27:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea63046e_95afbfc7",
       "revId": "473eccbe4beae686a9b95ce50c4a5e895c897704",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
