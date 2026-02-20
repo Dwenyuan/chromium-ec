@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81a8c226_9b5e3968",
+        "filename": "zephyr/program/atria/program.conf",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-02-20T15:32:41Z",
+      "side": 1,
+      "message": "Nit: space",
+      "revId": "b5ca2b3ff38f19b78e6b32bdf18266bd079cd28b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a96d9ce_0398cfe9",
+        "filename": "zephyr/program/atria/src/rvp_board_power.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-02-20T15:32:41Z",
+      "side": 1,
+      "message": "atria",
+      "revId": "b5ca2b3ff38f19b78e6b32bdf18266bd079cd28b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
