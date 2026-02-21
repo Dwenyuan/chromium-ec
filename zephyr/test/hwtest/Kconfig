@@ -5,6 +5,7 @@
 config HW_TEST_ABORT
 	bool "Abort test"
 	select ZTEST
+	select ZTEST_FATAL_HOOK
 	depends on PLATFORM_EC_PANIC
 	help
 	  The test verify if abort() call works correctly and validates panic
@@ -125,6 +126,7 @@ config HW_TEST_OTP_KEY
 config HW_TEST_NULL_POINTER
 	bool "null pointer test"
 	select ZTEST
+	select ZTEST_FATAL_HOOK
 	help
 	  The test verifies null pointer dereference crashes.
 
