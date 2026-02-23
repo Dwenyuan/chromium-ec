@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b13c6245_a6ff8668",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530527
+      },
+      "writtenOn": "2026-02-23T16:30:40Z",
+      "side": 1,
+      "message": "Remove the modification on `extra/um_ppm/Makefile` because it was removed in crrev.com/c/7535964.",
+      "revId": "a1420773c47a850eb332aac522c20c5ce165b6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
