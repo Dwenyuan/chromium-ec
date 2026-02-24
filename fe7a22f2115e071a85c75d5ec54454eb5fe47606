@@ -16,6 +16,24 @@
       "message": "having a hard time wrapping my head around this, wouldn\u0027t this just narrow the race condition window? it\u0027s odd that this happens if the host commands are supposedly serialized",
       "revId": "fe7a22f2115e071a85c75d5ec54454eb5fe47606",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18d83336_e09c35f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2026-02-24T00:01:10Z",
+      "side": 1,
+      "message": "The buffer overwrite occurs when write_count is modified after the first loop. This is a fix in depth. The more foundational fix is in https://chromium-review.googlesource.com/c/chromiumos/platform/ec/+/7594887.\n\n\u003e it\u0027s odd that this happens if the host commands are supposedly serialized\n\nIf the host command times out on the host side, the host may resend or send another command and hit this race condition.",
+      "parentUuid": "5dbcdad2_c5b79a74",
+      "revId": "fe7a22f2115e071a85c75d5ec54454eb5fe47606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
