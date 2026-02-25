@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5825040a_b79c2377",
+        "filename": "zephyr/drivers/fingerprint/Kconfig.egis",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-02-25T11:38:27Z",
+      "side": 1,
+      "message": "@fsammoura@google.com ping",
+      "parentUuid": "1b3ae6cd_234b5847",
+      "range": {
+        "startLine": 61,
+        "startChar": 26,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "revId": "d521ab3aa75239138dbfac7e5df88e4bb47df40b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e01a895_f62fb3fb",
         "filename": "zephyr/drivers/fingerprint/Kconfig.egis",
         "patchSetId": 7

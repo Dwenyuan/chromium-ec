@@ -83,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebdaf3be_f64dd5c5",
+        "filename": "zephyr/emul/Kconfig",
+        "patchSetId": 34
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-02-25T11:38:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d3d9932_650544cd",
+      "range": {
+        "startLine": 189,
+        "startChar": 59,
+        "endLine": 190,
+        "endChar": 7
+      },
+      "revId": "dd63997525c013c25ec002834f557414e3b2f9f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5c6aa1e_39b12f7f",
@@ -114,6 +138,24 @@
       "side": 1,
       "message": "Yes, removed",
       "parentUuid": "c5c6aa1e_39b12f7f",
+      "revId": "dd63997525c013c25ec002834f557414e3b2f9f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b86a268f_01acf490",
+        "filename": "zephyr/include/emul/emul_egis660.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-02-25T11:38:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7308cdb_8ffc8b95",
       "revId": "dd63997525c013c25ec002834f557414e3b2f9f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
