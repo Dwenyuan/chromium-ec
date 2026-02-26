@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e64b1825_0530effd",
+        "filename": "zephyr/dts/bindings/leds/cros-ec,led-policy.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1548775
+      },
+      "writtenOn": "2026-02-26T23:09:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3d9bc34_b27f0aea",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 23
+      },
+      "revId": "febaf7b5587cce6566ca1a1e07e3f8e6ddd35889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d551424e_83de3a70",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ffbc185_5d9a4e7b",
+        "filename": "zephyr/dts/bindings/leds/cros-ec,led-policy.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1548775
+      },
+      "writtenOn": "2026-02-26T23:09:42Z",
+      "side": 1,
+      "message": "Zephyr supports enumerated arrays. It\u0027ll check that each element is part of the enum.",
+      "parentUuid": "d551424e_83de3a70",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 35
+      },
+      "revId": "febaf7b5587cce6566ca1a1e07e3f8e6ddd35889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a6a5393_8f85d66e",
@@ -60,6 +108,30 @@
       "writtenOn": "2026-02-26T23:01:15Z",
       "side": 1,
       "message": "This field defaults to 0. The check should be `!\u003d 0` for the field not defined. Checking the bitmask doesn\u0027t really sounds.",
+      "range": {
+        "startLine": 524,
+        "startChar": 21,
+        "endLine": 524,
+        "endChar": 46
+      },
+      "revId": "febaf7b5587cce6566ca1a1e07e3f8e6ddd35889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1798b363_c7762d50",
+        "filename": "zephyr/shim/src/led_driver/led.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1548775
+      },
+      "writtenOn": "2026-02-26T23:09:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a6a5393_8f85d66e",
       "range": {
         "startLine": 524,
         "startChar": 21,
