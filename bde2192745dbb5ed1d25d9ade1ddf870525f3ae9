@@ -80,6 +80,30 @@
       },
       "revId": "bde2192745dbb5ed1d25d9ade1ddf870525f3ae9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa9429e5_3929ca2f",
+        "filename": "Makefile.toolchain",
+        "patchSetId": 6
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-02-26T17:44:30Z",
+      "side": 1,
+      "message": "Yes, exactly. We want to reduce the number of warnings we have to disable, especially globally.\n\nIf there are only a few warnings, it would be better to use the [`DISABLE_CLANG_WARNING`](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/platform/ec/include/compiler.h;l\u003d83-91;drc\u003dc7e2c8b1beb1ab71a7e020b244bf01c9a52aacbe) macro (with a `TODO(b/123`) comment) at the location of the warning so that we can at least prevent new warnings from being introduced.\n\n[Example](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/platform/ec/common/acpi.c;l\u003d142-149;drc\u003da49ef2e56a739bb8468a952bf44de71dc83ab9fb).",
+      "parentUuid": "8718341b_6dcc49fe",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 43
+      },
+      "revId": "bde2192745dbb5ed1d25d9ade1ddf870525f3ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
