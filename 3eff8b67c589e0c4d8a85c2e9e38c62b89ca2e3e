@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2cdf2f88_1a46677b",
+        "filename": "common/system.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2026-02-26T23:57:43Z",
+      "side": 1,
+      "message": "It should probably be size_t, but this is step beyond the scope of this CL. Arguably, keeping size signed and checking for size \u003c 0 may catch underflow bugs.",
+      "parentUuid": "97627cd6_d94b121e",
+      "range": {
+        "startLine": 371,
+        "startChar": 50,
+        "endLine": 371,
+        "endChar": 59
+      },
+      "revId": "3eff8b67c589e0c4d8a85c2e9e38c62b89ca2e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa7d1062_d0a5b854",
         "filename": "common/system.c",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2026-02-26T23:38:30Z",
       "side": 1,
       "message": "same question about this field, I don\u0027t see a reason for having it signed...",
+      "range": {
+        "startLine": 983,
+        "startChar": 14,
+        "endLine": 983,
+        "endChar": 25
+      },
+      "revId": "3eff8b67c589e0c4d8a85c2e9e38c62b89ca2e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac45bf6c_908f5545",
+        "filename": "common/system.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2026-02-26T23:57:43Z",
+      "side": 1,
+      "message": "This part of jump_data struct cannot be changed, it must stay 32 bits forever. Realistically, this value will never grow beyond 256. Technically it could be changed to uint32_t, but keeping it an int and chekcing for \u003c 0 catches underflow bugs.",
+      "parentUuid": "aa7d1062_d0a5b854",
       "range": {
         "startLine": 983,
         "startChar": 14,
