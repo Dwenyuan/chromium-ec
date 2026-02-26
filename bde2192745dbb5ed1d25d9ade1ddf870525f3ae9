@@ -56,6 +56,30 @@
       },
       "revId": "bde2192745dbb5ed1d25d9ade1ddf870525f3ae9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8718341b_6dcc49fe",
+        "filename": "Makefile.toolchain",
+        "patchSetId": 6
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1530527
+      },
+      "writtenOn": "2026-02-26T00:59:29Z",
+      "side": 1,
+      "message": "Do you mean adding a TODO for removing `-Wno-deprecated-declarations`?",
+      "parentUuid": "4fed451a_14f1fe3c",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 43
+      },
+      "revId": "bde2192745dbb5ed1d25d9ade1ddf870525f3ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
