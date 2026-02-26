@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "783249e4_43d9b853",
+        "filename": "zephyr/drivers/fingerprint/Kconfig.egis",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-02-26T20:37:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5825040a_b79c2377",
+      "range": {
+        "startLine": 61,
+        "startChar": 26,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "revId": "d521ab3aa75239138dbfac7e5df88e4bb47df40b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e01a895_f62fb3fb",
