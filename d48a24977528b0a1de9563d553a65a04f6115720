@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf2b5d56_5887eb49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520718
+      },
+      "writtenOn": "2026-02-27T10:37:17Z",
+      "side": 1,
+      "message": "Same as in above CL, can I ask to CP this change to firmware-servo-12768.B-master branch?",
+      "revId": "d48a24977528b0a1de9563d553a65a04f6115720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
