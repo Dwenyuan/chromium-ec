@@ -93,6 +93,29 @@
       },
       "revId": "3eff8b67c589e0c4d8a85c2e9e38c62b89ca2e3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5de211a9_2fb43f50",
+        "filename": "common/system.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-02-27T10:31:02Z",
+      "side": 1,
+      "message": "the goto inside the else looks a bit odd, how about\n\n```\n...\n                jdata-\u003emagic \u003d 0;\n                return 0;\n        }\n\nclear_jump_data:\n        memset_(jdata, ...)\n}\n````",
+      "range": {
+        "startLine": 1026,
+        "startChar": 0,
+        "endLine": 1030,
+        "endChar": 2
+      },
+      "revId": "3eff8b67c589e0c4d8a85c2e9e38c62b89ca2e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
