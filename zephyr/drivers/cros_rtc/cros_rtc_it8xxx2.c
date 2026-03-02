@@ -16,7 +16,7 @@
 #include <drivers/cros_rtc.h>
 #include <soc.h>
 
-LOG_MODULE_REGISTER(cros_rtc, LOG_LEVEL_ERR);
+LOG_MODULE_REGISTER(cros_rtc, LOG_LEVEL_DBG);
 
 struct cros_rtc_ite_config {
 	mm_reg_t reg_ec2i;
@@ -247,6 +247,8 @@ static void rtc_it8xxx2_isr(const void *arg)
 	uint8_t ctlregc = rtc_ec2i_ite_read(dev, RTC_CTLREGC);
 
 	if (ctlregc & RTC_CTLREGC_A1IF) {
+		ECREG(0xf01602) |= BIT(2);
+		ECREG(0xf01602) &= ~BIT(2);
 		LOG_DBG("Alarm1 %s", __func__);
 		/* Call callback function */
 		if (data->alarm_callback) {
@@ -461,6 +463,8 @@ static int cros_rtc_it8xxx2_set_alarm(const struct device *dev,
 	/* Configure RTC control register B */
 	rtc_ec2i_ite_write(dev, RTC_CTLREGB, ctlregb);
 
+	ECREG(0xf01602) |= BIT(2);
+	ECREG(0xf01602) &= ~BIT(2);
 	k_sem_give(&data->sem);
 
 	return 0;
@@ -538,6 +542,17 @@ static int cros_rtc_it8xxx2_init(const struct device *dev)
 
 	/* Initialize mutex for RTC */
 	k_sem_init(&data->sem, 1, 1);
+
+	/* Trim IC */
+	ECREG(0xF019E0) = 0xF0;
+	ECREG(0xF019E0) = 0x0F;
+	ECREG(0xF019E0) = 0xCC;
+	ECREG(0xF019E0) = 0x33;
+	ECREG(0xF019E0) = 0xAA;
+	ECREG(0xF019E0) = 0x55;
+	ECREG(0xF019E0) = 0x12;
+	ECREG(0xF019E0) = 0x85;
+	ECREG(0xF01992) = 0x48;
 
 	return 0;
 }
