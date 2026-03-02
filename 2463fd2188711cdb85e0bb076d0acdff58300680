@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d136f7a_1dbf59b9",
+        "filename": "zephyr/program/atria/atriarvp-rtk/gpio.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-03-02T21:40:04Z",
+      "side": 1,
+      "message": "Oh, you\u0027re right. The 1.8 doesn\u0027t match the schematic, though.",
+      "parentUuid": "b3e73892_828ace8a",
+      "revId": "2463fd2188711cdb85e0bb076d0acdff58300680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba0871c2_deb3b690",
         "filename": "zephyr/program/atria/atriarvp-rtk/gpio.dtsi",
         "patchSetId": 2
@@ -108,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31420dae_e5d17921",
+        "filename": "zephyr/program/atria/atriarvp-rtk/gpio.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-03-02T21:40:04Z",
+      "side": 1,
+      "message": "I can\u0027t immediately see that it does in the rts5912 driver. In the general case, I see other drivers where it looks like it does matter. Looking at other projects, they set this flag on inputs, and I see that you did it here on `gpio_ec_wp_odl`. I\u0027d guess it\u0027s best to set it consistently.",
+      "parentUuid": "7a957413_5e6ffde7",
+      "revId": "2463fd2188711cdb85e0bb076d0acdff58300680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d805454d_01caaa89",
         "filename": "zephyr/program/atria/atriarvp-rtk/gpio.dtsi",
         "patchSetId": 2
@@ -137,6 +173,24 @@
       "side": 1,
       "message": "I ordered by gpio number to be easier to correlate to the Schematics",
       "parentUuid": "d805454d_01caaa89",
+      "revId": "2463fd2188711cdb85e0bb076d0acdff58300680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55732856_dc05f924",
+        "filename": "zephyr/program/atria/atriarvp-rtk/gpio.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-03-02T21:40:04Z",
+      "side": 1,
+      "message": "Acknowledged. Unfortunately, the pins on the schematic are mostly out of numerical order 😞",
+      "parentUuid": "85b693cc_4c9b941f",
       "revId": "2463fd2188711cdb85e0bb076d0acdff58300680",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
