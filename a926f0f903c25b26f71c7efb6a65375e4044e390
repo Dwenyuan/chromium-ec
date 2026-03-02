@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a3f52fb_f95181be",
+        "filename": "zephyr/subsys/fingerprint/alg/elan_elan80series_bio_alg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-03-02T16:13:24Z",
+      "side": 1,
+      "message": "Can we use the `template_update` argument here?",
+      "revId": "a926f0f903c25b26f71c7efb6a65375e4044e390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
