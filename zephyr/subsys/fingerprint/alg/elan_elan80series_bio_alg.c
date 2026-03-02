@@ -64,12 +64,14 @@ elan_elan80series_enroll_finish(const struct fingerprint_algorithm *const alg,
 static int
 elan_elan80series_match(const struct fingerprint_algorithm *const alg,
 			void *templ, uint32_t templ_count,
-			const uint8_t *const image, int32_t *match_index,
-			uint32_t *update_bitmap)
+			const uint8_t *const image, bool template_update,
+			int32_t *match_index, uint32_t *update_bitmap)
 {
 	if (!IS_ENABLED(CONFIG_HAVE_ELAN80SERIES_PRIVATE_ALGORITHM)) {
 		return -ENOTSUP;
 	}
+
+	/* TODO(b/489033336): Use template_update parameter. */
 
 	int res = elan_match(templ, templ_count, (uint8_t *)image, match_index,
 			     update_bitmap);
