@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4616c6c_fb3a56d1",
+        "filename": "zephyr/program/atria/atriarvp-rtk/gpio.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-02T21:44:09Z",
+      "side": 1,
+      "message": "I\u0027ll look into it further I thought the WP signal was a 1.8 coming from the H1 and hence the configuration but I could definitely be wrong on that since it does say 3.3 on the schematic",
+      "parentUuid": "6d136f7a_1dbf59b9",
+      "revId": "2463fd2188711cdb85e0bb076d0acdff58300680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba0871c2_deb3b690",
         "filename": "zephyr/program/atria/atriarvp-rtk/gpio.dtsi",
         "patchSetId": 2
@@ -138,6 +156,24 @@
       "side": 1,
       "message": "I can\u0027t immediately see that it does in the rts5912 driver. In the general case, I see other drivers where it looks like it does matter. Looking at other projects, they set this flag on inputs, and I see that you did it here on `gpio_ec_wp_odl`. I\u0027d guess it\u0027s best to set it consistently.",
       "parentUuid": "7a957413_5e6ffde7",
+      "revId": "2463fd2188711cdb85e0bb076d0acdff58300680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bffde9ef_f4a3cb71",
+        "filename": "zephyr/program/atria/atriarvp-rtk/gpio.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-02T21:44:09Z",
+      "side": 1,
+      "message": "Fair point I will make it more consistent and specify voltage on any of the 1.8 pins",
+      "parentUuid": "31420dae_e5d17921",
       "revId": "2463fd2188711cdb85e0bb076d0acdff58300680",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
