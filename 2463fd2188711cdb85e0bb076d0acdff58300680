@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3e73892_828ace8a",
+        "filename": "zephyr/program/atria/atriarvp-rtk/gpio.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-02T20:50:37Z",
+      "side": 1,
+      "message": "GPIO40 is USBC PD ALERT according to the schematic",
+      "parentUuid": "cfb5d4da_cf1a14f7",
+      "revId": "2463fd2188711cdb85e0bb076d0acdff58300680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba0871c2_deb3b690",
         "filename": "zephyr/program/atria/atriarvp-rtk/gpio.dtsi",
         "patchSetId": 2
@@ -72,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a957413_5e6ffde7",
+        "filename": "zephyr/program/atria/atriarvp-rtk/gpio.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-02T20:50:37Z",
+      "side": 1,
+      "message": "Does this bit matter on inputs?",
+      "parentUuid": "ba0871c2_deb3b690",
+      "revId": "2463fd2188711cdb85e0bb076d0acdff58300680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d805454d_01caaa89",
         "filename": "zephyr/program/atria/atriarvp-rtk/gpio.dtsi",
         "patchSetId": 2
@@ -83,6 +119,24 @@
       "writtenOn": "2026-03-02T19:42:25Z",
       "side": 1,
       "message": "Nit: Do you think of the GPIOs as having any inherent grouping? I might tend to put the power state signals together, power good signals together, maybe wake signals together, something.",
+      "revId": "2463fd2188711cdb85e0bb076d0acdff58300680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85b693cc_4c9b941f",
+        "filename": "zephyr/program/atria/atriarvp-rtk/gpio.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-02T20:50:37Z",
+      "side": 1,
+      "message": "I ordered by gpio number to be easier to correlate to the Schematics",
+      "parentUuid": "d805454d_01caaa89",
       "revId": "2463fd2188711cdb85e0bb076d0acdff58300680",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
