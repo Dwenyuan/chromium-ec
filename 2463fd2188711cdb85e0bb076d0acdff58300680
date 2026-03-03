@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e54b5b85_11fc15be",
+        "filename": "zephyr/program/atria/atriarvp-rtk/gpio.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-03T21:31:25Z",
+      "side": 1,
+      "message": "Checked the RVP schematic this is in fact a 1.8V signal so the Realtek schematic is probably wrong",
+      "parentUuid": "a4616c6c_fb3a56d1",
+      "revId": "2463fd2188711cdb85e0bb076d0acdff58300680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba0871c2_deb3b690",
@@ -174,6 +192,24 @@
       "side": 1,
       "message": "Fair point I will make it more consistent and specify voltage on any of the 1.8 pins",
       "parentUuid": "31420dae_e5d17921",
+      "revId": "2463fd2188711cdb85e0bb076d0acdff58300680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c96a3dde_d9f05664",
+        "filename": "zephyr/program/atria/atriarvp-rtk/gpio.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-03T21:31:25Z",
+      "side": 1,
+      "message": "Added 1P8 flag to all 1.8v gpios",
+      "parentUuid": "bffde9ef_f4a3cb71",
       "revId": "2463fd2188711cdb85e0bb076d0acdff58300680",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
