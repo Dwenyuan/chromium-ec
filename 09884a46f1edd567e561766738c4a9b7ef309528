@@ -52,6 +52,24 @@
       "parentUuid": "06c84d03_5b45f2c3",
       "revId": "09884a46f1edd567e561766738c4a9b7ef309528",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "060c3948_58a14503",
+        "filename": "include/ec_commands.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 8440,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-03-03T13:34:30Z",
+      "side": 1,
+      "message": "Makes sense.",
+      "parentUuid": "28ba2efa_9741b66f",
+      "revId": "09884a46f1edd567e561766738c4a9b7ef309528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
