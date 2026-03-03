@@ -16,6 +16,24 @@
       "message": "Add more context in the description, to point to the scenario of FP on Power button. Also explain that 4s is coming from the proposal from product (PM) team.",
       "revId": "3f34608cf8f525546b968d1217b3bf7046d36d79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b75be3e_f0f6eb27",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 4405694
+      },
+      "writtenOn": "2026-03-03T09:31:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c1b8a4e_5c095a83",
+      "revId": "3f34608cf8f525546b968d1217b3bf7046d36d79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
