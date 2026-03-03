@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fab49b8_f334a9f8",
+        "filename": "include/ec_commands.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 8440,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-03-03T11:50:02Z",
+      "side": 1,
+      "message": "I feel like, all modes here are kind of independent, while `FP_MODE_MATCH_NO_TEMPLATE_UPDATE` is an additional parameter for the `FP_MODE_MATCH` mode. Have you considered treating `FP_MODE_MATCH_NO_TEMPLATE_UPDATE` just as a independent mode new mode and add it to `FP_MODE_ANY_CAPTURE` mask?",
+      "revId": "09884a46f1edd567e561766738c4a9b7ef309528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
