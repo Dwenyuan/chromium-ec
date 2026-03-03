@@ -51,6 +51,24 @@
       "message": "I think you can use some margin even for `busy_wait` implementation. There always can be some time shift.",
       "revId": "a5f6b52dad53994427cd78620f6f80e29f8ded23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1a4c266_c4c2b5a7",
+        "filename": "zephyr/test/fingerprint/drivers/egis660/src/egis660.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-03-03T12:38:26Z",
+      "side": 1,
+      "message": "@jason.huang@egistec.corp-partner.google.com ping",
+      "parentUuid": "b2d82506_69de25a8",
+      "revId": "a5f6b52dad53994427cd78620f6f80e29f8ded23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
