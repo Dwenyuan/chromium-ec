@@ -587,6 +587,30 @@
       },
       "revId": "d521ab3aa75239138dbfac7e5df88e4bb47df40b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7126ca4_8efed181",
+        "filename": "zephyr/drivers/fingerprint/fingerprint_egis_ec6601_private.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-03-03T12:33:02Z",
+      "side": 1,
+      "message": "@jason.huang@egistec.corp-partner.google.com can you answer?",
+      "parentUuid": "b73de4f5_aa9d1051",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 22
+      },
+      "revId": "d521ab3aa75239138dbfac7e5df88e4bb47df40b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
