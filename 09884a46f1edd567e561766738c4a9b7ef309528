@@ -34,6 +34,24 @@
       "parentUuid": "6fab49b8_f334a9f8",
       "revId": "09884a46f1edd567e561766738c4a9b7ef309528",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28ba2efa_9741b66f",
+        "filename": "include/ec_commands.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 8440,
+      "author": {
+        "id": 1441652
+      },
+      "writtenOn": "2026-03-03T12:49:12Z",
+      "side": 1,
+      "message": "\u003e Have you considered treating FP_MODE_MATCH_NO_TEMPLATE_UPDATE just as a independent mode new mode and add it to FP_MODE_ANY_CAPTURE mask?\n\nIt\u0027s not as easy as adding it to `FP_MODE_ANY_CAPTURE` only. There are places in code where we check if the `FP_MODE_MATCH` is set, e.g. [security check](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/platform/ec/common/fpsensor/fpsensor_state.cc;l\u003d272-273;drc\u003d8db7dff90aa377af656b29a2ef7573f1f5219412) or [when processing finger](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/platform/ec/common/fpsensor/fpsensor.cc;l\u003d228-229;drc\u003d5cc22589b924826db0d020d11c5bf5a112232e25). I think it safer to keep `FP_MODE_MATCH` bit as the only flag that enables matching.",
+      "parentUuid": "06c84d03_5b45f2c3",
+      "revId": "09884a46f1edd567e561766738c4a9b7ef309528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
