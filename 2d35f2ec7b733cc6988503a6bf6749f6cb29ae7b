@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8db25778_71d7c37f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-03-04T18:06:04Z",
+      "side": 1,
+      "message": "Fix formatting of commit message.",
+      "revId": "2d35f2ec7b733cc6988503a6bf6749f6cb29ae7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a71049c0_e9f67f1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-03-04T18:06:04Z",
+      "side": 1,
+      "message": "Does it make adding a config for this?",
+      "range": {
+        "startLine": 10,
+        "startChar": 12,
+        "endLine": 10,
+        "endChar": 14
+      },
+      "revId": "2d35f2ec7b733cc6988503a6bf6749f6cb29ae7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f709100e_79d0291e",
+        "filename": "common/power_button.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-03-04T18:06:04Z",
+      "side": 1,
+      "message": "I feel like IGNORE means do not react at all. You are not returning here. This looks like releasing PB instead of ignoring it or I\u0027m missing something?",
+      "revId": "2d35f2ec7b733cc6988503a6bf6749f6cb29ae7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
