@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3816dd67_e562c0fa",
+        "filename": "zephyr/program/atria/atriarvp-rtk/power_signals.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-03-04T23:04:50Z",
+      "side": 1,
+      "message": "Realtek GPIO names?",
+      "revId": "bd8864731eeac1c909c8d9c02b1dfa369f248cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4ec9992_5d027d05",
+        "filename": "zephyr/program/atria/program.conf",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-03-04T23:04:50Z",
+      "side": 1,
+      "message": "Nit: space",
+      "revId": "bd8864731eeac1c909c8d9c02b1dfa369f248cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36ae004b_208a29ff",
+        "filename": "zephyr/program/atria/src/rvp_board_power.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-03-04T23:04:50Z",
+      "side": 1,
+      "message": "This treats an error as if PWR_EN_PP3300_A is asserted. Is that intended?",
+      "revId": "bd8864731eeac1c909c8d9c02b1dfa369f248cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57b8de9f_7a3db5ae",
+        "filename": "zephyr/program/atria/src/rvp_board_power.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-03-04T23:04:50Z",
+      "side": 1,
+      "message": "Do you expect to add stuff for other power states later, or is this all that\u0027s needed?",
+      "revId": "bd8864731eeac1c909c8d9c02b1dfa369f248cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
