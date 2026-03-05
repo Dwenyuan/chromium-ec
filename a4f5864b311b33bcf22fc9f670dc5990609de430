@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "647dd72e_f0651d2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 49
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-03-05T13:05:45Z",
+      "side": 1,
+      "message": "@jason.huang@egistec.corp-partner.google.com please re-upload the CL with the deepsleep return code fix.",
+      "revId": "a4f5864b311b33bcf22fc9f670dc5990609de430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
