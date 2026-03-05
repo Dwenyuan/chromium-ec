@@ -611,6 +611,30 @@
       },
       "revId": "d521ab3aa75239138dbfac7e5df88e4bb47df40b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e703949a_a252ec97",
+        "filename": "zephyr/drivers/fingerprint/fingerprint_egis_ec6601_private.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 4412439
+      },
+      "writtenOn": "2026-03-05T07:45:16Z",
+      "side": 1,
+      "message": "No, egis660 not support those",
+      "parentUuid": "b7126ca4_8efed181",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 22
+      },
+      "revId": "d521ab3aa75239138dbfac7e5df88e4bb47df40b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

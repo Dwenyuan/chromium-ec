@@ -69,6 +69,24 @@
       "parentUuid": "b2d82506_69de25a8",
       "revId": "a5f6b52dad53994427cd78620f6f80e29f8ded23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d5cca86_bc26fc2d",
+        "filename": "zephyr/test/fingerprint/drivers/egis660/src/egis660.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 4412439
+      },
+      "writtenOn": "2026-03-05T07:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1a4c266_c4c2b5a7",
+      "revId": "a5f6b52dad53994427cd78620f6f80e29f8ded23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
