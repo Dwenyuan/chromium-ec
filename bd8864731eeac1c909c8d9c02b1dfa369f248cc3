@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "233b81a0_20d22aad",
+        "filename": "zephyr/program/atria/src/rvp_board_power.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-05T21:59:06Z",
+      "side": 1,
+      "message": "This is expected since the return is cast to a bool anyway. The only valid returns are 0 and 1. If the Power rail is enabled the system can progress out of G3 if it\u0027s not the system will stay in G3",
+      "parentUuid": "36ae004b_208a29ff",
+      "revId": "bd8864731eeac1c909c8d9c02b1dfa369f248cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57b8de9f_7a3db5ae",
@@ -101,6 +119,24 @@
       "writtenOn": "2026-03-04T23:04:50Z",
       "side": 1,
       "message": "Do you expect to add stuff for other power states later, or is this all that\u0027s needed?",
+      "revId": "bd8864731eeac1c909c8d9c02b1dfa369f248cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65ae5e08_c62181e4",
+        "filename": "zephyr/program/atria/src/rvp_board_power.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-05T21:59:06Z",
+      "side": 1,
+      "message": "this is all that is required there is no other board specific handling needed",
+      "parentUuid": "57b8de9f_7a3db5ae",
       "revId": "bd8864731eeac1c909c8d9c02b1dfa369f248cc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
