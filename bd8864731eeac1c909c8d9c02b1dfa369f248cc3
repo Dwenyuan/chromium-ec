@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a6c3567_b62e3ea0",
+        "filename": "zephyr/program/atria/atriarvp-rtk/power_signals.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-03-05T21:56:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3816dd67_e562c0fa",
+      "revId": "bd8864731eeac1c909c8d9c02b1dfa369f248cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4ec9992_5d027d05",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-03-04T23:04:50Z",
       "side": 1,
       "message": "Nit: space",
+      "revId": "bd8864731eeac1c909c8d9c02b1dfa369f248cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ebb9617_1a548879",
+        "filename": "zephyr/program/atria/program.conf",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-03-05T21:56:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4ec9992_5d027d05",
       "revId": "bd8864731eeac1c909c8d9c02b1dfa369f248cc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
