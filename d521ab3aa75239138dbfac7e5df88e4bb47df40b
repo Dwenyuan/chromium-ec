@@ -190,6 +190,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe6ef80d_2395515e",
+        "filename": "zephyr/drivers/fingerprint/fingerprint_egis_ec6601.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-03-05T13:03:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f502fdd4_68d052ac",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 2
+      },
+      "revId": "d521ab3aa75239138dbfac7e5df88e4bb47df40b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f836f226_26c69282",
@@ -227,6 +251,30 @@
       "side": 1,
       "message": "changed to libfp.a",
       "parentUuid": "f836f226_26c69282",
+      "range": {
+        "startLine": 198,
+        "startChar": 16,
+        "endLine": 198,
+        "endChar": 26
+      },
+      "revId": "d521ab3aa75239138dbfac7e5df88e4bb47df40b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91b6e0a3_43f3991d",
+        "filename": "zephyr/drivers/fingerprint/fingerprint_egis_ec6601.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-03-05T13:03:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c5ea834_579decb8",
       "range": {
         "startLine": 198,
         "startChar": 16,
@@ -284,6 +332,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bf38847_13a08717",
+        "filename": "zephyr/drivers/fingerprint/fingerprint_egis_ec6601.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-03-05T13:03:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a64272e_17d1ff7a",
+      "range": {
+        "startLine": 213,
+        "startChar": 5,
+        "endLine": 213,
+        "endChar": 37
+      },
+      "revId": "d521ab3aa75239138dbfac7e5df88e4bb47df40b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04c4c259_69c3b605",
@@ -331,6 +403,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f984748_6915431b",
+        "filename": "zephyr/drivers/fingerprint/fingerprint_egis_ec6601_pal.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-03-05T13:03:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "568b3d30_a2187d72",
+      "range": {
+        "startLine": 29,
+        "startChar": 15,
+        "endLine": 29,
+        "endChar": 31
+      },
+      "revId": "d521ab3aa75239138dbfac7e5df88e4bb47df40b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51f2a9b6_bd108bb3",
@@ -368,6 +464,30 @@
       "side": 1,
       "message": "The only happens at capturing image or do calibration, and it\u0027s not a fixed size. It\u0027s a workaround for now cause the cs can not be controlled.",
       "parentUuid": "51f2a9b6_bd108bb3",
+      "range": {
+        "startLine": 63,
+        "startChar": 14,
+        "endLine": 63,
+        "endChar": 41
+      },
+      "revId": "d521ab3aa75239138dbfac7e5df88e4bb47df40b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0059bafc_c3a41479",
+        "filename": "zephyr/drivers/fingerprint/fingerprint_egis_ec6601_pal.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-03-05T13:03:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31dcc202_c839f4c5",
       "range": {
         "startLine": 63,
         "startChar": 14,
@@ -509,6 +629,30 @@
       "side": 1,
       "message": "I think it\u0027s not necessary, removed",
       "parentUuid": "a8edca0c_f988fdf8",
+      "range": {
+        "startLine": 173,
+        "startChar": 1,
+        "endLine": 173,
+        "endChar": 14
+      },
+      "revId": "d521ab3aa75239138dbfac7e5df88e4bb47df40b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa7e700d_36935a18",
+        "filename": "zephyr/drivers/fingerprint/fingerprint_egis_ec6601_pal.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-03-05T13:03:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2e48600_dd53ed17",
       "range": {
         "startLine": 173,
         "startChar": 1,
