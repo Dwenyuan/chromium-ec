@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1faadb76_4535c5e2",
+        "filename": "zephyr/program/atria/rvp_rt_usbc.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2026-03-05T23:55:21Z",
+      "side": 1,
+      "message": "Nit - this should be done in the next CL.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 24
+      },
+      "revId": "7946a3291ca5a39eb5f8af931d967200ed22448e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84bb1ff5_dc10b17c",
+        "filename": "zephyr/program/atria/src/rvp_usbc_runtime.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2026-03-05T23:55:21Z",
+      "side": 1,
+      "message": "This file belongs as part of the next CL.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 40
+      },
+      "revId": "7946a3291ca5a39eb5f8af931d967200ed22448e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
