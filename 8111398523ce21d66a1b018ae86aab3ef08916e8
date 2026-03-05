@@ -16,6 +16,24 @@
       "message": "Doesn\u0027t `0` mean success?",
       "revId": "8111398523ce21d66a1b018ae86aab3ef08916e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13672f1e_00207444",
+        "filename": "zephyr/drivers/fingerprint/fingerprint_egis660.c",
+        "patchSetId": 48
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-03-05T19:28:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e91e6eaf_eeee8962",
+      "revId": "8111398523ce21d66a1b018ae86aab3ef08916e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
