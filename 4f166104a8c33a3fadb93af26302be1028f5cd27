@@ -93,6 +93,30 @@
       },
       "revId": "4f166104a8c33a3fadb93af26302be1028f5cd27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e154127f_ceabffce",
+        "filename": "zephyr/program/atria/program.conf",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2026-03-06T19:11:19Z",
+      "side": 1,
+      "message": "Non-blocking - I\u0027m not sure why we need the various `ESPI_VW_SLP_S*` configs.  The devicetree already identifies which signals are GPIOs and which are virtual wires.",
+      "parentUuid": "02217a52_3f9f1cb8",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 50
+      },
+      "revId": "4f166104a8c33a3fadb93af26302be1028f5cd27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
