@@ -117,6 +117,30 @@
       },
       "revId": "4f166104a8c33a3fadb93af26302be1028f5cd27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1357f553_de910400",
+        "filename": "zephyr/program/atria/program.conf",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-06T19:13:05Z",
+      "side": 1,
+      "message": "I noticed the same thing...these just allow the use of VW for the signals it doesn\u0027t actually check. I prefer to leave it as n in the rtk file just to show it\u0027s using GPIO",
+      "parentUuid": "e154127f_ceabffce",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 50
+      },
+      "revId": "4f166104a8c33a3fadb93af26302be1028f5cd27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
