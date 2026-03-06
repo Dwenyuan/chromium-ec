@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7eccab3_b5bd0d53",
+        "filename": "zephyr/program/atria/atriarvp-rtk/gpio.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-06T18:49:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bf2344c_0d72d373",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 38
+      },
+      "revId": "344c4163a7161958fba5734c66ba25b03becf825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02cceffb_54bdfa8c",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-03-05T23:33:20Z",
       "side": 1,
       "message": "Power sequencing signals should not be part of `named-gpios`.  The only exception is for power good signals that are used by temp sensors or other components.\n\nWhen you need to specify a GPIO in the power signals and in `named-gpios`, you need to include the `no-auto-init` property.\n\n[Example](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/platform/ec/zephyr/program/ocelot/ocelotrvp-ite/generated.dtsi;l\u003d109;drc\u003d4fc1ac3c73f902567d31141c0f190f47036a478a)\n\nThe `powerindebug` command provides a way to see the live state of these signals.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 62
+      },
+      "revId": "344c4163a7161958fba5734c66ba25b03becf825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aefa8f7_2e15dd7c",
+        "filename": "zephyr/program/atria/atriarvp-rtk/gpio.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-06T18:49:29Z",
+      "side": 1,
+      "message": "I\u0027ll add the no-auto-init this is in fact needed by the temp sensors hence why defined here.",
+      "parentUuid": "02cceffb_54bdfa8c",
       "range": {
         "startLine": 38,
         "startChar": 0,
