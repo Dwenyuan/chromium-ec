@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0c75314_a8c80bc7",
+        "filename": "zephyr/program/atria/atriarvp-rtk/power_signals.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-06T18:49:56Z",
+      "side": 1,
+      "message": "Sounds like a good idea I will remove all the power sequence signals from named-gpios. pch_wake_odl might have been added here in error I do not see it getting no auto-init in other programs as it controls the ESPI power so I am removing the no-auto-init and leaving it in named-gpios",
+      "parentUuid": "100308b1_20464f71",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 2
+      },
+      "revId": "4f166104a8c33a3fadb93af26302be1028f5cd27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bd319b8_18668efc",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-03-05T23:53:24Z",
       "side": 1,
       "message": "The `named-gpios` includes SLP_S3.  Should this be a virtual wire or GPIO?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 50
+      },
+      "revId": "4f166104a8c33a3fadb93af26302be1028f5cd27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02217a52_3f9f1cb8",
+        "filename": "zephyr/program/atria/program.conf",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-06T18:49:56Z",
+      "side": 1,
+      "message": "There is an issue with the VW signals for S3 and S4 on Realtek EC so I am using the GPIOs I\u0027ll remove these configs in the realtek variant but leave them here cause it is what should be used",
+      "parentUuid": "1bd319b8_18668efc",
       "range": {
         "startLine": 36,
         "startChar": 0,
