@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5697612_f2b7f675",
+        "filename": "zephyr/program/atria/rvp_pd.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2026-03-06T19:14:59Z",
+      "side": 1,
+      "message": "I presume the topology is port 0 \u0026 1 are the same TI PDC chip, and port 2 is a separate PDC chip.\n\nThe dual-port chip needs to add the `no-fw-update` property on first port.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 16
+      },
+      "revId": "393685770975c88893c1d9c8d1b0c706f6b01a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
