@@ -135,7 +135,7 @@
 
 &spi2 {
 	fp_sensor: ft98xx@0 {
-		compatible = "ft,ft98xx";
+		compatible = "focaltech,ft98xx";
 		reg = <0>;
 		spi-max-frequency = <4000000>;
 
