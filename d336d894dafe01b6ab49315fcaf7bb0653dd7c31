@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ac6dc1b_d9a6c1f2",
+        "filename": "zephyr/program/atria/atriarvp-rtk/project.conf",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-03-09T17:45:41Z",
+      "side": 1,
+      "message": "Nit, non-blocking: If there\u0027s hope of using virtual wires and not GPIOs, can you open a bug and leave a to do here?",
+      "revId": "d336d894dafe01b6ab49315fcaf7bb0653dd7c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
