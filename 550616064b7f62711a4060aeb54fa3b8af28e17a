@@ -77,6 +77,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4cbccf0f_317dd705",
+        "filename": "util/elan/src/globalData.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-03-09T23:33:42Z",
+      "side": 1,
+      "message": "Remove all commented out code in all files.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 33
+      },
+      "revId": "550616064b7f62711a4060aeb54fa3b8af28e17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c865664d_f2ee6626",
         "filename": "util/elan/src/iapcontrol.cc",
         "patchSetId": 5
