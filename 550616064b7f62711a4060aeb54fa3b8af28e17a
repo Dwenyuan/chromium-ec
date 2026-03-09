@@ -50,6 +50,29 @@
       "message": "Please fix all the trailing whitespace warnings mentioned in Gerrit.",
       "revId": "550616064b7f62711a4060aeb54fa3b8af28e17a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c865664d_f2ee6626",
+        "filename": "util/elan/src/iapcontrol.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-03-09T23:30:48Z",
+      "side": 1,
+      "message": "Since this is commented out, the build fails:\n\n```\n  make utils-host -j\n  VERSION ec_version.h\n  HOSTCXX  util/ectool\n  HOSTCXX  util/ec_parse_panicinfo\n  HOSTCXX  util/lbplay\n  HOSTCXX  util/stm32mon\n  HOSTCXX  util/stm32mon_static\n  HOSTCXX  util/lbcc\n  HOSTCXX  util/iteflash\n  HOSTCXX  util/itecomdbgr\n  HOSTCXX  util/cbi-util\n  HOSTCXX  util/ec_coredump\n  HOSTCXX  util/rtkupdate\n  HOSTCXX  util/uartupdatetool\n  HOSTCXX  util/elaniap\nutil/elan/src/iapcontrol.cc:730:6: error: variable \u0027enumCnt\u0027 set but not used [-Werror,-Wunused-but-set-variable]\n  730 |         int enumCnt \u003d 0;\n      |             ^\n1 error generated.\nmake: *** [Makefile.rules:284: build/host/util/elaniap] Error 1\nmake: *** Waiting for unfinished jobs....\n```",
+      "range": {
+        "startLine": 760,
+        "startChar": 0,
+        "endLine": 760,
+        "endChar": 65
+      },
+      "revId": "550616064b7f62711a4060aeb54fa3b8af28e17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
