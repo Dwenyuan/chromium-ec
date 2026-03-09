@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baa3c2bd_f9a1ad8e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-03-09T20:19:28Z",
+      "side": 1,
+      "message": "Hi Michael. Can you upload this with your partner account instead of personal account?\n\ncc @bensonchen@google.com",
+      "range": {
+        "startLine": 2,
+        "startChar": 12,
+        "endLine": 2,
+        "endChar": 52
+      },
+      "revId": "7d257f39e1a8b9d8f5b868384bb6578349acb84b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
