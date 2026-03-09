@@ -54,6 +54,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f583cf7d_bcb19589",
+        "filename": "util/elan/src/filecontrol.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-03-09T23:31:22Z",
+      "side": 1,
+      "message": "All files need a copyright header. `repo upload` will warn when this is missing.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 24
+      },
+      "revId": "550616064b7f62711a4060aeb54fa3b8af28e17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c865664d_f2ee6626",
         "filename": "util/elan/src/iapcontrol.cc",
         "patchSetId": 5
