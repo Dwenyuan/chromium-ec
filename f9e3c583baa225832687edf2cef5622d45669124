@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "795fd1a4_44121156",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-03-11T23:07:46Z",
+      "side": 1,
+      "message": "I see the [Renode CQ helped](https://chromium-review.git.corp.google.com/c/chromiumos/platform/ec/+/7649108/3..4?checksPatchset\u003d3\u0026tab\u003dchecks) to make sure this passes on `bloonchipper`. 😊\n\nThanks for adding more tests. I love to see them. 🎉",
+      "revId": "f9e3c583baa225832687edf2cef5622d45669124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "079d8b10_5e87ad12",
+        "filename": "zephyr/test/hwtest/src/flash_protection_rw.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-03-11T23:07:46Z",
+      "side": 1,
+      "message": "How about `zassert_equal` here?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 33
+      },
+      "revId": "f9e3c583baa225832687edf2cef5622d45669124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf7f396a_e65163c0",
+        "filename": "zephyr/test/hwtest/src/flash_protection_rw.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-03-11T23:07:46Z",
+      "side": 1,
+      "message": "How about `zassert_equal`:\n\n```suggestion\n\tzassert_equal(crec_flash_get_protect() \u0026 EC_FLASH_PROTECT_ALL_NOW, \n              EC_FLASH_PROTECT_ALL_NOW, \n              \"ALL_NOW not set after reboot\");\n```",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 39
+      },
+      "revId": "f9e3c583baa225832687edf2cef5622d45669124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ff7c4ee_b30f35aa",
+        "filename": "zephyr/test/hwtest/src/flash_protection_rw.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-03-11T23:07:46Z",
+      "side": 1,
+      "message": "How about `zassert_equal` here?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 33
+      },
+      "revId": "f9e3c583baa225832687edf2cef5622d45669124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3445cf37_724ec0d2",
+        "filename": "zephyr/test/hwtest/src/flash_protection_rw.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-03-11T23:07:46Z",
+      "side": 1,
+      "message": "How about `zassert_not_equal` here?",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 42
+      },
+      "revId": "f9e3c583baa225832687edf2cef5622d45669124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb23e223_e458d622",
+        "filename": "zephyr/test/hwtest/src/flash_protection_rw.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-03-11T23:07:46Z",
+      "side": 1,
+      "message": "```suggestion\n/*\n * Use custom method of multistep testing, because steps have to be run in a\n * different image - 2 steps in RW, one step in RO. This is not possible with the\n * common pattern.\n */\n```",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 3
+      },
+      "revId": "f9e3c583baa225832687edf2cef5622d45669124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4a0bf81_d940d611",
+        "filename": "zephyr/test/hwtest/src/flash_protection_rw.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-03-11T23:07:46Z",
+      "side": 1,
+      "message": "Can you check if any of the suggestions below from Gemini review make sense?\n\n------\n\nThe C code for the multistep test can be significantly simplified by leaning into the built-in features of the Zephyr ZTest framework, rather than fighting against them.\n\nThe current implementation uses a system initialization hook (`SYS_INIT`) to schedule a `k_work` item, which then manually triggers the test runner (`ztest_run_test_suite`). This is highly unidiomatic for Zephyr and bypasses the standard ZTest lifecycle, which automatically discovers and runs test suites on boot.\n\nHere is how you can streamline and simplify the code:\n\n### 1. Remove the `k_work` and `SYS_INIT` machinery entirely\n\nYou don\u0027t need to manually invoke the test suite. ZTest will automatically execute the `flash_protection_rw` suite when the device boots. You can delete `multistep_test_init`, `multistep_test_handler`, the `k_work` struct, and the `SYS_INIT` macro. This removes about 25 lines of boilerplate and avoids running tests in a system work queue context (which is safer for your stack memory anyway).\n\n### 2. Use `ztest_test_skip()` for flow control\n\nThe author noted they only want to run a specific step in the RO image. Instead of conditionally wrapping the entire test runner, you can put that logic directly inside your test case using `ztest_test_skip()`. If the conditions aren\u0027t right (e.g., booting into RO too early), you just skip the test gracefully.\n\n```c\nZTEST(flash_protection_rw, test_flash_protection_rw)\n{\n\tuint32_t step \u003d 0;\n\n\tsystem_get_scratchpad(\u0026step);\n\n\t/* If we are in RO, ensure we are only running the expected RO step */\n\tif ((system_get_image_copy() \u003d\u003d EC_IMAGE_RO) \u0026\u0026 \n\t    (test_steps[TEST_STEP(step)] !\u003d test_check_all_now_in_ro)) {\n\t\tztest_test_skip();\n\t}\n\n\tsystem_set_scratchpad(step + 1);\n\ttest_steps[TEST_STEP(step)]();\n}\n\n```\n\n### 3. Replace the \"Magic Number\" with a distinct Magic Word\n\nUsing `((UINT16_MAX / 2) + 1)` for `STEP_ZERO` works, but it reads like a magic number and isn\u0027t highly collision-resistant if the scratchpad holds residual garbage data from a previous test.\n\n* **Suggestion:** Use a clear hex identifier like `0x5A5A0000` for the base state. It immediately communicates to anyone reading the memory or logs that this is a deliberate marker.\n`#define STEP_ZERO 0x5A5A0000`\n\n### 4. Make the Teardown intent explicit\n\nRight now, `flash_protection_rw_teardown` resets the scratchpad to `0`. It\u0027s actually a very clever hidden mechanic: because the first two steps cause a `system_reset()` *during* the test, the teardown phase is never reached. It only executes and cleans up after the third, final step completes successfully.\n\n* **Suggestion:** Add a brief comment inside `flash_protection_rw_teardown` explaining *why* it works. \"Note: Teardown is only reached after the final step finishes, as previous steps reboot the system mid-test. This safely clears the scratchpad for future tests.\"\n\n----\n\nGenerated code with the above suggestions:\n\n```\n/* Copyright 2026 The ChromiumOS Authors\n * Use of this source code is governed by a BSD-style license that can be\n * found in the LICENSE file.\n */\n\n#include \"flash.h\"\n#include \"system.h\"\n#include \"write_protect.h\"\n\n#include \u003czephyr/kernel.h\u003e\n#include \u003czephyr/logging/log.h\u003e\n#include \u003czephyr/ztest.h\u003e\n\nLOG_MODULE_REGISTER(test_flash_protection_rw);\n\nstatic void test_set_ro_at_boot(void)\n{\n\tint rv;\n\tbool wp \u003d write_protect_is_asserted();\n\n\tzassert_true(wp, \"WP must be enabled\");\n\tLOG_INF(\"WP enabled, setting RO_AT_BOOT\");\n\trv \u003d crec_flash_set_protect(EC_FLASH_PROTECT_RO_AT_BOOT,\n\t\t\t\t    EC_FLASH_PROTECT_RO_AT_BOOT);\n\tzassert_equal(rv, EC_SUCCESS, \"Failed to set RO_AT_BOOT\");\n\tLOG_INF(\"RO_AT_BOOT set, rebooting\");\n\tcflush();\n\t\n\t/* Note: Depending on target, this may need to be SYSTEM_RESET_WARM to preserve scratchpad */\n\tsystem_reset(SYSTEM_RESET_HARD);\n}\n\nstatic void test_check_all_now_in_rw(void)\n{\n\tzassert_equal(system_get_image_copy(), EC_IMAGE_RW,\n\t\t      \"Not in RW after reboot\");\n\tLOG_INF(\"Rebooted to RW\");\n#ifndef CONFIG_CROS_FLASH_NPCX\n\tzassert_equal(crec_flash_get_protect() \u0026 EC_FLASH_PROTECT_ALL_NOW,\n\t\t      EC_FLASH_PROTECT_ALL_NOW,\n\t\t      \"ALL_NOW not set after reboot\");\n#endif\n\tLOG_INF(\"ALL_NOW set in RW, rebooting to RO\");\n\tcflush();\n\tsystem_reset(SYSTEM_RESET_STAY_IN_RO);\n}\n\nstatic void test_check_all_now_in_ro(void)\n{\n\tzassert_equal(system_get_image_copy(), EC_IMAGE_RO,\n\t\t      \"Not in RO after reboot\");\n\tLOG_INF(\"Rebooted to RO\");\n\tzassert_equal(crec_flash_get_protect() \u0026 EC_FLASH_PROTECT_ALL_NOW,\n\t\t      0,\n\t\t      \"ALL_NOW set after reboot to RO\");\n\tLOG_INF(\"ALL_NOW not set in RO\");\n}\n\nstatic void (*test_steps[])(void) \u003d { test_set_ro_at_boot,\n\t\t\t\t      test_check_all_now_in_rw,\n\t\t\t\t      test_check_all_now_in_ro };\n\n/* Use a clear magic number to distinguish intentional test state from uninitialized memory */\n#define STEP_ZERO 0x5A5A0000\n#define TEST_STEP(step) (step - STEP_ZERO)\n\nstatic void *flash_protection_rw_setup(void)\n{\n\tuint32_t step \u003d 0;\n\tint ret;\n\n\tret \u003d system_get_scratchpad(\u0026step);\n\tzassert_equal(ret, 0, \"Failed to read scratchpad\");\n\n\tif ((step \u003c STEP_ZERO) ||\n\t    (step \u003e\u003d (STEP_ZERO + ARRAY_SIZE(test_steps)))) {\n\t\tsystem_set_scratchpad(STEP_ZERO);\n\t}\n\n\treturn NULL;\n}\n\nstatic void flash_protection_rw_teardown(void *fixture)\n{\n\t/* * Note: Teardown is only reached after the final step finishes, as previous \n\t * steps reboot the system mid-test. This safely clears the scratchpad for \n\t * future tests.\n\t */\n\tsystem_set_scratchpad(0);\n}\n\nZTEST(flash_protection_rw, test_flash_protection_rw)\n{\n\tuint32_t step \u003d 0;\n\tint ret;\n\n\tret \u003d system_get_scratchpad(\u0026step);\n\tzassert_equal(ret, 0, \"Failed to read scratchpad\");\n\n\t/* If we are in RO, ensure we are only running the expected RO step. \n\t * If not, gracefully skip this test phase. \n\t */\n\tif ((system_get_image_copy() \u003d\u003d EC_IMAGE_RO) \u0026\u0026\n\t    (test_steps[TEST_STEP(step)] !\u003d test_check_all_now_in_ro)) {\n\t\tztest_test_skip();\n\t}\n\n\t/* Prevent out-of-bounds execution */\n\tzassert_true(TEST_STEP(step) \u003c ARRAY_SIZE(test_steps),\n\t\t     \"Invalid test step index\");\n\n\t/* Increment for the next boot cycle */\n\tret \u003d system_set_scratchpad(step + 1);\n\tzassert_equal(ret, 0, \"Failed to write scratchpad\");\n\n\t/* Execute the current step */\n\ttest_steps[TEST_STEP(step)]();\n}\n\nZTEST_SUITE(flash_protection_rw, NULL, flash_protection_rw_setup, NULL, NULL,\n\t    flash_protection_rw_teardown);\n```",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 35
+      },
+      "revId": "f9e3c583baa225832687edf2cef5622d45669124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
