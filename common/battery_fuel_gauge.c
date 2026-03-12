@@ -27,6 +27,8 @@ test_export_static const struct batt_conf_embed *battery_conf;
 static char batt_manuf_name[SBS_MAX_STR_OBJ_SIZE];
 static char batt_device_name[SBS_MAX_STR_OBJ_SIZE];
 
+static bool battery_manuf_name_ready;
+
 /* Copies of config and strings of a matching battery found in CBI. */
 static struct batt_conf_embed battery_conf_cache = {
 	.manuf_name = batt_manuf_name,
@@ -184,12 +186,18 @@ CONFIG_BATTERY_CONFIG_IN_CBI is enabled.
 #endif
 #endif
 
+bool get_battery_manuf_name_ready_status(void)
+{
+	return battery_manuf_name_ready;
+}
+
 void init_battery_type(void)
 {
 	int type;
 	int dflt = board_get_default_battery_type();
 	int ret;
 
+	battery_manuf_name_ready = true;
 	ret = battery_manufacturer_name(batt_manuf_name,
 					sizeof(batt_manuf_name));
 
@@ -207,6 +215,7 @@ void init_battery_type(void)
 	if (ret) {
 		BCFGPRT("Manuf name not found");
 		battery_conf = &board_battery_info[dflt];
+		battery_manuf_name_ready = false;
 		return;
 	}
 
