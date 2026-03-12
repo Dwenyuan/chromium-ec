@@ -46,6 +46,30 @@
       },
       "revId": "393685770975c88893c1d9c8d1b0c706f6b01a77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0869611b_6f4a5120",
+        "filename": "zephyr/program/atria/rvp_pd.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-12T16:53:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9025f9d_e217d27c",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 16
+      },
+      "revId": "393685770975c88893c1d9c8d1b0c706f6b01a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
