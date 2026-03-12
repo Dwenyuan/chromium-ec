@@ -46,6 +46,30 @@
       },
       "revId": "b7bd20ded072b44baa970016a279fc0bf5b65c78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b045b5d9_c3a80637",
+        "filename": "util/elan/globalData.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-03-12T16:52:21Z",
+      "side": 1,
+      "message": "Unfortunately in the build environment we\u0027re going to be using we don\u0027t have `hidapi` right now. I will need to see if it\u0027s possible to add it, but it\u0027s going to take quite a while. If you can make it work with `libusb`, it will make things much easier and faster.",
+      "parentUuid": "fbdb63fd_31163a52",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 26
+      },
+      "revId": "b7bd20ded072b44baa970016a279fc0bf5b65c78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
