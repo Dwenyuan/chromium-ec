@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8074066e_ec485a75",
+        "filename": "driver/fingerprint/egis/egis_private.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-03-12T23:20:34Z",
+      "side": 1,
+      "message": "Just to double-check: Does `clang-format` (`cros format`) let you write each of these on a single line? That makes it simpler to read and makes the diffs simpler when lines move around.\n\ne.g., \n\n```\n.frame_size \u003d .. \\\n.image_data_offset_bytes \u003d .. \\\n.pixel_format \u003d .. \\\n.width \u003d .. \\\n```",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 66
+      },
+      "revId": "e7e986752c296fb70f4716bd43f4aa49d8644573",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73894617_8f2a94ef",
+        "filename": "driver/fingerprint/egis/egis_private.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-03-12T23:20:34Z",
+      "side": 1,
+      "message": "This one has a trailing comma, but the others don\u0027t\n\n\n\n```suggestion\n\t.height \u003d FP_SENSOR_RES_Y_EGIS, .bpp \u003d FP_SENSOR_TEST_BPP_EGIS\n```",
+      "range": {
+        "startLine": 45,
+        "startChar": 63,
+        "endLine": 45,
+        "endChar": 64
+      },
+      "revId": "e7e986752c296fb70f4716bd43f4aa49d8644573",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
