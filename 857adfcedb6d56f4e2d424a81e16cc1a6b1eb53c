@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5ab4bea_f3f25286",
+        "filename": "driver/fingerprint/fpc/bep/fpc_private.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-03-12T21:54:26Z",
+      "side": 1,
+      "message": "Let\u0027s keep the order of the fields the same as in the sensor_info struct. It looks like none of the macros for the vendors are doing this.\n\nFor now let\u0027s put it after `frame_size` like the struct and then you can make a separate CL to correct any other fields that don\u0027t match the order.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 54
+      },
+      "revId": "857adfcedb6d56f4e2d424a81e16cc1a6b1eb53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36afd2d8_52a56186",
+        "filename": "driver/fingerprint/fpc/bep/fpc_private.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-03-12T21:54:26Z",
+      "side": 1,
+      "message": "Same",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 54
+      },
+      "revId": "857adfcedb6d56f4e2d424a81e16cc1a6b1eb53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4721016_94d0d476",
+        "filename": "driver/fingerprint/fpc/libfp/fpc_private.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-03-12T21:54:26Z",
+      "side": 1,
+      "message": "Same",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 54
+      },
+      "revId": "857adfcedb6d56f4e2d424a81e16cc1a6b1eb53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8724b89f_6dee24da",
+        "filename": "driver/fingerprint/fpc/libfp/fpc_private.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-03-12T21:54:26Z",
+      "side": 1,
+      "message": "Same",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 54
+      },
+      "revId": "857adfcedb6d56f4e2d424a81e16cc1a6b1eb53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
