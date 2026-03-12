@@ -16,6 +16,23 @@
       "message": "Automatically set CQ+1 by AutoRunner. See go/chromeos-cqw:auto-runner-doc for details. \nReport Bugs/Feedback: go/cros-auto-runner-bug. \n",
       "revId": "574213a189f317d88a8b6ca0193e97bdedbd0137",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d8861d9_891155f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1190764
+      },
+      "writtenOn": "2026-03-12T22:38:21Z",
+      "side": 1,
+      "message": "as you can imagine, manipulating event masks is one of the most complex\ninteractions we have between the EC and AP. what you describe sounds like\na race new race condition. what actually triggers this?\n\nbtw., i\u0027m fine with moving the prints *after* the atomic ops as that\norder makes a lot more sense to me.",
+      "revId": "574213a189f317d88a8b6ca0193e97bdedbd0137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
