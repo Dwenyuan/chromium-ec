@@ -22,6 +22,30 @@
       },
       "revId": "b7bd20ded072b44baa970016a279fc0bf5b65c78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbdb63fd_31163a52",
+        "filename": "util/elan/globalData.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 4699568
+      },
+      "writtenOn": "2026-03-12T02:44:44Z",
+      "side": 1,
+      "message": "Hi Tom, IAP process is under HID device, we have to use hidapi for device communication.",
+      "parentUuid": "f704ea40_3178c69c",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 26
+      },
+      "revId": "b7bd20ded072b44baa970016a279fc0bf5b65c78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
