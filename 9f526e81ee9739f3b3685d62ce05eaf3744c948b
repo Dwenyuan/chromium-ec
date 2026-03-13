@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68cfebb0_0571bed7",
+        "filename": "zephyr/program/atria/power_signals.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2026-03-13T16:12:39Z",
+      "side": 1,
+      "message": "Nit - not a VW.",
+      "range": {
+        "startLine": 63,
+        "startChar": 22,
+        "endLine": 63,
+        "endChar": 29
+      },
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e818442_76b9e84f",
+        "filename": "zephyr/program/atria/power_signals.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2026-03-13T16:12:39Z",
+      "side": 1,
+      "message": "Not a VW",
+      "range": {
+        "startLine": 69,
+        "startChar": 22,
+        "endLine": 69,
+        "endChar": 29
+      },
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f41d2b3_a69ef86c",
+        "filename": "zephyr/program/atria/src/rvp_board_power.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2026-03-13T16:12:39Z",
+      "side": 1,
+      "message": "Use the common [`cse_early_rec.c`](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/platform/ec/zephyr/drivers/cse_early_rec/cse_early_rec.c?q\u003dcse_early_rec.c) driver.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 42
+      },
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b5ca2af_155e067a",
+        "filename": "zephyr/test/ap_power/src/ap_pwrseq.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2026-03-13T16:12:39Z",
+      "side": 1,
+      "message": "Use the common cse_early_rec driver, which is already tested above.",
+      "range": {
+        "startLine": 214,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 55
+      },
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae997994_0a929235",
+        "filename": "zephyr/test/ap_power/src/ap_pwrseq.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2026-03-13T16:12:39Z",
+      "side": 1,
+      "message": "Delete",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 5
+      },
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
