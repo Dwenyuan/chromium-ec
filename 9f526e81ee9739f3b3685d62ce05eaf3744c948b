@@ -49,6 +49,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da1d71db_f174b181",
+        "filename": "zephyr/program/atria/src/rvp_board_power.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-03-13T17:56:40Z",
+      "side": 1,
+      "message": "Do you observe a difference in test behavior with this changed delay? The test calls this function directly, so the delay should be blocking. Right now, the test isn\u0027t asserting anything. But if you wanted to check the state of a signal during this delay, then I guess you\u0027d want it to be non-zero for test purposes.",
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f41d2b3_a69ef86c",
         "filename": "zephyr/program/atria/src/rvp_board_power.c",
         "patchSetId": 8
@@ -66,6 +83,40 @@
         "endLine": 66,
         "endChar": 42
       },
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "144bd639_e4d13353",
+        "filename": "zephyr/program/atria/src/rvp_board_power.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-03-13T17:56:40Z",
+      "side": 1,
+      "message": "What does this do for the test?",
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31597f52_72e9716b",
+        "filename": "zephyr/program/atria/src/rvp_board_power.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-03-13T17:56:40Z",
+      "side": 1,
+      "message": "Would it work to do this in the test file?",
       "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -112,6 +163,23 @@
         "endLine": 240,
         "endChar": 5
       },
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e30a1d9f_dbf8f121",
+        "filename": "zephyr/test/ap_power/src/boards/atriarvp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-03-13T17:56:40Z",
+      "side": 1,
+      "message": "This doesn\u0027t look like it\u0027s asserting anything. Do you want to check for the warning log? Is there a more ergonomic way of checking that the timeout condition triggered?",
       "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
