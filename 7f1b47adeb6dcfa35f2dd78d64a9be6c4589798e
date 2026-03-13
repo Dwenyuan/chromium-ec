@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff2cadf1_0174f059",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4602883
+      },
+      "writtenOn": "2026-03-13T17:45:12Z",
+      "side": 1,
+      "message": "Digging more deeply to understand what codepath triggered the sequence of rapid set/clear of the mask bits.",
+      "revId": "7f1b47adeb6dcfa35f2dd78d64a9be6c4589798e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
