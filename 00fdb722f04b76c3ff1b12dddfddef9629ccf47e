@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e08e8578_c00cd3b7",
+        "filename": "zephyr/program/fpmcu/em32f967/soc.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-03-13T07:26:23Z",
+      "side": 1,
+      "message": "Please add it [here](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/platform/ec/zephyr/include/cros/elan/em32f967.dtsi)",
+      "revId": "00fdb722f04b76c3ff1b12dddfddef9629ccf47e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
