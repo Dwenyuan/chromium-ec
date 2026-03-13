@@ -66,6 +66,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da5a8471_dc82370e",
+        "filename": "zephyr/program/atria/src/rvp_board_power.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-13T19:07:43Z",
+      "side": 1,
+      "message": "Without removing the delay the test fails as the signal comes 30ms after the timeout in the test",
+      "parentUuid": "da1d71db_f174b181",
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f41d2b3_a69ef86c",
         "filename": "zephyr/program/atria/src/rvp_board_power.c",
         "patchSetId": 8
@@ -106,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "343d2c62_4f84248d",
+        "filename": "zephyr/program/atria/src/rvp_board_power.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-13T19:07:43Z",
+      "side": 1,
+      "message": "The test code doesn\u0027t allow for a null value in the G3 exit for some reason. I\u0027ll double check it again but that doesn\u0027t seem to be the case with S0",
+      "parentUuid": "144bd639_e4d13353",
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31597f52_72e9716b",
         "filename": "zephyr/program/atria/src/rvp_board_power.c",
         "patchSetId": 8
@@ -117,6 +153,24 @@
       "writtenOn": "2026-03-13T17:56:40Z",
       "side": 1,
       "message": "Would it work to do this in the test file?",
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7db29fe2_ba1a026f",
+        "filename": "zephyr/program/atria/src/rvp_board_power.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-13T19:07:43Z",
+      "side": 1,
+      "message": "Probably would work I\u0027ll experiment with it",
+      "parentUuid": "31597f52_72e9716b",
       "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
