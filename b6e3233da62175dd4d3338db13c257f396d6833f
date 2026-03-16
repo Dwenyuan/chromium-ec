@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b01e9bb4_b4e72d3d",
+        "filename": "zephyr/Kconfig.battery",
+        "patchSetId": 5
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1350966
+      },
+      "writtenOn": "2026-03-16T08:54:02Z",
+      "side": 1,
+      "message": "The actual behavior is:\n\n\"EC will use the default battery configuration first and then retry the initialization multiple times to see if the battery is ready.\"",
+      "range": {
+        "startLine": 236,
+        "startChar": 3,
+        "endLine": 237,
+        "endChar": 53
+      },
+      "revId": "b6e3233da62175dd4d3338db13c257f396d6833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
