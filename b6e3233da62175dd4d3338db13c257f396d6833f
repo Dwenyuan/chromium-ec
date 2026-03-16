@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f411cfe4_d3ec60f3",
+        "filename": "common/battery_fuel_gauge.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1141739
+      },
+      "writtenOn": "2026-03-16T09:01:37Z",
+      "side": 1,
+      "message": "Reset the retry count when reached maximum.\n\n```suggestion\n\t\t} else {\n\t\t\tbattery_init_retry_count \u003d 0;\n\t\t}\n```",
+      "range": {
+        "startLine": 224,
+        "startChar": 2,
+        "endLine": 224,
+        "endChar": 3
+      },
+      "revId": "b6e3233da62175dd4d3338db13c257f396d6833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b01e9bb4_b4e72d3d",
         "filename": "zephyr/Kconfig.battery",
         "patchSetId": 5
