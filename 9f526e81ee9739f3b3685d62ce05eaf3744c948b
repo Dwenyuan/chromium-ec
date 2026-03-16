@@ -325,6 +325,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f73386c_7b580eb4",
+        "filename": "zephyr/test/ap_power/src/boards/atriarvp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-03-16T18:01:10Z",
+      "side": 1,
+      "message": "Talked to Keith. This sounds feasible, and it would simplify test code, but it would probably require a refactor of the MTL power sequencing test/emulator code along the lines of what was previously done to the ADL code. Let\u0027s leave that for a future CL.",
+      "parentUuid": "33ce26cd_8a1a28ef",
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25b2dda4_f8d03f40",
