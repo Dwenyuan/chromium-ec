@@ -22,6 +22,30 @@
       },
       "revId": "b37cd4a490fa5eca4938f4eedd2d482424b61f36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f385809_6ac5dfdb",
+        "filename": "zephyr/program/geralt/ciri/src/board_config.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1479762
+      },
+      "writtenOn": "2026-03-16T22:49:23Z",
+      "side": 1,
+      "message": "Yeah that was my hope as well, but it isn\u0027t yet. I only found a DT init, which wasn\u0027t used at all (src/platform/ec/zephyr/shim/src/keyscan.c;l\u003d37), so I just copied the same init that is used on other boards",
+      "parentUuid": "c91861f6_0edd252b",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 58
+      },
+      "revId": "b37cd4a490fa5eca4938f4eedd2d482424b61f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
