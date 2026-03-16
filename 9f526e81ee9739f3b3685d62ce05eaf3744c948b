@@ -413,6 +413,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "825e2ab3_7f5073e0",
+        "filename": "zephyr/test/ap_power/src/boards/atriarvp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-16T18:13:41Z",
+      "side": 1,
+      "message": "I think the biggest thing is this is literally only to cover the warning line This function is tested already by the current MTL power sequencing tests but it doesn\u0027t cover the warning line",
+      "parentUuid": "2cb2cc26_b588dea1",
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a3fe7258_30e5ca93",
