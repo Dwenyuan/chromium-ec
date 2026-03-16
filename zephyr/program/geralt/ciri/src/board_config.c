@@ -11,6 +11,7 @@
 #include "driver/accelgyro_lsm6dsm.h"
 #include "gpio/gpio_int.h"
 #include "hooks.h"
+#include "keyboard_scan.h"
 #include "motion_sense.h"
 #include "motionsense_sensors.h"
 
@@ -49,3 +50,12 @@ __override struct dps_config_t dps_config = {
 	.t_check = 5 * USEC_PER_SEC,
 	.is_more_efficient = NULL,
 };
+
+void kb_layout_init(void)
+{
+	/*
+	 * Increase delay before the next key scan to prevent from WDT reset
+	 */
+	keyscan_config.min_post_scan_delay_us = 2 * USEC_PER_MSEC;
+}
+DECLARE_HOOK(HOOK_INIT, kb_layout_init, HOOK_PRIO_POST_FIRST);
