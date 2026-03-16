@@ -381,6 +381,30 @@
       },
       "revId": "f9e3c583baa225832687edf2cef5622d45669124",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "866ff552_45beddc2",
+        "filename": "zephyr/test/hwtest/src/flash_protection_rw.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-03-16T23:35:18Z",
+      "side": 1,
+      "message": "Ok, let\u0027s ignore this. Thanks for checking.",
+      "parentUuid": "4e7d412e_2ecd1afe",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 35
+      },
+      "revId": "f9e3c583baa225832687edf2cef5622d45669124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
