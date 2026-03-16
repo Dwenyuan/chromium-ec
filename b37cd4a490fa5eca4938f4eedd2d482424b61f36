@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c91861f6_0edd252b",
+        "filename": "zephyr/program/geralt/ciri/src/board_config.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1523797
+      },
+      "writtenOn": "2026-03-16T21:51:21Z",
+      "side": 1,
+      "message": "Should the initial value of this be a Kconfig?",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 58
+      },
+      "revId": "b37cd4a490fa5eca4938f4eedd2d482424b61f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
