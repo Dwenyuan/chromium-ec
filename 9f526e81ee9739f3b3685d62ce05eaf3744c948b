@@ -431,6 +431,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ede67a96_dbd59317",
+        "filename": "zephyr/test/ap_power/src/boards/atriarvp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-03-16T18:50:03Z",
+      "side": 1,
+      "message": "1. Is that to say that the coverage of `rvp_board_power.c` under existing tests is everything but that line?\n2. I\u0027m still familiarizing myself with the existing framework, but I don\u0027t see where the existing MTL sequencing tests are checking the power signals that were set or waited upon in `board_ap_power_force_shutdown`. It looks like the MTL tests have [their own implementation](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/platform/ec/zephyr/test/ap_power/src/boards/meteorlake.c;l\u003d19;drc\u003d1a3deb82db5760bd7490e1f51bef24dc746b1a37) of that function.",
+      "parentUuid": "825e2ab3_7f5073e0",
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a3fe7258_30e5ca93",
