@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b009da00_76a9fcd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-03-16T17:28:59Z",
+      "side": 1,
+      "message": "A few different thoughts on how the test should be structured for more meaningful asserts. I\u0027m not sure which will be the most practical.",
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68cfebb0_0571bed7",
@@ -84,6 +101,58 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f701b1d4_3dfe9fe1",
+        "filename": "zephyr/program/atria/src/rvp_board_power.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-03-16T17:28:59Z",
+      "side": 1,
+      "message": "If you mean the overall test timeout, that can be adjusted in `testcase.yaml`. Since the 30 ms delay is apparently part of the requirements for normal behavior, the test should use and check it if possible.",
+      "parentUuid": "da5a8471_dc82370e",
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "741ee2e2_cf157083",
+        "filename": "zephyr/program/atria/src/rvp_board_power.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-03-16T17:28:59Z",
+      "side": 1,
+      "message": "I see that other models have given this function external linkage, but it looks like it generally only gets used in its own file, if at all. Can it be `static` or maybe `test_static`?\n\nAlso, it doesn\u0027t look like it needs to be `void`. More on that in the test file.",
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "971f8df6_8becb4ce",
+        "filename": "zephyr/program/atria/src/rvp_board_power.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-03-16T17:28:59Z",
+      "side": 1,
+      "message": "Tracing through `AP_POWER_APP_STATE_DEFINE`, indicates that this function and the exit function are of type `state_method` and should return `void`, whereas the run function should return `enum smf_state_result`.\n\nIt looks like existing usages are not consistent with this. I think the UB they invoke is probably benign, but I should probably try to clean that up.",
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f41d2b3_a69ef86c",
         "filename": "zephyr/program/atria/src/rvp_board_power.c",
         "patchSetId": 8
@@ -136,6 +205,24 @@
       "side": 1,
       "message": "The test code doesn\u0027t allow for a null value in the G3 exit for some reason. I\u0027ll double check it again but that doesn\u0027t seem to be the case with S0",
       "parentUuid": "144bd639_e4d13353",
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a683583d_c53223fc",
+        "filename": "zephyr/program/atria/src/rvp_board_power.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-03-16T17:28:59Z",
+      "side": 1,
+      "message": "Ideally, we could understand the discrepancy better and make the test code more tolerant. If not, I think a short explanatory comment would be helpful here.",
+      "parentUuid": "343d2c62_4f84248d",
       "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -223,6 +310,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33ce26cd_8a1a28ef",
+        "filename": "zephyr/test/ap_power/src/boards/atriarvp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-03-16T17:28:59Z",
+      "side": 1,
+      "message": "The way this seems to work right now, it\u0027s reaching into the board power code to call specific functions. Should the test instead be doing something to provoke the power sequencing code to enter the G3 state and then checking that the power signal values are consistent with that state?",
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25b2dda4_f8d03f40",
+        "filename": "zephyr/test/ap_power/src/boards/atriarvp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-03-16T17:28:59Z",
+      "side": 1,
+      "message": "Assuming that the return-value assertion described below works, there should also be a test for the success case.",
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e30a1d9f_dbf8f121",
         "filename": "zephyr/test/ap_power/src/boards/atriarvp.c",
         "patchSetId": 8
@@ -252,6 +373,41 @@
       "side": 1,
       "message": "This is just meant to test the RSMRST fail case here:\n```\nif (power_signal_get(PWR_RSMRST_PWRGD))\n\tLOG_WRN(\"RSMRST_PWRGD didn\u0027t go low!  Assuming G3.\");\n```\nCan check the log for this print out but with the 0ms delay it might be missed in some cases",
       "parentUuid": "e30a1d9f_dbf8f121",
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cb2cc26_b588dea1",
+        "filename": "zephyr/test/ap_power/src/boards/atriarvp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-03-16T17:28:59Z",
+      "side": 1,
+      "message": "If possible, I\u0027d prefer not to write tests that check log output. That shouldn\u0027t be part of the contract of our code components. That being said, it generally is possible with sufficient synchronization in the test.\n\nI think I have a better idea, though. Right now, `board_ap_power_force_shutdown` returns `void`, and nothing appears to depend on it having that return type. I\u0027d suggest giving it a meaningful return type, e.g. `bool`, and checking that value both in `board_ap_power_action_g3_entry` and in this test. The test would assert on the return value.\n\nMaybe it would make sense to do the actual logging in `board_ap_power_action_g3_entry`, but that\u0027s not important for the test.",
+      "parentUuid": "e118dee8_a4da16f0",
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3fe7258_30e5ca93",
+        "filename": "zephyr/test/ap_power/testcase.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-03-16T17:28:59Z",
+      "side": 1,
+      "message": "Here is where you would add a `timeout:` entry, similar to those in `zephyr/test/drivers/testcase.yaml`.",
       "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
