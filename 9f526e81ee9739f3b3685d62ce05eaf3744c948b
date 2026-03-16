@@ -236,6 +236,24 @@
       "message": "This doesn\u0027t look like it\u0027s asserting anything. Do you want to check for the warning log? Is there a more ergonomic way of checking that the timeout condition triggered?",
       "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e118dee8_a4da16f0",
+        "filename": "zephyr/test/ap_power/src/boards/atriarvp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-16T15:20:25Z",
+      "side": 1,
+      "message": "This is just meant to test the RSMRST fail case here:\n```\nif (power_signal_get(PWR_RSMRST_PWRGD))\n\tLOG_WRN(\"RSMRST_PWRGD didn\u0027t go low!  Assuming G3.\");\n```\nCan check the log for this print out but with the 0ms delay it might be missed in some cases",
+      "parentUuid": "e30a1d9f_dbf8f121",
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
