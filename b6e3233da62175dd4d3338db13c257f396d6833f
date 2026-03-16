@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07670f3f_b602707d",
+        "filename": "common/battery_fuel_gauge.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1501901
+      },
+      "writtenOn": "2026-03-16T09:45:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f411cfe4_d3ec60f3",
+      "range": {
+        "startLine": 224,
+        "startChar": 2,
+        "endLine": 224,
+        "endChar": 3
+      },
+      "revId": "b6e3233da62175dd4d3338db13c257f396d6833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b01e9bb4_b4e72d3d",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-03-16T08:54:02Z",
       "side": 1,
       "message": "The actual behavior is:\n\n\"EC will use the default battery configuration first and then retry the initialization multiple times to see if the battery is ready.\"",
+      "range": {
+        "startLine": 236,
+        "startChar": 3,
+        "endLine": 237,
+        "endChar": 53
+      },
+      "revId": "b6e3233da62175dd4d3338db13c257f396d6833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d75538c8_89107c71",
+        "filename": "zephyr/Kconfig.battery",
+        "patchSetId": 5
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1501901
+      },
+      "writtenOn": "2026-03-16T09:45:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b01e9bb4_b4e72d3d",
       "range": {
         "startLine": 236,
         "startChar": 3,
