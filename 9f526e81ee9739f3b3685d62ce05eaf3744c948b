@@ -449,6 +449,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "955cfcfe_f23195c9",
+        "filename": "zephyr/test/ap_power/src/boards/atriarvp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-16T19:01:03Z",
+      "side": 1,
+      "message": "Correct the atriarvp.c file is only to cover the lines that were not covered by the other tests. Without that file its around 88% covered based on the twister coverage report",
+      "parentUuid": "ede67a96_dbd59317",
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a3fe7258_30e5ca93",
