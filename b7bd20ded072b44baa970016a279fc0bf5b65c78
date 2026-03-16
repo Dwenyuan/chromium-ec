@@ -70,6 +70,30 @@
       },
       "revId": "b7bd20ded072b44baa970016a279fc0bf5b65c78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b496a7f8_026a3b8e",
+        "filename": "util/elan/globalData.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 4699568
+      },
+      "writtenOn": "2026-03-16T09:24:57Z",
+      "side": 1,
+      "message": "It is hard to change the library from hidapi to libusb this moment. If we change the boot device setting from hid to usb, it will impact the schedule, many tests have to re-run again.",
+      "parentUuid": "b045b5d9_c3a80637",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 26
+      },
+      "revId": "b7bd20ded072b44baa970016a279fc0bf5b65c78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
