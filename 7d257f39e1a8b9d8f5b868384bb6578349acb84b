@@ -70,6 +70,30 @@
       },
       "revId": "7d257f39e1a8b9d8f5b868384bb6578349acb84b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25a8278b_9055555b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-03-17T23:03:52Z",
+      "side": 1,
+      "message": "Ok, it looks like \"Uploader\" is now correctly set to `michael.cheng@elan.corp-partner.google.com`. From the gerrit documentation, it looks like we can\u0027t change the \"Owner\".\n\nCan you re-upload the change as a new CL, making sure to use `michael.cheng@elan.corp-partner.google.com`?",
+      "parentUuid": "bbc68b4a_be26a8b5",
+      "range": {
+        "startLine": 2,
+        "startChar": 12,
+        "endLine": 2,
+        "endChar": 52
+      },
+      "revId": "7d257f39e1a8b9d8f5b868384bb6578349acb84b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
