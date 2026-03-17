@@ -22,6 +22,30 @@
       },
       "revId": "553ce84c2578004feb7988f21333777f8ff21f80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4e6644c_73b2e19a",
+        "filename": "zephyr/program/atria/rvp_battery.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-17T22:03:07Z",
+      "side": 1,
+      "message": "I brought this in line with PTLRVP as it is using the same battery",
+      "parentUuid": "d4ea17ed_aa664e5d",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 28
+      },
+      "revId": "553ce84c2578004feb7988f21333777f8ff21f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
