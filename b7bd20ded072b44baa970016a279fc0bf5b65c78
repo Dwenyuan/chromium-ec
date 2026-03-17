@@ -94,6 +94,30 @@
       },
       "revId": "b7bd20ded072b44baa970016a279fc0bf5b65c78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26173d45_1fe5ef2f",
+        "filename": "util/elan/globalData.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-03-17T22:59:30Z",
+      "side": 1,
+      "message": "\u003e It is hard to change the library from hidapi to libusb this moment. If we change the boot device setting from hid to usb, it will impact the schedule, many tests have to re-run again.\n\nI was suggesting you change the IAP tool library from `hidapi` to `libusb`, not change the bootloader. It looks like the code you\u0027re using in the IAP tool is just doing simple read/write operations to specific endpoints with a hardcoded VID/PID. You should be able to do that directly with `libusb`.",
+      "parentUuid": "b496a7f8_026a3b8e",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 26
+      },
+      "revId": "b7bd20ded072b44baa970016a279fc0bf5b65c78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
