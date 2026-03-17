@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f1b2ac0_04f4cd89",
+        "filename": "zephyr/drivers/cros_rtc/cros_rtc_it8xxx2.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-03-17T15:07:22Z",
+      "side": 1,
+      "message": "just use defines if you don\u0027t need the enum, the code relies on one being 0 and the other being 1, no point having the value opaque",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 2
+      },
+      "revId": "557fced9af249d2e217fc99df64fbd513c8a51b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a618dc1_91b3705e",
+        "filename": "zephyr/drivers/cros_rtc/cros_rtc_it8xxx2.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-03-17T15:07:22Z",
+      "side": 1,
+      "message": "same, just use defines",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 2
+      },
+      "revId": "557fced9af249d2e217fc99df64fbd513c8a51b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f9d4066_c7a9270f",
+        "filename": "zephyr/drivers/cros_rtc/cros_rtc_it8xxx2.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-03-17T15:07:22Z",
+      "side": 1,
+      "message": "should there be an exit condition here? and use WAIT_FOR, these infinite loops are a bit scary",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 2
+      },
+      "revId": "557fced9af249d2e217fc99df64fbd513c8a51b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0e1c207_5bd96cb5",
+        "filename": "zephyr/drivers/cros_rtc/cros_rtc_it8xxx2.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-03-17T15:07:22Z",
+      "side": 1,
+      "message": "hey there\u0027s a lot of these read-modify-update patterns in the code, would it make sense to have a helper function to do these? like a dedicated \"update\" function with bit and bitmask, make the code more compact",
+      "range": {
+        "startLine": 511,
+        "startChar": 0,
+        "endLine": 514,
+        "endChar": 56
+      },
+      "revId": "557fced9af249d2e217fc99df64fbd513c8a51b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32c36933_c9c76417",
+        "filename": "zephyr/dts/bindings/cros_rtc/ite,it8xxx2-cros-rtc.yaml",
+        "patchSetId": 16
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-03-17T15:07:22Z",
+      "side": 1,
+      "message": "extra blank line, drop",
+      "revId": "557fced9af249d2e217fc99df64fbd513c8a51b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
