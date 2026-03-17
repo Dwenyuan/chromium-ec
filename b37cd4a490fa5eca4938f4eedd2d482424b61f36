@@ -46,6 +46,30 @@
       },
       "revId": "b37cd4a490fa5eca4938f4eedd2d482424b61f36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eccd3e9_2443d7b8",
+        "filename": "zephyr/program/geralt/ciri/src/board_config.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-03-17T00:06:19Z",
+      "side": 1,
+      "message": "hey so you can set the initial values from devicetree, add a node like\n\n```\n        cros-keyscan {\n                compatible \u003d \"cros-ec,keyscan\";\n                min-post-scan-delay \u003d \u003c2000\u003e;\n        };\n```\n\nto the device deviectree file, just copy it from `zephyr/program/nissa/anraggar/keyboard.dtsi` or `zephyr/program/nissa/teliks/keyboard.dtsi`",
+      "parentUuid": "3f385809_6ac5dfdb",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 58
+      },
+      "revId": "b37cd4a490fa5eca4938f4eedd2d482424b61f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
