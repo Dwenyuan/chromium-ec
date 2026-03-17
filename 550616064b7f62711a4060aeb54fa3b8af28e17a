@@ -87,6 +87,60 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5b6be11_79ea00d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4699568
+      },
+      "writtenOn": "2026-03-17T06:02:21Z",
+      "side": 1,
+      "message": "Fixed and Uploaded to patch set 10.",
+      "parentUuid": "d98e0d24_6b74fdd4",
+      "revId": "550616064b7f62711a4060aeb54fa3b8af28e17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "156a88f9_b2084dec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4699568
+      },
+      "writtenOn": "2026-03-17T06:02:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53e33fb8_a7d5fa39",
+      "revId": "550616064b7f62711a4060aeb54fa3b8af28e17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d656516_b4337784",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4699568
+      },
+      "writtenOn": "2026-03-17T06:02:21Z",
+      "side": 1,
+      "message": "Fixed and Uploaded to patch set 10.",
+      "parentUuid": "02a86f52_5d9f2d52",
+      "revId": "550616064b7f62711a4060aeb54fa3b8af28e17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f583cf7d_bcb19589",
@@ -100,6 +154,30 @@
       "writtenOn": "2026-03-09T23:31:22Z",
       "side": 1,
       "message": "All files need a copyright header. `repo upload` will warn when this is missing.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 24
+      },
+      "revId": "550616064b7f62711a4060aeb54fa3b8af28e17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0aa9fe6_bca07579",
+        "filename": "util/elan/src/filecontrol.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4699568
+      },
+      "writtenOn": "2026-03-17T06:02:21Z",
+      "side": 1,
+      "message": "Fixed and Uploaded to patch set 10.",
+      "parentUuid": "f583cf7d_bcb19589",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -133,6 +211,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "613e1a57_29be0534",
+        "filename": "util/elan/src/globalData.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 4699568
+      },
+      "writtenOn": "2026-03-17T06:02:21Z",
+      "side": 1,
+      "message": "Fixed and Uploaded to patch set 10.",
+      "parentUuid": "4cbccf0f_317dd705",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 33
+      },
+      "revId": "550616064b7f62711a4060aeb54fa3b8af28e17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c865664d_f2ee6626",
@@ -146,6 +248,30 @@
       "writtenOn": "2026-03-09T23:30:48Z",
       "side": 1,
       "message": "Since this is commented out, the build fails:\n\n```\n  make utils-host -j\n  VERSION ec_version.h\n  HOSTCXX  util/ectool\n  HOSTCXX  util/ec_parse_panicinfo\n  HOSTCXX  util/lbplay\n  HOSTCXX  util/stm32mon\n  HOSTCXX  util/stm32mon_static\n  HOSTCXX  util/lbcc\n  HOSTCXX  util/iteflash\n  HOSTCXX  util/itecomdbgr\n  HOSTCXX  util/cbi-util\n  HOSTCXX  util/ec_coredump\n  HOSTCXX  util/rtkupdate\n  HOSTCXX  util/uartupdatetool\n  HOSTCXX  util/elaniap\nutil/elan/src/iapcontrol.cc:730:6: error: variable \u0027enumCnt\u0027 set but not used [-Werror,-Wunused-but-set-variable]\n  730 |         int enumCnt \u003d 0;\n      |             ^\n1 error generated.\nmake: *** [Makefile.rules:284: build/host/util/elaniap] Error 1\nmake: *** Waiting for unfinished jobs....\n```",
+      "range": {
+        "startLine": 760,
+        "startChar": 0,
+        "endLine": 760,
+        "endChar": 65
+      },
+      "revId": "550616064b7f62711a4060aeb54fa3b8af28e17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5343a66_46cc818d",
+        "filename": "util/elan/src/iapcontrol.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 4699568
+      },
+      "writtenOn": "2026-03-17T06:02:21Z",
+      "side": 1,
+      "message": "Fixed and Uploaded to patch set 10.",
+      "parentUuid": "c865664d_f2ee6626",
       "range": {
         "startLine": 760,
         "startChar": 0,

@@ -46,6 +46,30 @@
       },
       "revId": "7d257f39e1a8b9d8f5b868384bb6578349acb84b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbc68b4a_be26a8b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 4699568
+      },
+      "writtenOn": "2026-03-17T06:02:21Z",
+      "side": 1,
+      "message": "Already create new partner account (michael.cheng@elan.corp-partner.google.com). Marked as resolved.",
+      "parentUuid": "8a845b66_922cea24",
+      "range": {
+        "startLine": 2,
+        "startChar": 12,
+        "endLine": 2,
+        "endChar": 52
+      },
+      "revId": "7d257f39e1a8b9d8f5b868384bb6578349acb84b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
