@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6d1c180_26a3e346",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2026-03-18T18:52:40Z",
+      "side": 1,
+      "message": "This is fine to merge, but we might consider forking flash_ec so that the version under platform/ec only supports zephyr (or supports zephry as a the default), and removing zephyr hooks in the ec-legacy version.",
+      "revId": "2d94b86957409df7a9e8ab629dbde0fbeb261314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
