@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ec7b643_be0fd279",
+        "filename": "zephyr/program/atria/power_signals.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-18T18:49:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68cfebb0_0571bed7",
+      "range": {
+        "startLine": 63,
+        "startChar": 22,
+        "endLine": 63,
+        "endChar": 29
+      },
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e818442_76b9e84f",
@@ -54,6 +78,30 @@
       "writtenOn": "2026-03-13T16:12:39Z",
       "side": 1,
       "message": "Not a VW",
+      "range": {
+        "startLine": 69,
+        "startChar": 22,
+        "endLine": 69,
+        "endChar": 29
+      },
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12a4e4b3_c1f5bdc5",
+        "filename": "zephyr/program/atria/power_signals.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-18T18:49:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e818442_76b9e84f",
       "range": {
         "startLine": 69,
         "startChar": 22,
@@ -117,6 +165,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7462e80f_60ed4539",
+        "filename": "zephyr/program/atria/src/rvp_board_power.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-18T18:49:46Z",
+      "side": 1,
+      "message": "The tests have their own timeouts that were causing the issue test_ap_pwrseq_3_sleep_reset and test_ap_pwrseq_6 both were timing out before the signals returned due to the 30ms timeout. I instead increased both of those timeouts by 50ms so that there is a bigger window for the board code to finish executing.",
+      "parentUuid": "f701b1d4_3dfe9fe1",
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "741ee2e2_cf157083",
@@ -130,6 +196,24 @@
       "writtenOn": "2026-03-16T17:28:59Z",
       "side": 1,
       "message": "I see that other models have given this function external linkage, but it looks like it generally only gets used in its own file, if at all. Can it be `static` or maybe `test_static`?\n\nAlso, it doesn\u0027t look like it needs to be `void`. More on that in the test file.",
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "651c460e_49b6c15b",
+        "filename": "zephyr/program/atria/src/rvp_board_power.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-18T18:49:46Z",
+      "side": 1,
+      "message": "I think void is the right return since you should always end up in G3 regardless of any issues since PWROK is being deasserted",
+      "parentUuid": "741ee2e2_cf157083",
       "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -151,6 +235,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e93f3bb5_d3a6f279",
+        "filename": "zephyr/program/atria/src/rvp_board_power.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-18T18:49:46Z",
+      "side": 1,
+      "message": "AP_POWER_APP_STATE_DEFINE is expecting int *(void*) as the return value for all 3 functions. the SMF layer is doing the conversion to enum smf_state_result or void. It definitely looks wrong but compiling makes sense to me here. I added static to this function since there is no reason to have left it out",
+      "parentUuid": "971f8df6_8becb4ce",
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f41d2b3_a69ef86c",
@@ -164,6 +266,30 @@
       "writtenOn": "2026-03-13T16:12:39Z",
       "side": 1,
       "message": "Use the common [`cse_early_rec.c`](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/platform/ec/zephyr/drivers/cse_early_rec/cse_early_rec.c?q\u003dcse_early_rec.c) driver.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 42
+      },
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12c1d0d5_60486bbc",
+        "filename": "zephyr/program/atria/src/rvp_board_power.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-18T18:49:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f41d2b3_a69ef86c",
       "range": {
         "startLine": 66,
         "startChar": 0,
@@ -227,6 +353,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3916ac84_a26cc731",
+        "filename": "zephyr/program/atria/src/rvp_board_power.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-18T18:49:46Z",
+      "side": 1,
+      "message": "was able to remove this. The header file that was causing the issue was moved to the test file.",
+      "parentUuid": "a683583d_c53223fc",
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31597f52_72e9716b",
@@ -262,6 +406,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f851c2f8_8abfefcd",
+        "filename": "zephyr/program/atria/src/rvp_board_power.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-18T18:49:46Z",
+      "side": 1,
+      "message": "Moved these to the atriarvp.c test file",
+      "parentUuid": "7db29fe2_ba1a026f",
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b5ca2af_155e067a",
@@ -285,6 +447,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98da59a1_0809f8a4",
+        "filename": "zephyr/test/ap_power/src/ap_pwrseq.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-18T18:49:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b5ca2af_155e067a",
+      "range": {
+        "startLine": 214,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 55
+      },
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae997994_0a929235",
@@ -298,6 +484,30 @@
       "writtenOn": "2026-03-13T16:12:39Z",
       "side": 1,
       "message": "Delete",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 5
+      },
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "167f7761_f54eeb75",
+        "filename": "zephyr/test/ap_power/src/ap_pwrseq.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-18T18:49:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae997994_0a929235",
       "range": {
         "startLine": 237,
         "startChar": 0,
@@ -356,6 +566,24 @@
       "writtenOn": "2026-03-16T17:28:59Z",
       "side": 1,
       "message": "Assuming that the return-value assertion described below works, there should also be a test for the success case.",
+      "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aae1894_2a1a4224",
+        "filename": "zephyr/test/ap_power/src/boards/atriarvp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-18T18:49:46Z",
+      "side": 1,
+      "message": "The success case is already covered by the main AP power tests",
+      "parentUuid": "25b2dda4_f8d03f40",
       "revId": "9f526e81ee9739f3b3685d62ce05eaf3744c948b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
