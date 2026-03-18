@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d2881dc_03db4aba",
+        "filename": "zephyr/drivers/cros_rtc/cros_rtc_it8xxx2.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1273969
+      },
+      "writtenOn": "2026-03-18T03:06:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f1b2ac0_04f4cd89",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 2
+      },
+      "revId": "557fced9af249d2e217fc99df64fbd513c8a51b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a618dc1_91b3705e",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-03-17T15:07:22Z",
       "side": 1,
       "message": "same, just use defines",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 2
+      },
+      "revId": "557fced9af249d2e217fc99df64fbd513c8a51b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04365f7d_fa08de2e",
+        "filename": "zephyr/drivers/cros_rtc/cros_rtc_it8xxx2.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1273969
+      },
+      "writtenOn": "2026-03-18T03:06:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a618dc1_91b3705e",
       "range": {
         "startLine": 107,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27ab7a27_aaafa50f",
+        "filename": "zephyr/drivers/cros_rtc/cros_rtc_it8xxx2.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1273969
+      },
+      "writtenOn": "2026-03-18T03:06:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f9d4066_c7a9270f",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 2
+      },
+      "revId": "557fced9af249d2e217fc99df64fbd513c8a51b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0e1c207_5bd96cb5",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c880cb2_2349127d",
+        "filename": "zephyr/drivers/cros_rtc/cros_rtc_it8xxx2.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1273969
+      },
+      "writtenOn": "2026-03-18T03:06:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0e1c207_5bd96cb5",
+      "range": {
+        "startLine": 511,
+        "startChar": 0,
+        "endLine": 514,
+        "endChar": 56
+      },
+      "revId": "557fced9af249d2e217fc99df64fbd513c8a51b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32c36933_c9c76417",
@@ -106,6 +202,24 @@
       "writtenOn": "2026-03-17T15:07:22Z",
       "side": 1,
       "message": "extra blank line, drop",
+      "revId": "557fced9af249d2e217fc99df64fbd513c8a51b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8344253a_d030853f",
+        "filename": "zephyr/dts/bindings/cros_rtc/ite,it8xxx2-cros-rtc.yaml",
+        "patchSetId": 16
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1273969
+      },
+      "writtenOn": "2026-03-18T03:06:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32c36933_c9c76417",
       "revId": "557fced9af249d2e217fc99df64fbd513c8a51b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
