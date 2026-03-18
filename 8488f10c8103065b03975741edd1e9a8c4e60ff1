@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9798cf16_54f93b28",
+        "filename": "zephyr/program/atria/src/rvp_board_power.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2026-03-18T20:07:12Z",
+      "side": 1,
+      "message": "Non-blocking.  You can use `WAIT_FOR` to match a more common pattern in Zephyr code.\n```\nif (!WAIT_FOR(power_signal_get(PWR_RSMRST_PWRGD) \u003d\u003d 0, TIMEOUT_IN_US,\n    k_msleep(1)) {\n    LOG_ERR(\"RSMRST_PWRGD didn\u0027t go low!  Assuming G3.\");\n}",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 6
+      },
+      "revId": "8488f10c8103065b03975741edd1e9a8c4e60ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
