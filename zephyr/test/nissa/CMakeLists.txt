@@ -388,3 +388,32 @@ if(CONFIG_TEST_NISSA_MELIKS)
     )
 endif()
 
+<<<<<<< HEAD   (9aa79c72f30b79df36860697addf4fe8bc79e435 BACKPORT: nissa: move code into RAM for most ITE boards)
+||||||| BASE   (e77988fac6ffac63c17ea44b8607459018414f07 Jaina: Add multiple keyboard for JP)
+target_sources_ifdef(
+        CONFIG_TEST_EPIC_SUB_BOARD
+        app PRIVATE
+        src/epic_sub_board.c
+        src/log_module.c
+        ${PLATFORM_EC_PROGRAM_DIR}/nissa/epic/src/sub_board.c)
+=======
+if(CONFIG_TEST_NISSA_DIRKSON)
+    zephyr_include_directories("${PLATFORM_EC_PROGRAM_DIR}/nissa/dirkson/include")
+    target_sources(
+            app PRIVATE
+            src/dirkson.c
+            ${PLATFORM_EC_PROGRAM_DIR}/nissa/dirkson/src/barrel_jack.c
+            ${PLATFORM_EC_PROGRAM_DIR}/nissa/dirkson/src/led.c
+            ${PLATFORM_EC_PROGRAM_DIR}/nissa/dirkson/src/hdmi.c
+            ${PLATFORM_EC_PROGRAM_DIR}/nissa/dirkson/src/thermal.c
+            ${PLATFORM_EC_PROGRAM_DIR}/nissa/dirkson/src/usbc.c
+    )
+endif()
+
+target_sources_ifdef(
+        CONFIG_TEST_EPIC_SUB_BOARD
+        app PRIVATE
+        src/epic_sub_board.c
+        src/log_module.c
+        ${PLATFORM_EC_PROGRAM_DIR}/nissa/epic/src/sub_board.c)
+>>>>>>> CHANGE (6822efd934b965da174253619f0cea408e55fc9f Nissa: Initial Zephyr EC image for Dirkson)
