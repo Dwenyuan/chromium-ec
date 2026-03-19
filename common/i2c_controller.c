@@ -55,7 +55,7 @@ SYS_INIT(init_port_mutex, POST_KERNEL, 50);
  * will incorrectly return true.  However, callers which failed to statically
  * lock the port will fail quickly.
  */
-STATIC_IF_NOT(CONFIG_ZTEST)
+ZTESTABLE_STATIC
 int i2c_port_is_locked(int port)
 {
 #ifdef CONFIG_I2C_MULTI_PORT_CONTROLLER
