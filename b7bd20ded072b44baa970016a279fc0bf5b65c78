@@ -118,6 +118,30 @@
       },
       "revId": "b7bd20ded072b44baa970016a279fc0bf5b65c78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9017dc80_3f2d29ff",
+        "filename": "util/elan/globalData.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 4699568
+      },
+      "writtenOn": "2026-03-19T05:57:55Z",
+      "side": 1,
+      "message": "Got it. I’m working on the library change and will provide further updates.",
+      "parentUuid": "26173d45_1fe5ef2f",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 26
+      },
+      "revId": "b7bd20ded072b44baa970016a279fc0bf5b65c78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
