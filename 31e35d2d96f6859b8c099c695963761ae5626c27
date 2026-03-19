@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16e7b4f5_d770eda9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546109
+      },
+      "writtenOn": "2026-03-19T09:20:13Z",
+      "side": 1,
+      "message": "@miyata.motoki1@fujitsu.corp-partner.google.com, could you check verified vote?",
+      "revId": "31e35d2d96f6859b8c099c695963761ae5626c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
