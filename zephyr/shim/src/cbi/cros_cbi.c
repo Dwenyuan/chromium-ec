@@ -10,7 +10,7 @@
 
 #include <zephyr/init.h>
 
-STATIC_IF_NOT(CONFIG_ZTEST) int cros_cbi_ec_init(void)
+ZTESTABLE_STATIC int cros_cbi_ec_init(void)
 {
 	if (IS_ENABLED(CONFIG_PLATFORM_EC_CBI_TRANSFER_EEPROM_FLASH)) {
 		cros_cbi_transfer_eeprom_to_flash();

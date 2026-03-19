@@ -578,6 +578,8 @@ enum ec_error_list {
 #ifndef CONFIG_ZEPHYR
 #define STATIC_IF_NOT(option) \
 	__cfg_select_build_assert(#option, option, extern, static)
+
+#define ZTESTABLE_STATIC static
 #else
 /*
  * Version of STATIC_IF_NOT for Zephyr, with similar considerations to STATIC_IF
