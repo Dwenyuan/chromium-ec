@@ -16,6 +16,24 @@
       "message": "The build fails for the `ocelotrvp-ite` project and potentially others:\n```\n[ocelotrvp-ite:ro] devicetree error: /tmp/zcompare-_bio4l5l/6d0585ddebe556d0f4fd9b7ed740191775ab32d8/modules/ec/zephyr/include/cros/ite/it8xxx2.dtsi:85 (column 18): parse error: expected number or parenthesized expression\n```",
       "revId": "ae859dd56fe4cc988d4d83b3e48d90c82367bdac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5b3a925_4f52b0e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273969
+      },
+      "writtenOn": "2026-03-20T00:26:06Z",
+      "side": 1,
+      "message": "Thanks for catching this and pointing it out!\n\nThis is caused by a recent upstream change: https://github.com/zephyrproject-rtos/zephyr/pull/105557\n\nThe IRQ number definition used in it8xxx2.dtsi hasn\u0027t been cherry-picked into the downstream tree yet, which results in the devicetree parse error. I\u0027ll wait for it to land downstream before re-triggering the CQ.",
+      "parentUuid": "116e66d4_b9cc27e1",
+      "revId": "ae859dd56fe4cc988d4d83b3e48d90c82367bdac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
