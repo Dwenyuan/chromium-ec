@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48e39b4b_d55ef955",
+        "filename": "zephyr/subsys/pd_controller/pdc_power_mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1717,
+      "author": {
+        "id": 1523797
+      },
+      "writtenOn": "2026-03-20T23:35:08Z",
+      "side": 1,
+      "message": "NIT - could update the comment to state only partner PDOs are supported.",
+      "range": {
+        "startLine": 1717,
+        "startChar": 23,
+        "endLine": 1717,
+        "endChar": 49
+      },
+      "revId": "0987f160c954a1517a2d4d54d8cc148441530dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
