@@ -16,6 +16,29 @@
       "message": "* This needs unit tests to verify we\u0027re sending SET_PDO in all cases.\n* The unit tests also need to check the cap mismatch behavior on the SET_RDO command.\n* Needs to be tested with TI PDC",
       "revId": "f83a057686a89840976f3c00549babca9d4d97c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d831540_15ca1f95",
+        "filename": "zephyr/subsys/pd_controller/pdc_power_mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5888,
+      "author": {
+        "id": 1523797
+      },
+      "writtenOn": "2026-03-20T23:48:18Z",
+      "side": 1,
+      "message": "Divide by 1000, otherwise you get microwatts.",
+      "range": {
+        "startLine": 5888,
+        "startChar": 0,
+        "endLine": 5888,
+        "endChar": 72
+      },
+      "revId": "f83a057686a89840976f3c00549babca9d4d97c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
