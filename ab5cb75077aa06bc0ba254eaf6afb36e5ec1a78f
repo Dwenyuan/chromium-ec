@@ -16,6 +16,24 @@
       "message": "@tomhughes@chromium.org\n\nI created this CL. However, I do not believe I should remove `imagetype_to_use\u003dImageType.RO` and `toggle_power\u003dTrue`. Those were part of the default `flash_physical` test. I see b/485668014 that report the same issue for the other flash tests.",
       "revId": "ab5cb75077aa06bc0ba254eaf6afb36e5ec1a78f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f9163df_5715b761",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-03-20T18:47:58Z",
+      "side": 1,
+      "message": "\u003e However, I do not believe I should remove imagetype_to_use\u003dImageType.RO and toggle_power\u003dTrue\n\nCorrect. Does it work if you keep those two things? (I don\u0027t think the `toggle_power` will have an effect on Renode test results, so I expect it should at least pass with that.)",
+      "parentUuid": "40f138f6_2fd0ef51",
+      "revId": "ab5cb75077aa06bc0ba254eaf6afb36e5ec1a78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
