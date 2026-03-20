@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce6b7ddd_b8b46227",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2026-03-20T23:31:19Z",
+      "side": 1,
+      "message": "* This needs unit tests to verify we\u0027re sending SET_PDO in all cases.\n* The unit tests also need to check the cap mismatch behavior on the SET_RDO command.\n* Needs to be tested with TI PDC",
+      "revId": "f83a057686a89840976f3c00549babca9d4d97c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
