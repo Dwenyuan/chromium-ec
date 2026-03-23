@@ -34,6 +34,24 @@
       "parentUuid": "40f138f6_2fd0ef51",
       "revId": "ab5cb75077aa06bc0ba254eaf6afb36e5ec1a78f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51cb562d_502eb498",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-03-23T15:55:27Z",
+      "side": 1,
+      "message": "It will work if I keep `toggle_power`. It does not work if I keep `                imagetype_to_use\u003dImageType.RO,`.\n\nI added back `toggle_power` and reduced the timeout to 150 sec.",
+      "parentUuid": "2f9163df_5715b761",
+      "revId": "ab5cb75077aa06bc0ba254eaf6afb36e5ec1a78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
