@@ -148,6 +148,21 @@ static void board_tcpc_init(void)
 
 	/* Enable TCPC interrupts. */
 	gpio_enable_interrupt(GPIO_USB_C0_C2_TCPC_INT_ODL);
+
+	/* The VBOFF_DET_P* pins are configured as outputs and connected to the
+	 * PPCs' FRS enable inputs. Therefore, the VBUS off fault should be
+	 * disabled.
+	 * TODO(b/469587422): This _should_ be unnecessary in board code,
+	 * because
+	 * 1. The TCPC should ignore this pin as a fault input when it's
+	 *    configured as a GPIO, and
+	 * 2. If the TCPC needs this feature to be disabled when the pin is
+	 *    disabled, that should be in the IO expander driver.
+	 */
+	tcpc_update8(USBC_PORT_C0, TCPC_REG_FAULT_CTRL,
+		     TCPC_REG_FAULT_CTRL_FORCE_OFF_VBUS, MASK_SET);
+	tcpc_update8(USBC_PORT_C2, TCPC_REG_FAULT_CTRL,
+		     TCPC_REG_FAULT_CTRL_FORCE_OFF_VBUS, MASK_SET);
 }
 DECLARE_HOOK(HOOK_INIT, board_tcpc_init, HOOK_PRIO_INIT_CHIPSET);
 
