@@ -52,6 +52,24 @@
       "parentUuid": "2f9163df_5715b761",
       "revId": "ab5cb75077aa06bc0ba254eaf6afb36e5ec1a78f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8101130b_7b1d6638",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-03-23T16:39:23Z",
+      "side": 1,
+      "message": "\u003e It does not work if I keep                 imagetype_to_use\u003dImageType.RO\n\nIn that case, let\u0027s split this test into two different tests, similar to `fp_transport_spi_ro` and `fp_transport_spi_rw`, so that we don\u0027t lose testing the RO case. We want to make sure all the locking stuff related to flash continues to work in RO.",
+      "parentUuid": "51cb562d_502eb498",
+      "revId": "ab5cb75077aa06bc0ba254eaf6afb36e5ec1a78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
