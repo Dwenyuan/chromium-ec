@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36fc2078_02eee14f",
+        "filename": "zephyr/drivers/cros_flash/cros_flash_npcx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-03-23T21:39:34Z",
+      "side": 1,
+      "message": "Another improvement from Gemini based on its review of this patch:\n\n### The Problem with Loop-Counting Timeouts\nIn the original patch, the timeout is calculated by dividing the total desired time by the sleep period:\n\n```c\n// 10 seconds / 10 microseconds \u003d 1,000,000 loops\nint timeout \u003d (10 * USEC_PER_SEC) / wait_period_us; \n\ndo {\n    cros_flash_npcx_get_status_reg(...); // This takes time!\n    k_usleep(wait_period_us);            // Sleeps for 10us\n} while (--timeout); \n```\nThe flaw here is that `cros_flash_npcx_get_status_reg()` executes a transaction over the SPI bus. If that transaction takes 5 microseconds, each loop actually takes 15 microseconds. Over 1,000,000 iterations, your intended 10-second timeout stretches to 15 seconds. If higher-priority threads interrupt this loop, it stretches even further.\n\n### The Zephyr Solution: Hardware-Backed Timekeeping\nZephyr provides APIs that read directly from the hardware\u0027s system timer (usually a dedicated hardware timer or RTC). This means the time tracking is absolute and immune to loop execution time or thread preemptions.\n\nFor a hardware polling loop like the one in the flash driver, the standard approach is to use Zephyr\u0027s **uptime API**. \n\nHere is how the logic changes when using `k_uptime_get()`, which returns the number of milliseconds since the system booted:\n\n```c\n#define NPCX_FLASH_TIMEOUT_MSEC (10 * MSEC_PER_SEC) /* 10 seconds */\n\nint cros_flash_npcx_wait_ready(const struct device *dev)\n{\n    const int wait_period_us \u003d 10;\n    \n    /* Calculate the exact absolute time when we should give up */\n    int64_t timeout_time \u003d k_uptime_get() + NPCX_FLASH_TIMEOUT_MSEC;\n\n    do {\n        uint8_t reg;\n        int ret \u003d cros_flash_npcx_get_status_reg(dev, SPI_NOR_CMD_RDSR, \u0026reg);\n        \n        if (ret !\u003d 0) {\n            return ret;\n        }\n\n        if ((reg \u0026 SPI_NOR_WIP_BIT) \u003d\u003d 0) {\n            return 0; /* Success! */\n        }\n        \n        k_usleep(wait_period_us);\n        \n    /* Check the actual system clock instead of a loop counter */\n    } while (k_uptime_get() \u003c timeout_time); \n\n    return -ETIMEDOUT;\n}\n```\n\n### `k_timeout_t` for Kernel Objects\nIf you were waiting on a Zephyr kernel object (like a semaphore, mutex, or message queue) instead of polling a hardware register, Zephyr uses the `k_timeout_t` struct. \n\nInstead of writing a loop, you pass a macro like `K_SECONDS(10)` or `K_MSEC(50)` directly into the kernel function, and the Zephyr scheduler handles putting the thread to sleep and waking it up precisely when the time expires or the object becomes available.",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 1
+      },
+      "revId": "5c83fde0c28769ae4051d6f268fdcb0636d7322e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
