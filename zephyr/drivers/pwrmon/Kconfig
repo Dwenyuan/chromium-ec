@@ -1,0 +1,15 @@
+# Copyright 2026 The ChromiumOS Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+config PWRMON
+	bool "Power monitoring"
+	help
+	  This option enables power monitoring which serves interface
+	  between AP and power monitors.
+
+config PWRMON_POWER_MONITOR_PAC194X
+	bool "PAC194x power monitor shim"
+	help
+	  This option enables shim for Microchip PAC194x/PAC195x family
+	  of power monitors.
