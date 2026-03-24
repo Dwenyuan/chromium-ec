@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "63a19278_c4e9c72c",
+        "filename": "zephyr/program/atria/src/rvp_board_power.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-03-24T16:03:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9798cf16_54f93b28",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 6
+      },
+      "revId": "8488f10c8103065b03975741edd1e9a8c4e60ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1f131438_5c3407b6",
         "filename": "zephyr/test/ap_power/src/boards/atriarvp.c",
         "patchSetId": 9
