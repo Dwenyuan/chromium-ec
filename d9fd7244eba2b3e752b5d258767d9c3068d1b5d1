@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96733333_56a14edc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-03-24T21:08:30Z",
+      "side": 1,
+      "message": "why do we call this test `flash_protection_rw`? I believe it jumps from RO to RW and verifies a few things in both images. The test name should be more generic??",
+      "revId": "d9fd7244eba2b3e752b5d258767d9c3068d1b5d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
