@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "646de450_682b6a18",
+        "filename": "zephyr/subsys/pd_controller/pdc_power_mgmt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2026-03-25T00:30:11Z",
+      "side": 1,
+      "message": "I put it here so that that this can be handled before the sub-state handlers and the `run_policy` sub-state which happens last.\nThe `enum cci_flag_t` definitions are not UCSI and are own creation.",
+      "parentUuid": "a65f34cc_99844a72",
+      "range": {
+        "startLine": 563,
+        "startChar": 1,
+        "endLine": 563,
+        "endChar": 18
+      },
+      "revId": "f90642f5811f500f392795871b7b6597df1ad5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99fb5dbe_1a6cb8eb",
         "filename": "zephyr/subsys/pd_controller/pdc_power_mgmt.c",
         "patchSetId": 3
