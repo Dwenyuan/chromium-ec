@@ -3136,6 +3136,9 @@ static void tc_attached_src_entry(const int port)
 			tcpm_set_msg_header(port, tc[port].power_role,
 					    tc[port].data_role);
 
+			/* Attached.SRC - enable AutoDischargeDisconnect */
+			tcpm_enable_auto_discharge_disconnect(port, 1);
+
 			/* Enable VBUS */
 			tc_src_power_on(port);
 
@@ -3144,9 +3147,7 @@ static void tc_attached_src_entry(const int port)
 
 			/*
 			 * Maintain VCONN supply state, whether ON or OFF, and
-			 * its data role / usb mux connections. Do not
-			 * re-enable AutoDischargeDisconnect until the swap is
-			 * completed and tc_pr_swap_complete is called.
+			 * its data role / usb mux connections.
 			 */
 		} else {
 			/*
