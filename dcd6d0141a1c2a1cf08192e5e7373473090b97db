@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85742090_2344f123",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2026-03-26T17:56:56Z",
+      "side": 1,
+      "message": "You can add `LOW_COVERAGE_REASON\u003dno test coverage for memory mapped drivers b:370072796`",
+      "revId": "dcd6d0141a1c2a1cf08192e5e7373473090b97db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b17a15ad_3c175291",
+        "filename": "zephyr/drivers/cros_system/cros_system_em32.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2026-03-26T17:56:56Z",
+      "side": 1,
+      "message": "Non-blocking, but the cros_system API probably isn\u0027t needed.  There can only be one such driver in the system.\nWe could have each driver directly define all the functions prototyped by cros_system.h\n\nZephyr upstream does this with the `pinctrl` driver model.",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 63
+      },
+      "revId": "dcd6d0141a1c2a1cf08192e5e7373473090b97db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
