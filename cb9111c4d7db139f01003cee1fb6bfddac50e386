@@ -22,6 +22,30 @@
       },
       "revId": "cb9111c4d7db139f01003cee1fb6bfddac50e386",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee73f745_09735dc2",
+        "filename": "zephyr/program/intelrvp/ptlrvp/src/board_power.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1352056
+      },
+      "writtenOn": "2026-03-26T21:49:52Z",
+      "side": 1,
+      "message": "\u003eThis code has been copied to most the fatcat variants. Do those files also need this fix?\n\nI would suggest to move this handler to a common file and pull it from each variant using `CMakeLists.txt`.\n\n\u003ewhy is this event needed on entry to S0?\n\nThis was added as part of b:469671113, I am not sure why was this required. In any case, it is proven to cause s0ix issues when sending event on run handler.\n\n\u003eShould this be moved the chipset common code?\n\nIf this is required for all platforms, we can add it into [x86_non_dsx_chipset_state_entry_cb](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/platform/ec/zephyr/subsys/ap_pwrseq/x86_non_dsx_chipset_power_state.c?q\u003dx86_non_dsx_chipset_state_entry_cb\u0026ss\u003dchromiumos%2Fchromiumos%2Fcodesearch).",
+      "parentUuid": "e287fefd_b63aa6f6",
+      "range": {
+        "startLine": 84,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 34
+      },
+      "revId": "cb9111c4d7db139f01003cee1fb6bfddac50e386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
