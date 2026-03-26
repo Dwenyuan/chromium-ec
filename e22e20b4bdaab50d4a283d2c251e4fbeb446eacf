@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "effd4870_04cbb5f9",
+        "filename": "common/power_button.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-03-26T11:24:27Z",
+      "side": 1,
+      "message": "How about having this if as an external if? You can avoid one else and unnecessary check of the gpio_btn_ign_in state check when the PB is released.",
+      "revId": "e22e20b4bdaab50d4a283d2c251e4fbeb446eacf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89f12e2f_83fa732b",
+        "filename": "common/power_button.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-03-26T11:24:27Z",
+      "side": 1,
+      "message": "Please add additional logging about ignoring the power button press/release.",
+      "revId": "e22e20b4bdaab50d4a283d2c251e4fbeb446eacf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e8e2d17_f194f41d",
+        "filename": "common/power_button.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-03-26T11:24:27Z",
+      "side": 1,
+      "message": "Just return here? For me ignore means as it wasn\u0027t touched (pressed or released) at all.",
+      "revId": "e22e20b4bdaab50d4a283d2c251e4fbeb446eacf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcd50d87_4e3d5ad0",
+        "filename": "zephyr/Kconfig.btn_ign",
+        "patchSetId": 13
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-03-26T11:24:27Z",
+      "side": 1,
+      "message": "Add if PLATFORM_EC_BTN_IGN_IN?",
+      "revId": "e22e20b4bdaab50d4a283d2c251e4fbeb446eacf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1d0965e_515784cd",
+        "filename": "zephyr/Kconfig.btn_ign",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-03-26T11:24:27Z",
+      "side": 1,
+      "message": "Change to milliseconds for better accuracy?\n\nAlso, add _S/MS at the end of config name.",
+      "revId": "e22e20b4bdaab50d4a283d2c251e4fbeb446eacf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e98ffbd1_35d7f92c",
+        "filename": "zephyr/Kconfig.btn_ign",
+        "patchSetId": 13
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-03-26T11:24:27Z",
+      "side": 1,
+      "message": "To be precise, it is ignore time after the Power Button itself, not BTN_IGN.",
+      "revId": "e22e20b4bdaab50d4a283d2c251e4fbeb446eacf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
