@@ -46,6 +46,30 @@
       },
       "revId": "cb9111c4d7db139f01003cee1fb6bfddac50e386",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c90db077_26171cf4",
+        "filename": "zephyr/program/intelrvp/ptlrvp/src/board_power.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1190764
+      },
+      "writtenOn": "2026-03-26T22:05:59Z",
+      "side": 1,
+      "message": "sounds like that\u0027s what adeel is pointing out:\nhttps://b.corp.google.com/issues/493955031#comment14",
+      "parentUuid": "ee73f745_09735dc2",
+      "range": {
+        "startLine": 84,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 34
+      },
+      "revId": "cb9111c4d7db139f01003cee1fb6bfddac50e386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
