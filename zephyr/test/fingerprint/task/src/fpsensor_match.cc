@@ -703,9 +703,6 @@ ZTEST_USER(fpsensor_match, test_match_error_mkbp_event)
 
 ZTEST_USER(fpsensor_match, test_match_no_match_keeps_stats_valid)
 {
-	/* Re-enable after mergring https://crrev.com/c/7707105 */
-	ztest_test_skip();
-
 	struct ec_response_fp_stats stats;
 
 	/* Load example template. */
