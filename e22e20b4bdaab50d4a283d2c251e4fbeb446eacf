@@ -177,6 +177,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e8ff03b_c90f61d3",
+        "filename": "zephyr/Kconfig.btn_ign",
+        "patchSetId": 13
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-03-30T14:38:22Z",
+      "side": 1,
+      "message": "True.",
+      "parentUuid": "b330791f_e12425a3",
+      "revId": "e22e20b4bdaab50d4a283d2c251e4fbeb446eacf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1d0965e_515784cd",
@@ -243,6 +261,24 @@
       "side": 1,
       "message": "Rephrased.",
       "parentUuid": "e98ffbd1_35d7f92c",
+      "revId": "e22e20b4bdaab50d4a283d2c251e4fbeb446eacf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39542712_f2570d08",
+        "filename": "zephyr/Kconfig.btn_ign",
+        "patchSetId": 13
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-03-30T14:38:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f54136ee_214a61bb",
       "revId": "e22e20b4bdaab50d4a283d2c251e4fbeb446eacf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

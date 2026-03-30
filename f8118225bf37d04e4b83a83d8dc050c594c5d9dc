@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2265ba64_dd35e844",
+        "filename": "common/power_button.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-03-30T14:38:22Z",
+      "side": 1,
+      "message": "Can you explain a bit more what it is needed?",
+      "revId": "f8118225bf37d04e4b83a83d8dc050c594c5d9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
