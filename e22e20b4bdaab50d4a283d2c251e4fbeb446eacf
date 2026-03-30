@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ab6ebfd_8787810b",
+        "filename": "common/power_button.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 4405694
+      },
+      "writtenOn": "2026-03-30T08:11:11Z",
+      "side": 1,
+      "message": "I changed order and made it one if (there were the same else actions).",
+      "parentUuid": "effd4870_04cbb5f9",
+      "revId": "e22e20b4bdaab50d4a283d2c251e4fbeb446eacf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89f12e2f_83fa732b",
         "filename": "common/power_button.c",
         "patchSetId": 13
@@ -31,6 +49,24 @@
       "writtenOn": "2026-03-26T11:24:27Z",
       "side": 1,
       "message": "Please add additional logging about ignoring the power button press/release.",
+      "revId": "e22e20b4bdaab50d4a283d2c251e4fbeb446eacf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8838c5e_35b3b28f",
+        "filename": "common/power_button.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 4405694
+      },
+      "writtenOn": "2026-03-30T08:11:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89f12e2f_83fa732b",
       "revId": "e22e20b4bdaab50d4a283d2c251e4fbeb446eacf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d33c44e9_97493bbd",
+        "filename": "common/power_button.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 4405694
+      },
+      "writtenOn": "2026-03-30T08:11:11Z",
+      "side": 1,
+      "message": "Done. I had to aldo add \u0027debounced_power_pressed \u003d 0;\u0027, looks like this is required to be consistent with new_pressed.",
+      "parentUuid": "4e8e2d17_f194f41d",
+      "revId": "e22e20b4bdaab50d4a283d2c251e4fbeb446eacf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fcd50d87_4e3d5ad0",
         "filename": "zephyr/Kconfig.btn_ign",
         "patchSetId": 13
@@ -65,6 +119,24 @@
       "writtenOn": "2026-03-26T11:24:27Z",
       "side": 1,
       "message": "Add if PLATFORM_EC_BTN_IGN_IN?",
+      "revId": "e22e20b4bdaab50d4a283d2c251e4fbeb446eacf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b330791f_e12425a3",
+        "filename": "zephyr/Kconfig.btn_ign",
+        "patchSetId": 13
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 4405694
+      },
+      "writtenOn": "2026-03-30T08:11:11Z",
+      "side": 1,
+      "message": "Isn\u0027t \u0027depends on PLATFORM_EC_BTN_IGN_IN\u0027 serving the same purpose?",
+      "parentUuid": "fcd50d87_4e3d5ad0",
       "revId": "e22e20b4bdaab50d4a283d2c251e4fbeb446eacf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fe189b7_e72591b5",
+        "filename": "zephyr/Kconfig.btn_ign",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 4405694
+      },
+      "writtenOn": "2026-03-30T08:11:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1d0965e_515784cd",
+      "revId": "e22e20b4bdaab50d4a283d2c251e4fbeb446eacf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e98ffbd1_35d7f92c",
@@ -99,6 +189,24 @@
       "writtenOn": "2026-03-26T11:24:27Z",
       "side": 1,
       "message": "To be precise, it is ignore time after the Power Button itself, not BTN_IGN.",
+      "revId": "e22e20b4bdaab50d4a283d2c251e4fbeb446eacf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f54136ee_214a61bb",
+        "filename": "zephyr/Kconfig.btn_ign",
+        "patchSetId": 13
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 4405694
+      },
+      "writtenOn": "2026-03-30T08:11:11Z",
+      "side": 1,
+      "message": "Rephrased.",
+      "parentUuid": "e98ffbd1_35d7f92c",
       "revId": "e22e20b4bdaab50d4a283d2c251e4fbeb446eacf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
