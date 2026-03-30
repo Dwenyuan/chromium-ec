@@ -16,6 +16,24 @@
       "message": "This is not needed, right?",
       "revId": "c2844829708af647014cad661ff0472eb84764ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "926409e9_896d2f91",
+        "filename": "common/power_button.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 4405694
+      },
+      "writtenOn": "2026-03-30T13:43:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f18af402_5e361410",
+      "revId": "c2844829708af647014cad661ff0472eb84764ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
