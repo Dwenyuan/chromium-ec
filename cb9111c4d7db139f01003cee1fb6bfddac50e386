@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb8db1fc_0927a88d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2026-03-30T15:58:02Z",
+      "side": 1,
+      "message": "The CL stack at https://crrev.com/c/7707754 implements a better fix.",
+      "revId": "cb9111c4d7db139f01003cee1fb6bfddac50e386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e287fefd_b63aa6f6",
