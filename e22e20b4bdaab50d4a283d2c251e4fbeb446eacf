@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b00c5d2d_971e4ce1",
+        "filename": "common/power_button.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-03-30T12:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ab6ebfd_8787810b",
+      "revId": "e22e20b4bdaab50d4a283d2c251e4fbeb446eacf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89f12e2f_83fa732b",
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "Done. I had to aldo add \u0027debounced_power_pressed \u003d 0;\u0027, looks like this is required to be consistent with new_pressed.",
       "parentUuid": "4e8e2d17_f194f41d",
+      "revId": "e22e20b4bdaab50d4a283d2c251e4fbeb446eacf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afc323b8_a5cf9cf8",
+        "filename": "common/power_button.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-03-30T12:50:17Z",
+      "side": 1,
+      "message": "Understood.",
+      "parentUuid": "d33c44e9_97493bbd",
       "revId": "e22e20b4bdaab50d4a283d2c251e4fbeb446eacf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

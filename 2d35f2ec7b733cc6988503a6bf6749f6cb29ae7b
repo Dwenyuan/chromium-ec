@@ -116,6 +116,24 @@
       "parentUuid": "f709100e_79d0291e",
       "revId": "2d35f2ec7b733cc6988503a6bf6749f6cb29ae7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "186cf41c_dd9f93a4",
+        "filename": "common/power_button.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-03-30T12:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25b32fec_c2bb42be",
+      "revId": "2d35f2ec7b733cc6988503a6bf6749f6cb29ae7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
