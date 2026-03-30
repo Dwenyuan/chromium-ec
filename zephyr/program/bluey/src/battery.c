@@ -55,6 +55,8 @@ static void board_battery_init(void)
 	/* Cache the battery static information */
 	if (battery_is_present() == BP_YES) {
 		update_static_battery_info();
+		/* Seed the charger_current_battery_params context */
+		charger_current_battery_params();
 		LOG_INF("battery static information cached");
 	}
 }
