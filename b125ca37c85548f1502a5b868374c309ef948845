@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "707e97a6_56496160",
+        "filename": "common/power_button.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-03-31T15:29:27Z",
+      "side": 1,
+      "message": "not sure I follow the logic, would you not want to trigger when `gpio_btn_ign_in` is changed and then ignore for 4 seconds? (instead of triggering on the actual power button press)",
+      "revId": "b125ca37c85548f1502a5b868374c309ef948845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb480cfd_bfeb5820",
+        "filename": "common/power_button.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-03-31T15:29:27Z",
+      "side": 1,
+      "message": "since this is Zephyr only code can you use `K_WORK_DELAYABLE_DEFINE`",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 47
+      },
+      "revId": "b125ca37c85548f1502a5b868374c309ef948845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35a5addf_7e67eff0",
+        "filename": "zephyr/Kconfig.btn_ign",
+        "patchSetId": 18
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-03-31T15:29:27Z",
+      "side": 1,
+      "message": "help typically goes last",
+      "revId": "b125ca37c85548f1502a5b868374c309ef948845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
