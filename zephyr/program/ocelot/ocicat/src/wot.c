@@ -197,32 +197,36 @@ void tchscr_event(enum gpio_signal signal)
 	// if (!(chipset_in_state(CHIPSET_STATE_STANDBY)))
 	// 	return;
 
-	if (!prev_backlight_on) {
-		LOG_INF("WOT: skip, BL OFF");
+	if (!(gpio_pin_get_dt(GPIO_DT_FROM_NODELABEL(gpio_ec_bl_detect))))
+		// LOG_INF("WOT: skip, BL OFF");
 		return;
-	}
 
 	LOG_INF("WOT: Touch INT triggered");
 
 	power_button_simulate_press(PWR_BTN_DURATION);
 }
 
-// static void tchscr_int_l_handler(void)
-// {
-// 	/* Only care when system is suspended */
-// 	if (!is_backlight_on)
-// 		return;
+static void tchscr_int_l_handler(void)
+{
+	/* Only care when system is suspended */
+	// if (!(chipset_in_state(CHIPSET_STATE_STANDBY)))
+	// 	return;
 
-// 	if (!(gpio_pin_get_dt(GPIO_DT_FROM_NODELABEL(gpio_ec_tchscr_int_l))))
-// 		return;
+	if (!(gpio_pin_get_dt(GPIO_DT_FROM_NODELABEL(gpio_ec_bl_detect))))
+		// LOG_INF("WOT: skip, BL OFF");
+		return;
 
-// 	LOG_INF("WOT: Touch INT asserted, send power button wake");
+	if ((gpio_pin_get_dt(GPIO_DT_FROM_NODELABEL(gpio_ec_tchscr_int_l))))
+		return;
 
-// 	/* Send power button wake event, Press duration 200ms*/
-// 	power_button_simulate_press(PWR_BTN_DURATION);
-// 	// ap_power_ev_send_callbacks(AP_POWER_S0IX_RESUME);
-// }
-// DECLARE_HOOK(HOOK_TICK, tchscr_int_l_handler, HOOK_PRIO_DEFAULT);
+	// LOG_INF("WOT: Touch INT asserted, send power button wake");
+	LOG_INF("WOT: INT test, INT triggered....");
+
+	/* Send power button wake event, Press duration 200ms*/
+	// power_button_simulate_press(PWR_BTN_DURATION);
+	// ap_power_ev_send_callbacks(AP_POWER_S0IX_RESUME);
+}
+DECLARE_HOOK(HOOK_TICK, tchscr_int_l_handler, HOOK_PRIO_DEFAULT);
 
 static void ts_wot_lid_change(void)
 {
