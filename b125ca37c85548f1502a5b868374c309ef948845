@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3dd032d_1b8fa446",
+        "filename": "common/power_button.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 4405694
+      },
+      "writtenOn": "2026-04-01T13:05:48Z",
+      "side": 1,
+      "message": "The logic is to ignore power button press for 4 seconds if btn_ign is asserted. So if power button gets pressed we check btn_ign state, start the timer and schedule another check after 4s. If after 4s power button is still pressed it is handled normally. It might happen that during those 4s btn_ign gets deasserted and it would not be handled but I think this case is not worth adding extra complication and the way is works now is still consistent. I am not sure what your idea is to trigger something on gpio_btn_ign_in change so if you could elaborate more.",
+      "parentUuid": "707e97a6_56496160",
+      "revId": "b125ca37c85548f1502a5b868374c309ef948845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb480cfd_bfeb5820",
         "filename": "common/power_button.c",
         "patchSetId": 18
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "606aa320_d76fa2a0",
+        "filename": "common/power_button.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 4405694
+      },
+      "writtenOn": "2026-04-01T13:05:48Z",
+      "side": 1,
+      "message": "DECLARE_DEFERRED is not added but only moved and whole code in this file is written in EC style and I would avoid micro refactoring while implementing this feature. If there is a Zephyr porting activity ongoing I will adjust if it is delivered before my CL. If Zephyr porting is delivered later it would be easier to adjust consistent code in my opinion.",
+      "parentUuid": "cb480cfd_bfeb5820",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 47
+      },
+      "revId": "b125ca37c85548f1502a5b868374c309ef948845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35a5addf_7e67eff0",
         "filename": "zephyr/Kconfig.btn_ign",
         "patchSetId": 18
@@ -54,6 +96,24 @@
       "writtenOn": "2026-03-31T15:29:27Z",
       "side": 1,
       "message": "help typically goes last",
+      "revId": "b125ca37c85548f1502a5b868374c309ef948845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14e1baa4_685d4f47",
+        "filename": "zephyr/Kconfig.btn_ign",
+        "patchSetId": 18
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 4405694
+      },
+      "writtenOn": "2026-04-01T13:05:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35a5addf_7e67eff0",
       "revId": "b125ca37c85548f1502a5b868374c309ef948845",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
