@@ -190,6 +190,30 @@
       },
       "revId": "0e0067952e1f943d6d78db8d943695fc48038777",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94c92ef3_bf0d1c06",
+        "filename": "Makefile.toolchain",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-04-01T18:57:53Z",
+      "side": 1,
+      "message": "Could you add a `TODO(b/498659924): move this to Makefile.rules so both gcc and clang use the same flags.` comment on the `HOST_CXXFLAGS+\u003d-std\u003dgnu++23` change so we have a reminder to fix this?\n\nOtherwise, LGTM.",
+      "parentUuid": "d6e1f675_d6b822e9",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 43
+      },
+      "revId": "0e0067952e1f943d6d78db8d943695fc48038777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
