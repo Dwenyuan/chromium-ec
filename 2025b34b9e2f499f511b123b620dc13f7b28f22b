@@ -22,6 +22,23 @@
       },
       "revId": "2025b34b9e2f499f511b123b620dc13f7b28f22b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72fe4b9e_c44c4c94",
+        "filename": "zephyr/drivers/cros_shi/cros_shi_npcx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2026-04-02T22:31:22Z",
+      "side": 1,
+      "message": "Would irq_lock() work here instead?",
+      "revId": "2025b34b9e2f499f511b123b620dc13f7b28f22b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
