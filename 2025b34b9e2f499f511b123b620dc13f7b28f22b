@@ -39,6 +39,24 @@
       "message": "Would irq_lock() work here instead?",
       "revId": "2025b34b9e2f499f511b123b620dc13f7b28f22b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0800f697_99dc5152",
+        "filename": "zephyr/drivers/cros_shi/cros_shi_npcx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1190764
+      },
+      "writtenOn": "2026-04-02T23:32:26Z",
+      "side": 1,
+      "message": "i don\u0027t know, but that would contradict the earlier comments\nabout preferring `__disable_irq`. we really need to check with nuvoton\n(original author) about their intent as these operations strike\nme as very nuanced. added bug for nuvoton to review this.",
+      "parentUuid": "72fe4b9e_c44c4c94",
+      "revId": "2025b34b9e2f499f511b123b620dc13f7b28f22b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
