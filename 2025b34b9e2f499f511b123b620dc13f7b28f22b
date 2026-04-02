@@ -57,6 +57,24 @@
       "parentUuid": "72fe4b9e_c44c4c94",
       "revId": "2025b34b9e2f499f511b123b620dc13f7b28f22b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2110f350_59d597fa",
+        "filename": "zephyr/drivers/cros_shi/cros_shi_npcx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1190764
+      },
+      "writtenOn": "2026-04-02T23:33:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0800f697_99dc5152",
+      "revId": "2025b34b9e2f499f511b123b620dc13f7b28f22b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
