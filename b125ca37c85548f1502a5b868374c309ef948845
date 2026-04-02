@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8248398c_7aee4d6b",
+        "filename": "common/power_button.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-02T11:09:07Z",
+      "side": 1,
+      "message": "so right now you ignore for 4 seconds when the button is pressed if btn_ign_in is asserted, so the start of the 4 second is when the button is pressed, not when the signal is asserted, for some reason I felt like the intent was to start the timer when the signal was asserted, not when the button was pressed, but if this is intentional I guess it\u0027s fine.",
+      "parentUuid": "e3dd032d_1b8fa446",
+      "revId": "b125ca37c85548f1502a5b868374c309ef948845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb480cfd_bfeb5820",
         "filename": "common/power_button.c",
         "patchSetId": 18
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "DECLARE_DEFERRED is not added but only moved and whole code in this file is written in EC style and I would avoid micro refactoring while implementing this feature. If there is a Zephyr porting activity ongoing I will adjust if it is delivered before my CL. If Zephyr porting is delivered later it would be easier to adjust consistent code in my opinion.",
       "parentUuid": "cb480cfd_bfeb5820",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 47
+      },
+      "revId": "b125ca37c85548f1502a5b868374c309ef948845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "027d14dd_4fb5c4f9",
+        "filename": "common/power_button.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-02T11:09:07Z",
+      "side": 1,
+      "message": "Sure.",
+      "parentUuid": "606aa320_d76fa2a0",
       "range": {
         "startLine": 206,
         "startChar": 0,
