@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cc8b4aa_ee77ae6e",
+        "filename": "test/fpsensor_debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-04-02T08:59:22Z",
+      "side": 1,
+      "message": "_v2.",
+      "range": {
+        "startLine": 301,
+        "startChar": 16,
+        "endLine": 301,
+        "endChar": 37
+      },
+      "revId": "8c4a6776a82d5b76a8393454b56940fef6af2122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
