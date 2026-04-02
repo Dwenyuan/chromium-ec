@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a22e85f_1711ec70",
+        "filename": "zephyr/drivers/cros_shi/cros_shi_npcx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2026-04-02T21:52:52Z",
+      "side": 1,
+      "message": "Non-blocking - we should ask Nuvoton to re-evaluate this code.\nBlocking faults in particular could lead to a HW watchdog that doesn\u0027t generate a warning and any debug information.",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 31
+      },
+      "revId": "2025b34b9e2f499f511b123b620dc13f7b28f22b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
