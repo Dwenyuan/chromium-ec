@@ -16,6 +16,23 @@
       "message": "TEST needs to include all auto tests:\natest -s $DUT_HOSTNAME DesktopFirmwareFingerprintHostTestCases\n\nand unit tests:\n./test/run_device_tests.py -b buccaneer --zephyr",
       "revId": "66e31292a2e23e747b7f8af9238712be3fc8834c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "768fec0f_4cfb9507",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-04-03T13:57:23Z",
+      "side": 1,
+      "message": "same thing here\n\n```\nCq-Depend: chrome-internal:7703202\n```",
+      "revId": "66e31292a2e23e747b7f8af9238712be3fc8834c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
