@@ -208,6 +208,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef9fe175_92483376",
+        "filename": "common/power_button.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-03T11:07:55Z",
+      "side": 1,
+      "message": "oh, right I missed it, thanks for clarifying.",
+      "parentUuid": "d36d3921_5fbf776e",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 16
+      },
+      "revId": "b125ca37c85548f1502a5b868374c309ef948845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35a5addf_7e67eff0",
