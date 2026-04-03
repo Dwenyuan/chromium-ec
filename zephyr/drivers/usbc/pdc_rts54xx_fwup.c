@@ -5,7 +5,9 @@
 
 /* LCOV_EXCL_START - non-shipping code */
 
+#include "console.h"
 #include "drivers/pdc.h"
+#include "flash.h"
 #include "pdc_rts54xx.h"
 #include "usbc/pdc_power_mgmt.h"
 
@@ -688,6 +690,63 @@ static int cmd_pdc_rtk_fwup_abort(const struct shell *sh, size_t argc,
 	return pdc_rts54xx_fwup_abort();
 }
 
+#define READ_SIZE 32
+static int cmd_pdc_rtk_fwup_read(const struct shell *sh, size_t argc,
+				 char **argv)
+{
+	uint32_t offset;
+	uint32_t length;
+	uint32_t bytes;
+	uint32_t read_size;
+	char out_buf[128];
+	uint8_t buf[READ_SIZE];
+	int err = 0;
+	size_t output_len;
+	uint32_t console_mask;
+
+	offset = shell_strtoul(argv[1], 0, &err);
+
+	if (err != 0) {
+		shell_error(sh, "Invalid offset argument: %s", argv[1]);
+		return err;
+	}
+
+	length = shell_strtoul(argv[2], 0, &err);
+
+	if (err != 0) {
+		shell_error(sh, "Invalid length argument: %s", argv[2]);
+		return err;
+	}
+
+	console_mask = console_channel_disable_all();
+
+	shell_info(sh, "RTK_FWUP: read 0x%08x bytes from offset 0x%08x", length,
+		   offset);
+
+	bytes = 0;
+	while (bytes < length) {
+		if ((length - bytes) > READ_SIZE) {
+			read_size = READ_SIZE;
+		} else {
+			read_size = length - bytes;
+		}
+
+		crec_flash_read(offset, read_size, buf);
+
+		base64_encode(out_buf, sizeof(out_buf), &output_len, buf,
+			      read_size);
+
+		shell_info(sh, "%s", out_buf);
+
+		offset += read_size;
+		bytes += read_size;
+	}
+
+	console_channel_restore(console_mask);
+
+	return 0;
+}
+
 SHELL_STATIC_SUBCMD_SET_CREATE(
 	sub_pdc_rtk_fwup_cmds,
 	SHELL_CMD_ARG(start, NULL,
@@ -711,6 +770,11 @@ SHELL_STATIC_SUBCMD_SET_CREATE(
 		SHELL_HELP("Recover from a failed or interrupted update session",
 			   NULL),
 		cmd_pdc_rtk_fwup_abort, 1, 0),
+	SHELL_CMD_ARG(
+		read, NULL,
+		SHELL_HELP("Recover from a failed or interrupted update session",
+			   "<offset> <length>"),
+		cmd_pdc_rtk_fwup_read, 3, 0),
 	SHELL_SUBCMD_SET_END);
 
 SHELL_CMD_REGISTER(pdc_rtk_fwup, &sub_pdc_rtk_fwup_cmds,
