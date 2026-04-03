@@ -186,6 +186,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d36d3921_5fbf776e",
+        "filename": "common/power_button.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 4405694
+      },
+      "writtenOn": "2026-04-03T10:37:26Z",
+      "side": 1,
+      "message": "So later I can add deferred self call in power_button_change_deferred \u0027hook_call_deferred(\u0026power_button_change_deferred_data, ignore_us);\u0027 to check what is power button status after timer expires.",
+      "parentUuid": "bda33e74_2fad7830",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 16
+      },
+      "revId": "b125ca37c85548f1502a5b868374c309ef948845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35a5addf_7e67eff0",
         "filename": "zephyr/Kconfig.btn_ign",
         "patchSetId": 18
