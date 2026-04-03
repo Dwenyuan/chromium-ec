@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f8956a0_67e8beb2",
+        "filename": "common/power_button.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-03T10:23:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b9367e98_53c6be52",
+      "revId": "b125ca37c85548f1502a5b868374c309ef948845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb480cfd_bfeb5820",
@@ -138,6 +156,29 @@
         "startChar": 0,
         "endLine": 206,
         "endChar": 47
+      },
+      "revId": "b125ca37c85548f1502a5b868374c309ef948845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bda33e74_2fad7830",
+        "filename": "common/power_button.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-03T10:23:07Z",
+      "side": 1,
+      "message": "why is this moved and forward declared?",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 16
       },
       "revId": "b125ca37c85548f1502a5b868374c309ef948845",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
