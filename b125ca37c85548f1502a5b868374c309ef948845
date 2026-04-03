@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9367e98_53c6be52",
+        "filename": "common/power_button.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 4405694
+      },
+      "writtenOn": "2026-04-03T08:55:51Z",
+      "side": 1,
+      "message": "Yes, the intention is to start 4s timer when power button is pressed.",
+      "parentUuid": "8248398c_7aee4d6b",
+      "revId": "b125ca37c85548f1502a5b868374c309ef948845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb480cfd_bfeb5820",
         "filename": "common/power_button.c",
         "patchSetId": 18
