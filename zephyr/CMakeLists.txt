@@ -844,8 +844,10 @@ endif()
 # We defer adding this dependency to the top-level directory scope to ensure
 # the Pigweed module has been fully evaluated and the pw_log_zephyr target exists.
 function(ec_add_pw_log_zephyr_deps)
-  if(TARGET pw_log_zephyr AND TARGET heap_constants_h)
-    add_dependencies(pw_log_zephyr heap_constants_h)
-  endif()
+  foreach(lib pw_log_zephyr math.smoothing math.iir_filter math.iir_decimator math.smoothing_test math.iir_filter_test math.iir_decimator_test)
+    if(TARGET ${lib} AND TARGET zephyr_generated_headers)
+      add_dependencies(${lib} zephyr_generated_headers)
+    endif()
+  endforeach()
 endfunction()
 cmake_language(DEFER DIRECTORY ${CMAKE_SOURCE_DIR} CALL ec_add_pw_log_zephyr_deps)
