@@ -75,6 +75,24 @@
       "parentUuid": "0800f697_99dc5152",
       "revId": "2025b34b9e2f499f511b123b620dc13f7b28f22b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26571dba_40d184e2",
+        "filename": "zephyr/drivers/cros_shi/cros_shi_npcx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1132339
+      },
+      "writtenOn": "2026-04-07T05:36:09Z",
+      "side": 1,
+      "message": "While `irq_lock/irq_unlock` uses [BASEPRI](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/zephyrproject/zephyr/include/zephyr/arch/arm/asm_inline_gcc.h;l\u003d56), which allows certain high-priority interrupts to trigger, `__enable_irq/__disable_irq` uses PRIMASK to mask all configurable interrupts.\nWe decided to use the latter mechanism to ensure the precise timing required to feed data to the FIFO is continous without preemption.",
+      "parentUuid": "2110f350_59d597fa",
+      "revId": "2025b34b9e2f499f511b123b620dc13f7b28f22b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
