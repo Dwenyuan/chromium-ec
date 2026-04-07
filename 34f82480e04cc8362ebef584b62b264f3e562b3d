@@ -16,6 +16,24 @@
       "message": "This doesn\u0027t work at the moment, because perfetto doesn\u0027t build. I guess we\u0027ll see if pupr fails.\n\n```\ncros_sdk -- setup_board -b brya\ncros workon --board brya start ec-utils\ncros_sdk -- emerge-brya ec-utils\n```",
       "revId": "34f82480e04cc8362ebef584b62b264f3e562b3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c55904e0_b1e797ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2026-04-07T14:01:12Z",
+      "side": 1,
+      "message": "PUPR was successful. https://crrev.com/c/7733261",
+      "parentUuid": "6f0ef315_e2557172",
+      "revId": "34f82480e04cc8362ebef584b62b264f3e562b3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
