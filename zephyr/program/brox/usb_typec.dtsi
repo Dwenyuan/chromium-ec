@@ -52,3 +52,10 @@
 		reg = <0x9>;
 	};
 };
+
+/ {
+	i2c-dump-allowlist {
+		compatible = "zephyr,i2c-dump-allowlist";
+		devices = <&pdc_power_p0>;
+	};
+};

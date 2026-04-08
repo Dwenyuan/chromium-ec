@@ -47,6 +47,7 @@ LOG_MODULE_REGISTER(pdc_rts54_fwup, LOG_LEVEL_INF);
 static struct {
 	bool fwup_session_active;
 	bool read_operation;
+	bool skip_jump;
 	struct i2c_dt_spec pdc_i2c;
 	struct pdc_info_t chip_info;
 	size_t bytes_transferred;
@@ -468,6 +469,11 @@ static int pdc_rts54xx_fwup_finish_write(void)
 {
 	int rv;
 
+	if (ctx.skip_jump) {
+		LOG_INF("Skipping verify and jump to new image");
+		return 0;
+	}
+
 	if (ctx.chip_info.is_running_flash_code) {
 		/* Validate new image. This feature is only available when
 		 * running from flash code */
@@ -712,6 +718,27 @@ static int cmd_pdc_rtk_fwup_start(const struct shell *sh, size_t argc,
 	return 0;
 }
 
+static int cmd_pdc_rtk_fwup_start_no_jump(const struct shell *sh, size_t argc,
+					  char **argv)
+{
+	int rv;
+	struct i2c_dt_spec i2c;
+
+	rv = rtk_rwup_start_helper(sh, argc, argv, &i2c);
+
+	rv = pdc_rts54xx_fwup_start(&i2c, false);
+	if (rv) {
+		shell_error(sh, "RTK_FWUP: Cannot start: %d", rv);
+		return rv;
+	}
+
+	ctx.skip_jump = true;
+
+	shell_info(sh,
+		   "RTK_FWUP: Started write, verify and jump will be skipped");
+	return 0;
+}
+
 static int cmd_pdc_rtk_fwup_start_read(const struct shell *sh, size_t argc,
 				       char **argv)
 {
@@ -848,7 +875,32 @@ static int rts545x_read_flash(int address, int read_length, int buf_len,
 	return ret;
 }
 
-#define READ_SIZE 31
+static int cmd_pdc_rtk_fwup_rom_enable(const struct shell *sh, size_t argc,
+				       char **argv)
+{
+	int ret;
+	uint8_t cmd_data[] = { 0x01, 0x03, 0x04, 0x00, 0x00 };
+	union ping_status_t ping_status;
+
+	if (!ctx.fwup_session_active) {
+		/* Need to start a FWUP session w/ pdc_rts54xx_fwup_start() */
+		LOG_ERR("No FWUP session in progress");
+		return -ENODEV;
+	}
+
+	ret = rts54xx_block_out_transfer(&ctx.pdc_i2c, ARRAY_SIZE(cmd_data),
+					 cmd_data, &ping_status);
+
+	if (ret) {
+		shell_error(ctx.sh, "%s failed block-out xfer: %d", __func__,
+			    ret);
+		return ret;
+	}
+
+	return 0;
+}
+
+#define READ_SIZE 0x3b
 static int cmd_pdc_rtk_fwup_read(const struct shell *sh, size_t argc,
 				 char **argv)
 {
@@ -860,7 +912,7 @@ static int cmd_pdc_rtk_fwup_read(const struct shell *sh, size_t argc,
 	uint8_t buf[READ_SIZE];
 	int err = 0;
 	size_t output_len;
-	uint32_t console_mask;
+	// uint32_t console_mask;
 
 	if (!ctx.fwup_session_active) {
 		/* Need to start a FWUP session w/ pdc_rts54xx_fwup_start() */
@@ -882,7 +934,7 @@ static int cmd_pdc_rtk_fwup_read(const struct shell *sh, size_t argc,
 		return err;
 	}
 
-	console_mask = console_channel_disable_all();
+	// console_mask = console_channel_disable_all();
 
 	shell_info(sh, "RTK_FWUP: read 0x%08x bytes from offset 0x%08x", length,
 		   offset);
@@ -915,7 +967,7 @@ static int cmd_pdc_rtk_fwup_read(const struct shell *sh, size_t argc,
 
 	ctx.bytes_transferred += length;
 
-	console_channel_restore(console_mask);
+	// console_channel_restore(console_mask);
 
 	return err;
 }
@@ -928,6 +980,12 @@ SHELL_STATIC_SUBCMD_SET_CREATE(
 				 "<device> <addr>\n"
 				 "(`device` is an I2C bus, likely I2C_PORT_PD)"),
 		      cmd_pdc_rtk_fwup_start, 2, 1),
+	SHELL_CMD_ARG(start_no_jump, NULL,
+		      SHELL_HELP("Prepare the PDC for a firmware download",
+				 "<port>\n"
+				 "<device> <addr>\n"
+				 "(`device` is an I2C bus, likely I2C_PORT_PD)"),
+		      cmd_pdc_rtk_fwup_start_no_jump, 2, 1),
 	SHELL_CMD_ARG(start_read, NULL,
 		      SHELL_HELP("Prepare the PDC for firmware reading",
 				 "<port>\n"
@@ -944,6 +1002,10 @@ SHELL_STATIC_SUBCMD_SET_CREATE(
 		SHELL_HELP("Finalize the FW update and restart PD subsystem",
 			   NULL),
 		cmd_pdc_rtk_fwup_finish, 1, 0),
+	SHELL_CMD_ARG(rom_enable, NULL,
+		      SHELL_HELP("Send undocumented ROM flash enable command",
+				 NULL),
+		      cmd_pdc_rtk_fwup_rom_enable, 1, 0),
 	SHELL_CMD_ARG(
 		abort, NULL,
 		SHELL_HELP("Recover from a failed or interrupted update session",
