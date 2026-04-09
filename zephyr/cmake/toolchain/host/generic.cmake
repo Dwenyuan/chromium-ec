@@ -2,6 +2,11 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+# The host toolchain is now used for both GCC and LLVM by specifying either
+# ZEPHYR_TOOLCHAIN_VARIANT=host/gnu or ZEPHYR_TOOLCHAIN_VARIANT=host/llvm.
+# TODO: move the generic.cmake contenet here and drop toolchain/llvm once zmake
+# does not use it anymore.
+
 if(TOOLCHAIN_VARIANT_COMPILER STREQUAL "gnu" OR
   NOT DEFINED TOOLCHAIN_VARIANT_COMPILER)
 
