@@ -50,6 +50,8 @@ static timestamp_t ts_begin_task;
  */
 static bool motion_sense_task_status;
 
+static void log_ts_trigger(void);
+
 /* Minimum time in between running motion sense task loop. */
 unsigned int motion_min_interval = CONFIG_MOTION_MIN_SENSE_WAIT_TIME * MSEC;
 STATIC_IF(CONFIG_CMD_ACCEL_INFO) int accel_disp;
@@ -153,8 +155,14 @@ bool motion_sensor_in_forced_mode(const struct motion_sensor_t *sensor)
 
 	if (cfg_index == SENSOR_CONFIG_EC_S0) {
 		/* Can't override interrupt mode in S0 */
+		CPRINTS("cfg_index = SENSOR_CONFIG_EC_S0: forced_mode ---> off");
 		return false;
 	}
+	CPRINTS("forced_mode = %d, cfg_index = %d, ec_rate = %d, odr = %d",
+		(sensor->config[cfg_index].ec_rate > 0) ||
+		(sensor->config[cfg_index].odr == 0), cfg_index,
+		sensor->config[cfg_index].ec_rate, sensor->config[cfg_index].odr);
+
 	return (sensor->config[cfg_index].ec_rate > 0) ||
 	       (sensor->config[cfg_index].odr == 0);
 }
@@ -226,6 +234,7 @@ int motion_sense_set_data_rate(struct motion_sensor_t *sensor)
 #endif
 	enum sensor_config config_id;
 	timestamp_t ts = get_time();
+	int sensor_num = sensor - motion_sensors;
 
 	/* We assume the sensor is initialized */
 
@@ -286,7 +295,18 @@ int motion_sense_set_data_rate(struct motion_sensor_t *sensor)
 	 * Reset last collection: the last collection may be so much in the past
 	 * it may appear to be in the future.
 	 */
+
+
 	sensor->collection_rate = odr > 0 ? SECOND * 1000 / odr : 0;
+
+	CPRINTS("sensor[%d]: rate = %d %x: ts = %08x next %08x next_a %08x",
+		sensor_num,
+		sensor->collection_rate,
+		sensor->collection_rate,
+		ts.le.lo,
+		sensor->next_collection,
+		ts.le.lo + sensor->collection_rate);
+
 	sensor->next_collection = ts.le.lo + sensor->collection_rate;
 	sensor->oversampling = 0;
 	if (IS_ENABLED(CONFIG_ACCEL_FIFO)) {
@@ -662,9 +682,169 @@ static int motion_sense_read(struct motion_sensor_t *sensor)
 	return sensor->drv->read(sensor, sensor->raw_xyz);
 }
 
+
+#define ODR_LOG_LEN (1 << 4)
+#define ODR_LOG_MASK (ODR_LOG_LEN - 1)
+
+#define TS_LOG_LEN (1 << 6)
+#define TS_LOG_MASK (TS_LOG_LEN - 1)
+
+struct odr_poll_log {
+	uint32_t ts;
+	uint32_t ss;
+	int odr;
+	int delta;
+	int margin;
+	uint32_t gap;
+	int wr;
+	uint32_t wait_us;
+};
+
+struct task_wait_log {
+	uint32_t ts;
+	uint32_t ts_exit;
+	uint32_t sleep;
+	uint32_t ss[2];
+	int32_t wait[2];
+	int32_t diff[2];
+	int32_t read[2];
+	int32_t late[2];
+};
+
+static struct odr_poll_log odr_log[SENSOR_COUNT][ODR_LOG_LEN];
+static int odr_log_wr[SENSOR_COUNT];
+static int odr_log_rd[SENSOR_COUNT];
+static int odr_log_freeze;
+
+static struct task_wait_log task_wait[TS_LOG_LEN];
+static int task_log_wr;
+static int task_log_trigger;
+static int task_log_newest;
+static int data_read[2];
+static int late[2];
+
+static void dump_task_log(void)
+{
+	int index = task_log_newest - TS_LOG_LEN;
+	int i;
+
+	CPRINTS("Task Timing log:");
+	CPRINTS(" Cnt /t ts   ss0    ss1\t  w0   w1\t  d0   d1  \tfinal");
+	CPRINTS("-----------------------------------------------------------------");
+	for (i = 0; i < TS_LOG_LEN; i++) {
+		CPRINTS("[%02d] [%02d]: %08x %08x   %08x %08x   %06d %06d    %06d %06d   %05d   %d  %d   %d %d",
+			i, index,
+			task_wait[index].ts,
+			task_wait[index].ts_exit,
+			task_wait[index].ss[0],
+			task_wait[index].ss[1],
+			task_wait[index].ss[1] - task_wait[(index - 1) & TS_LOG_MASK].ss[1],
+			time_until(task_wait[index].ts, task_wait[index].ss[1]),
+			task_wait[index].diff[0],
+			task_wait[index].diff[1],
+			task_wait[index].sleep,
+			task_wait[index].read[0],
+			task_wait[index].read[1],
+			task_wait[index].late[0],
+			task_wait[index].late[1]);
+		index = (index + 1) & TS_LOG_MASK;
+	}
+}
+
+static void log_ts_info(struct task_wait_log info)
+{
+	if (task_log_trigger && (task_log_wr != task_log_newest)) {
+		task_wait[task_log_wr & TS_LOG_MASK] = info;
+
+		if (++task_log_wr == task_log_newest) {
+			dump_task_log();
+			task_log_trigger = 0;
+		}
+	} else {
+		task_wait[task_log_wr++ & TS_LOG_MASK] = info;
+	}
+}
+
+static void log_ts_trigger(void)
+{
+	task_log_trigger = 1;
+
+	/* back up 8 samples from current */
+	task_log_newest = (task_log_wr - TS_LOG_LEN/2) + TS_LOG_LEN;
+}
+
+static void dump_odr_log(void)
+{
+	int rd;
+	int i;
+	int j;
+
+	odr_log_freeze = 1;
+
+	for (i = 0; i < 2; i++) {
+		rd = (odr_log_wr[i]) & ODR_LOG_MASK;
+		CPRINTS("%s Accel: log_len = %d", i  ? "Base" : "Lid", ODR_LOG_LEN);
+		CPRINTS("\t\tCnt\t ts\t ss\t gap\t del\t margin rate");
+		CPRINTS("-----------------------------------------------------------------");
+		for (j = 0; j < ODR_LOG_LEN; j++) {
+			CPRINTS("[%08d]: %08x  %08x  %06d, %05d  %05d  %d",
+				odr_log[i][rd].wr,
+				odr_log[i][rd].ts,
+				odr_log[i][rd].ss,
+				odr_log[i][rd].gap,
+				odr_log[i][rd].delta,
+				odr_log[i][rd].margin,
+				odr_log[i][rd].odr);
+			rd = (rd + 1) & ODR_LOG_MASK;
+		}
+		CPRINTS("");
+		odr_log_rd[i] = odr_log_wr[i];
+	}
+
+	odr_log_freeze = 0;
+}
+
+static void log_odr_ts(uint32_t ts, uint32_t ss, uint32_t rate, int sensor_num)
+{
+	int delta;
+	int index;
+	uint32_t gap;
+
+	delta = (ts >= ss) ? ts - ss : ss - ts;
+	if (ts < ss) {
+		delta = -delta;
+	}
+
+	if (!odr_log_freeze) {
+		index = odr_log_wr[sensor_num] & ODR_LOG_MASK;
+
+		gap = ts - odr_log[sensor_num][(index-1) & ODR_LOG_MASK].ts;
+
+		odr_log[sensor_num][index].ts = ts;
+		odr_log[sensor_num][index].ss = ss;
+		odr_log[sensor_num][index].odr = rate;
+		odr_log[sensor_num][index].delta = delta;
+		odr_log[sensor_num][index].margin = rate - delta;
+		odr_log[sensor_num][index].gap = gap;
+		odr_log[sensor_num][index].wr = odr_log_wr[sensor_num];
+
+		odr_log_wr[sensor_num]++;
+
+		if (gap > ((rate * 2) - rate/2)) {
+			/* CPRINTS("Sensor[%d]: mind the gap!! gap = %d, rate = %d", */
+			/* 	sensor_num, gap, rate); */
+		}
+	}
+}
+
 static inline void increment_sensor_collection(struct motion_sensor_t *sensor,
 					       const timestamp_t *ts)
 {
+	int sensor_num = sensor - motion_sensors;
+
+	log_odr_ts(ts->le.lo, sensor->next_collection,
+		   sensor->collection_rate, sensor_num);
+
 	sensor->next_collection += sensor->collection_rate;
 
 	if (time_after(ts->le.lo, sensor->next_collection)) {
@@ -678,15 +858,16 @@ static inline void increment_sensor_collection(struct motion_sensor_t *sensor,
 
 		if (cfg_index == SENSOR_CONFIG_EC_S0 ||
 		    sensor->config[cfg_index].ec_rate == 0) {
-			int missed_events =
-				time_until(sensor->next_collection, ts->le.lo) /
-				sensor->collection_rate;
+			late[sensor_num] = 1 << sensor_num;
+			/* int missed_events = */
+			/* 	time_until(sensor->next_collection, ts->le.lo) / */
+			/* 	sensor->collection_rate; */
 
-			CPRINTS("%s Missed %d data collections at %u"
-				" - rate: %d",
-				sensor->name, missed_events,
-				sensor->next_collection,
-				sensor->collection_rate);
+			/* CPRINTS("%s Missed %d data collections at %u" */
+			/* 	" - rate: %d", */
+			/* 	sensor->name, missed_events, */
+			/* 	sensor->next_collection, */
+			/* 	sensor->collection_rate); */
 		}
 		sensor->next_collection = ts->le.lo + motion_min_interval;
 	}
@@ -740,6 +921,9 @@ static int motion_sense_process(struct motion_sensor_t *sensor, uint32_t *event,
 		const int sensor_bit = 1 << sensor_num;
 		int odr_pending = atomic_clear(&odr_event_required);
 
+		if (BASE_ODR(sensor->config[SENSOR_CONFIG_AP].odr) >= 10000) {
+			log_ts_trigger();
+		}
 		is_odr_pending = odr_pending & sensor_bit;
 		odr_pending &= ~sensor_bit;
 		atomic_or(&odr_event_required, odr_pending);
@@ -754,6 +938,10 @@ static int motion_sense_process(struct motion_sensor_t *sensor, uint32_t *event,
 	 */
 	if (!((sensor->state == SENSOR_READY) ||
 	      (sensor->state == SENSOR_INITIALIZED && is_odr_pending))) {
+		if (is_odr_pending) {
+			CPRINTS("sensor[%d]: not ready switching to %d mHz", sensor_num,
+				BASE_ODR(sensor->config[SENSOR_CONFIG_AP].odr));
+		}
 		return EC_ERROR_BUSY;
 	}
 
@@ -771,6 +959,9 @@ static int motion_sense_process(struct motion_sensor_t *sensor, uint32_t *event,
 	if (is_odr_pending) {
 		if (sensor->state == SENSOR_INITIALIZED)
 			sensor->state = SENSOR_READY;
+		CPRINTS("sensor[%d]: ready_state:  switching to %d mHz: index = %d", sensor_num,
+			BASE_ODR(sensor->config[SENSOR_CONFIG_AP].odr),
+			task_log_wr & TS_LOG_MASK);
 		motion_sense_set_data_rate(sensor);
 	}
 
@@ -784,6 +975,7 @@ static int motion_sense_process(struct motion_sensor_t *sensor, uint32_t *event,
 			 */
 			increment_sensor_collection(sensor, ts);
 			ret = motion_sense_read(sensor);
+			data_read[sensor_num] = 1 << sensor_num;
 		} else {
 			ret = EC_ERROR_BUSY;
 		}
@@ -1025,6 +1217,10 @@ void motion_sense_task(void *u)
 		ts_end_task = get_time();
 		wait_us = -1;
 		uint32_t fastest_collection_rate = UINT32_MAX;
+		struct task_wait_log info;
+
+		info.ts = ts_begin_task.le.lo;
+		info.ts_exit = ts_end_task.le.lo;
 
 		for (i = 0; i < motion_sensor_count; i++) {
 			struct motion_sensor_t *sensor = &motion_sensors[i];
@@ -1047,18 +1243,29 @@ void motion_sense_task(void *u)
 				ec_rate = sensor->config[cfg_index].ec_rate;
 			}
 
+			info.ss[i] = sensor->next_collection;
+
 			time_diff = max(time_until(ts_end_task.le.lo,
 						   sensor->next_collection),
 					ec_rate);
 
+			info.diff[i] = time_diff;
+			info.read[i] = data_read[i];
+			info.late[i] = late[i];
+			data_read[i] = 0;
+			late[i] = 0;
+
 			/* We missed our collection time so wake soon */
 			if (time_diff <= 0) {
 				wait_us = 0;
+				info.wait[i] = wait_us;
 				break;
 			}
 
 			if (wait_us == -1 || wait_us > time_diff)
 				wait_us = time_diff;
+
+			info.wait[i] = wait_us;
 		}
 
 		if (wait_us >= 0 && wait_us < motion_min_interval) {
@@ -1068,6 +1275,9 @@ void motion_sense_task(void *u)
 			 */
 			wait_us = motion_min_interval;
 		}
+
+		info.sleep = wait_us;
+		log_ts_info(info);
 
 		if (DISABLE_PM_POLICY_WHILE_WAITING(wait_us,
 						    fastest_collection_rate)) {
@@ -1278,6 +1488,8 @@ static enum ec_status host_cmd_motion_sense(struct host_cmd_handler_args *args)
 				  BIT(sensor - motion_sensors));
 			task_set_event(TASK_ID_MOTIONSENSE,
 				       TASK_EVENT_MOTION_ODR_CHANGE);
+		} else {
+			dump_odr_log();
 		}
 
 		out->sensor_odr.ret = sensor->drv->get_data_rate(sensor);
