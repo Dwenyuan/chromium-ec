@@ -16,6 +16,29 @@
       "message": "Automatically set CQ+1 by AutoRunner. See go/chromeos-cqw:auto-runner-doc for details. \nReport Bugs/Feedback: go/cros-auto-runner-bug. \n",
       "revId": "d24e8e57d858f2358785d6e5762531e1006a315c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e68faa0_45ce7d63",
+        "filename": "zephyr/test/pdc/src/rts54xx/rts54xx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 3773521
+      },
+      "writtenOn": "2026-04-13T14:52:58Z",
+      "side": 1,
+      "message": "This step fails at the moment with rts54xx_test_usb_comm_capable_as_device: (idh \u0026 BIT(30) is false)\nIDH VDO should have USB Device bit set (0x0000c000)",
+      "range": {
+        "startLine": 281,
+        "startChar": 1,
+        "endLine": 282,
+        "endChar": 63
+      },
+      "revId": "d24e8e57d858f2358785d6e5762531e1006a315c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
