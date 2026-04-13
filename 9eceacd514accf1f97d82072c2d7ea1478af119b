@@ -22,6 +22,30 @@
       },
       "revId": "9eceacd514accf1f97d82072c2d7ea1478af119b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac4b4f32_67af4220",
+        "filename": "common/fpsensor/fpsensor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-04-13T18:23:58Z",
+      "side": 1,
+      "message": "changed it to `template_id`",
+      "parentUuid": "686efca7_beec3fed",
+      "range": {
+        "startLine": 63,
+        "startChar": 14,
+        "endLine": 63,
+        "endChar": 30
+      },
+      "revId": "9eceacd514accf1f97d82072c2d7ea1478af119b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
