@@ -34,6 +34,24 @@
       "parentUuid": "116e66d4_b9cc27e1",
       "revId": "ae859dd56fe4cc988d4d83b3e48d90c82367bdac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97786732_81bded91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273969
+      },
+      "writtenOn": "2026-04-13T00:00:04Z",
+      "side": 1,
+      "message": "Merge into downsteam: https://chromium-review.googlesource.com/c/chromiumos/third_party/zephyrproject/+/7751148",
+      "parentUuid": "e5b3a925_4f52b0e5",
+      "revId": "ae859dd56fe4cc988d4d83b3e48d90c82367bdac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
