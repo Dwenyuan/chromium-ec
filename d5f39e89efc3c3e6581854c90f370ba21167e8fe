@@ -34,6 +34,29 @@
       "parentUuid": "4425d456_4c90da50",
       "revId": "d5f39e89efc3c3e6581854c90f370ba21167e8fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bfc6d11_0e0b83a9",
+        "filename": "zephyr/program/fpmcu/helipilot/gpio.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-04-14T21:51:27Z",
+      "side": 1,
+      "message": "Note that we\u0027re not yet shipping the Zephyr version of the `helipilot` firmware, so this change also needs to be made in the `ec-legacy` branch for the EC version of the firmware.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 50
+      },
+      "revId": "d5f39e89efc3c3e6581854c90f370ba21167e8fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
