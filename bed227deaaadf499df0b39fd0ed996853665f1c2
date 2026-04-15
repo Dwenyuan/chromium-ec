@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd502d30_f3c017b4",
+        "filename": "zephyr/drivers/boot_keys/boot_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-15T11:33:00Z",
+      "side": 1,
+      "message": "hey this is really hard to follow now, I see that the logic here is different than the legacy driver but I can\u0027t quite follow why and the commit message does not explain that, sounds like this could be implemented by cross checking if `BOOT_KEY_POWER` here instead of the more complex logic and double tracking?",
+      "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
