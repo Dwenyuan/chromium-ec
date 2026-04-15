@@ -7,6 +7,7 @@
 
 #include <cros/cbi_flash.dtsi>
 #include <cros/integrated_fwid.dtsi>
+#include <dt-bindings/buttons.h>
 
 #include "adc.dtsi"
 #include "fan.dtsi"
@@ -53,6 +54,22 @@
 		wp-gpios = <MCHP_GPIO_DECODE_076 GPIO_ACTIVE_LOW>;
 		wp-ex-gpios = <MCHP_GPIO_DECODE_056 GPIO_ACTIVE_LOW>;
 	};
+	cros_buttons: buttons {
+		compatible = "gpio-keys";
+		no-disconnect;
+		power_button: pwrbtn-ec-in-n {
+			gpios = <MCHP_GPIO_DECODE_106 GPIO_ACTIVE_LOW>;
+			zephyr,code = <BUTTON_POWER>;
+		};
+		vol-up {
+			gpios = <MCHP_GPIO_DECODE_242 GPIO_ACTIVE_LOW>;
+			zephyr,code = <BUTTON_VOLUME_UP>;
+		};
+		vol-down {
+			gpios = <MCHP_GPIO_DECODE_246 GPIO_ACTIVE_LOW>;
+			zephyr,code = <BUTTON_VOLUME_DOWN>;
+		};
+	};
 };
 
 &symcr {
@@ -78,3 +95,7 @@
 &cros_imvp{
 		enable-gpios = <MCHP_GPIO_DECODE_226 GPIO_ACTIVE_HIGH>;
 };
+
+/delete-node/ &int_power_button;
+/delete-node/ &int_vol_up;
+/delete-node/ &int_vol_dn;

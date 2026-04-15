@@ -225,6 +225,7 @@
 		pwrbtn: pwrbtn-ec-in-n {
 			gpios = <MCHP_GPIO_DECODE_106 GPIO_INPUT>;
 			enum-name = "GPIO_POWER_BUTTON_L";
+			no-auto-init;
 		};
 		en_pp3300_a: ec-pg3-r {
 			gpios = <MCHP_GPIO_DECODE_226 GPIO_OUTPUT_LOW>;
@@ -236,10 +237,12 @@
 		vol_up_ec: vol-up-ec {
 			gpios = <MCHP_GPIO_DECODE_242 GPIO_INPUT>;
 			enum-name = "GPIO_VOLUME_UP_L";
+			no-auto-init;
 		};
 		vol_dn_ec: vol-downn-ec {
 			gpios = <MCHP_GPIO_DECODE_246 GPIO_INPUT>;
 			enum-name = "GPIO_VOLUME_DOWN_L";
+			no-auto-init;
 		};
 		m2-bt-led2-ec-n {
 			gpios = <MCHP_GPIO_DECODE_175 GPIO_INPUT>;
