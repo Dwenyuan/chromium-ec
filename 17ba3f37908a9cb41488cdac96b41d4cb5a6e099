@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "626233d1_65a76652",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-04-15T21:25:53Z",
+      "side": 1,
+      "message": "Gemini review:\n\n----\n\n### **1. Functionality \u0026 Testing: Tighten Assertions**\nCurrently, your new tests set up the mock return value and verify the resulting `stats.timestamps_invalid` state, but they do not explicitly verify that the matcher was actually invoked. \n\nIf a regression causes the system to fail *before* reaching the matching logic, the tests might pass by default (e.g., if `FPSTATS_MATCHING_INV` is naturally false upon initialization, `test_match_no_match_keeps_stats_valid` would yield a false positive).\n\n**Recommendation:** Add an assertion to verify `mock_alg_match_fake.call_count` right before you verify the stats in `test_match_no_match_keeps_stats_valid` and `test_match_internal_error_sets_invalid_flag`.\n\n```c\n/* Ensure the match algorithm was actually executed. */\nzassert_equal(mock_alg_match_fake.call_count, 1, \"Match algorithm was not called\");\n\n/* Verify timestamps_invalid should not have FPSTATS_MATCHING_INV. */\nzassert_ok(ec_cmd_fp_stats(NULL, \u0026stats));\n// ...\n```\n\n*Note: You would omit this in `test_match_no_templates_sets_invalid` because the lack of templates should rightfully prevent the underlying algorithm from being called.*\n\n---\n\n### **2. Style \u0026 Maintainability: DRY (Don\u0027t Repeat Yourself)**\nThe exact same sequence of events is used to trigger a match attempt in all three of your new tests. Extracting this boilerplate into a helper function will make your tests significantly easier to read and maintain.\n\n**Recommendation:**\nCreate a static helper function near the top of the file:\n\n```c\nstatic void trigger_match_attempt(void)\n{\n\tstruct ec_params_fp_mode mode_params \u003d { .mode \u003d FP_MODE_MATCH };\n\tstruct ec_response_fp_mode mode_resp;\n\tstruct fingerprint_sensor_state sensor_state;\n\n\t/* Switch mode to match. */\n\tzassert_ok(ec_cmd_fp_mode(NULL, \u0026mode_params, \u0026mode_resp));\n\tk_msleep(1);\n\n\t/* Put finger on the sensor. */\n\tfingerprint_get_state(fp_sim, \u0026sensor_state);\n\tsensor_state.finger_state \u003d FINGERPRINT_FINGER_STATE_PRESENT;\n\tfingerprint_set_state(fp_sim, \u0026sensor_state);\n\n\t/* Ping fpsensor task and process event. */\n\tfingerprint_run_callback(fp_sim);\n\tk_msleep(1);\n}\n```\n\nYou can then refactor your tests to be much cleaner:\n\n```c\nZTEST_USER(fpsensor_match, test_match_no_match_keeps_stats_valid)\n{\n\tstruct ec_response_fp_stats stats;\n\n\tzassert_ok(ec_cmd_fp_template(...));\n\n\tmock_alg_match_fake.return_val \u003d FP_MATCH_RESULT_NO_MATCH;\n\n\ttrigger_match_attempt();\n\n\tzassert_equal(mock_alg_match_fake.call_count, 1, \"Match algorithm was not called\");\n\tzassert_ok(ec_cmd_fp_stats(NULL, \u0026stats));\n\tzassert_false(stats.timestamps_invalid \u0026 FPSTATS_MATCHING_INV, ...);\n}\n```\n\n----",
+      "revId": "17ba3f37908a9cb41488cdac96b41d4cb5a6e099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
