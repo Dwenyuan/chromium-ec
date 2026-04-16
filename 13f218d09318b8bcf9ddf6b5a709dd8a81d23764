@@ -16,6 +16,24 @@
       "message": "I\u0027m trying to manually toggle SYS_RST to debug `apreset`, but the `gpioset` command fails.",
       "revId": "13f218d09318b8bcf9ddf6b5a709dd8a81d23764",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a7a70a5_2cc6d943",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131142
+      },
+      "writtenOn": "2026-04-16T22:07:15Z",
+      "side": 1,
+      "message": "Need to set it as Output as well I think in order to change it from the EC",
+      "parentUuid": "f6f3a892_aaa42a78",
+      "revId": "13f218d09318b8bcf9ddf6b5a709dd8a81d23764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
