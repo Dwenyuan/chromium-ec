@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e05177a_4464a474",
+        "filename": "zephyr/test/fingerprint/task/src/fpsensor_match.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-04-16T21:42:04Z",
+      "side": 1,
+      "message": "@tomhughes@chromium.org\nThis test was disabled for now",
+      "range": {
+        "startLine": 706,
+        "startChar": 0,
+        "endLine": 707,
+        "endChar": 19
+      },
+      "revId": "c8e858271c469cbffd46b7a0aa09ea804ddac7a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
