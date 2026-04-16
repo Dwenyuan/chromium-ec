@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c4753d5_5d9ba939",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-04-16T19:49:49Z",
+      "side": 1,
+      "message": "Is there code somewhere else that uses this? Where do the outputs on the 7seg come from?",
+      "revId": "ad88b34bc206aea50ac6e8780b7f90b35425e4e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
