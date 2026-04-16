@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6f3a892_aaa42a78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-04-16T22:05:01Z",
+      "side": 1,
+      "message": "I\u0027m trying to manually toggle SYS_RST to debug `apreset`, but the `gpioset` command fails.",
+      "revId": "13f218d09318b8bcf9ddf6b5a709dd8a81d23764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
