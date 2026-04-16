@@ -16,6 +16,24 @@
       "message": "hey this is really hard to follow now, I see that the logic here is different than the legacy driver but I can\u0027t quite follow why and the commit message does not explain that, sounds like this could be implemented by cross checking if `BOOT_KEY_POWER` here instead of the more complex logic and double tracking?",
       "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61538d76_a9f6ba2b",
+        "filename": "zephyr/drivers/boot_keys/boot_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 3387694
+      },
+      "writtenOn": "2026-04-16T02:34:14Z",
+      "side": 1,
+      "message": "system_jumped_late is using for detecting recovery key(ESC+REFRESH) and set boot_keys_value for entering recovery mode.\nAnd we need to detect refresh key release to clear BOOT_KEY_REFRESH when refresh key is released without power_button_change.\nIn legacy driver, we can check key pressed/released directly and set boot_keys_value in power_button_change.\nBut in zephyr driver, it will directly set boot_keys_value in process_key.\nThat\u0027s why I added `boot_keys_value set/clear logic` and `refresh_key_vlaue for detect refresh key only` here to fit the legacy driver behavior.",
+      "parentUuid": "bd502d30_f3c017b4",
+      "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
