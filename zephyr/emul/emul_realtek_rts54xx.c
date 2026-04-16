@@ -929,6 +929,49 @@ static int set_sys_pwr_state(struct rts5453p_emul_pdc_data *data,
 	return 0;
 }
 
+<<<<<<< HEAD   (2bb7cc0949e1dadae4faf8cad180744bbdbca6d3 pdc: Do not log SendCmdStart, SendCmdWait states)
+||||||| BASE   (e6b22e13d951fcb2917e632e3a00a4f21660d904 ocelotrvp: Derive board_id from SKU ID)
+static int get_alert(struct rts5453p_emul_pdc_data *data,
+		     const union rts54_request *req)
+{
+	LOG_INF("GET_ALERT = %x", req->get_alert.port_num);
+	memset(&data->response, 0, sizeof(data->response));
+
+	data->response.get_alert.byte_count = sizeof(uint32_t);
+	data->response.get_alert.ado = data->ado;
+
+	send_response(data);
+	return 0;
+}
+
+=======
+static int get_alert(struct rts5453p_emul_pdc_data *data,
+		     const union rts54_request *req)
+{
+	LOG_INF("GET_ALERT = %x", req->get_alert.port_num);
+	memset(&data->response, 0, sizeof(data->response));
+
+	data->response.get_alert.byte_count = sizeof(uint32_t);
+	data->response.get_alert.ado = data->ado;
+
+	send_response(data);
+	return 0;
+}
+
+static int set_max_pdp(struct rts5453p_emul_pdc_data *data,
+		       const union rts54_request *req)
+{
+	LOG_INF("SET_MAX_PDP max_pdp=%d", req->set_max_pdp.max_pdp);
+
+	data->max_pdp = req->set_max_pdp.max_pdp;
+
+	memset(&data->response, 0, sizeof(union rts54_response));
+	send_response(data);
+
+	return 0;
+}
+
+>>>>>>> CHANGE (2d5a1cffce4e5ac8a39442cb3b764d2d5e1cf794 pdc: Set Max PDP based on 3A port config)
 struct commands {
 	uint8_t code;
 	enum {
@@ -991,6 +1034,7 @@ const struct commands sub_cmd_x08[] = {
 	{ .code = 0xAA, HANDLER_DEF(unsupported) },
 	{ .code = 0xE0, HANDLER_DEF(get_pch_data_status) },
 	{ .code = 0xE1, HANDLER_DEF(set_frs_function) },
+	{ .code = 0xE2, HANDLER_DEF(set_max_pdp) },
 };
 
 const struct commands sub_cmd_x0E[] = {
@@ -1557,6 +1601,23 @@ static int emul_realtek_rts54xx_get_ccom(const struct emul *target,
 	return 0;
 }
 
+static int emul_realtek_rts54xx_get_max_pdp(const struct emul *target,
+					    enum max_pdp_t *max_pdp)
+{
+	struct rts5453p_emul_pdc_data *data =
+		rts5453p_emul_get_pdc_data(target);
+
+	if (data->max_pdp == 7) {
+		*max_pdp = MAX_PDP_7_5W;
+	} else if (data->max_pdp == 15) {
+		*max_pdp = MAX_PDP_15W;
+	} else {
+		return -EINVAL;
+	}
+
+	return 0;
+}
+
 static int emul_realtek_rts54xx_get_sink_path(const struct emul *target,
 					      bool *en)
 {
@@ -1857,6 +1918,17 @@ static DEVICE_API(emul_pdc, emul_realtek_rts54xx_api) = {
 	.get_dead_battery = emul_realtek_rts54xx_get_dead_battery,
 	.get_battery_capability = emul_realtek_rts54xx_get_battery_capability,
 	.get_battery_status = emul_realtek_rts54xx_get_battery_status,
+<<<<<<< HEAD   (2bb7cc0949e1dadae4faf8cad180744bbdbca6d3 pdc: Do not log SendCmdStart, SendCmdWait states)
+||||||| BASE   (e6b22e13d951fcb2917e632e3a00a4f21660d904 ocelotrvp: Derive board_id from SKU ID)
+	.get_sys_power_state = emul_realtek_rts54xx_get_sys_power_state,
+	.set_alert = emul_realtek_rts54xx_set_alert,
+	.get_sbu_mux_mode = emul_realtek_rts54xx_get_sbu_mux_mode,
+=======
+	.get_sys_power_state = emul_realtek_rts54xx_get_sys_power_state,
+	.set_alert = emul_realtek_rts54xx_set_alert,
+	.get_sbu_mux_mode = emul_realtek_rts54xx_get_sbu_mux_mode,
+	.get_max_pdp = emul_realtek_rts54xx_get_max_pdp,
+>>>>>>> CHANGE (2d5a1cffce4e5ac8a39442cb3b764d2d5e1cf794 pdc: Set Max PDP based on 3A port config)
 };
 
 #define RTS5453P_EMUL_DEFINE(n)                                             \

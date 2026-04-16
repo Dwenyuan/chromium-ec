@@ -1453,6 +1453,119 @@ static int emul_tps6699x_get_autoneg_sink(const struct emul *target,
 	return 0;
 }
 
+<<<<<<< HEAD   (2bb7cc0949e1dadae4faf8cad180744bbdbca6d3 pdc: Do not log SendCmdStart, SendCmdWait states)
+||||||| BASE   (e6b22e13d951fcb2917e632e3a00a4f21660d904 ocelotrvp: Derive board_id from SKU ID)
+static int emul_tps6699x_set_identity(const struct emul *target, uint32_t *vdos)
+{
+	struct tps6699x_emul_pdc_data *data =
+		tps6699x_emul_get_pdc_data(target);
+	memcpy(&data->identity, vdos,
+	       sizeof(uint32_t) * PDC_DISC_IDENTITY_VDO_COUNT);
+	return 0;
+}
+
+static int emul_tps6699x_set_revision(const struct emul *target, uint32_t rmdo)
+{
+	struct tps6699x_emul_pdc_data *data =
+		tps6699x_emul_get_pdc_data(target);
+	data->rmdo = rmdo;
+	return 0;
+}
+
+static int emul_tps6699x_set_current_cam(const struct emul *target,
+					 uint32_t current_cam)
+{
+	struct tps6699x_emul_pdc_data *data =
+		tps6699x_emul_get_pdc_data(target);
+	data->current_cam = current_cam;
+	return 0;
+}
+
+static int emul_tps6699x_get_sbu_mux_mode(const struct emul *target,
+					  enum pdc_sbu_mux_mode *mode)
+{
+	struct tps6699x_emul_pdc_data *data =
+		tps6699x_emul_get_pdc_data(target);
+
+	if (mode == NULL) {
+		return -EINVAL;
+	}
+
+	union reg_status *r = (union reg_status *)data->reg_val[REG_STATUS];
+	*mode = r->sbumux_mode;
+
+	return 0;
+}
+
+=======
+static int emul_tps6699x_set_identity(const struct emul *target, uint32_t *vdos)
+{
+	struct tps6699x_emul_pdc_data *data =
+		tps6699x_emul_get_pdc_data(target);
+	memcpy(&data->identity, vdos,
+	       sizeof(uint32_t) * PDC_DISC_IDENTITY_VDO_COUNT);
+	return 0;
+}
+
+static int emul_tps6699x_set_revision(const struct emul *target, uint32_t rmdo)
+{
+	struct tps6699x_emul_pdc_data *data =
+		tps6699x_emul_get_pdc_data(target);
+	data->rmdo = rmdo;
+	return 0;
+}
+
+static int emul_tps6699x_set_current_cam(const struct emul *target,
+					 uint32_t current_cam)
+{
+	struct tps6699x_emul_pdc_data *data =
+		tps6699x_emul_get_pdc_data(target);
+	data->current_cam = current_cam;
+	return 0;
+}
+
+static int emul_tps6699x_get_sbu_mux_mode(const struct emul *target,
+					  enum pdc_sbu_mux_mode *mode)
+{
+	struct tps6699x_emul_pdc_data *data =
+		tps6699x_emul_get_pdc_data(target);
+
+	if (mode == NULL) {
+		return -EINVAL;
+	}
+
+	union reg_status *r = (union reg_status *)data->reg_val[REG_STATUS];
+	*mode = r->sbumux_mode;
+
+	return 0;
+}
+
+static int emul_tps6699x_get_max_pdp(const struct emul *target,
+				     enum max_pdp_t *max_pdp)
+{
+	struct tps6699x_emul_pdc_data *data =
+		tps6699x_emul_get_pdc_data(target);
+	union reg_source_cap_ext_data_block *source_cap_ext =
+		(union reg_source_cap_ext_data_block *)data
+			->reg_val[REG_TX_SOURCE_CAPABILITIES_EXTENDED_DATA_BLOCK];
+	union reg_source_info *source_info =
+		(union reg_source_info *)data->reg_val[REG_TX_SOURCE_INFO];
+
+	if (source_cap_ext->source_pdp == 7 && source_info->maximum_pdp == 7) {
+		*max_pdp = MAX_PDP_7_5W;
+	} else if (source_cap_ext->source_pdp == 15 &&
+		   source_info->maximum_pdp == 15) {
+		*max_pdp = MAX_PDP_15W;
+	} else {
+		LOG_ERR("Invalid max PDP in emulator: source_pdp=%d, maximum_pdp=%d",
+			source_cap_ext->source_pdp, source_info->maximum_pdp);
+		return -EINVAL;
+	}
+
+	return 0;
+}
+
+>>>>>>> CHANGE (2d5a1cffce4e5ac8a39442cb3b764d2d5e1cf794 pdc: Set Max PDP based on 3A port config)
 static DEVICE_API(emul_pdc, emul_tps6699x_api) = {
 	.reset = emul_tps6699x_reset,
 	.set_response_delay = emul_tps6699x_set_response_delay,
@@ -1488,6 +1601,19 @@ static DEVICE_API(emul_pdc, emul_tps6699x_api) = {
 	.clear_feature_flag = emul_tps6699x_clear_feature_flag,
 	.reset_feature_flags = emul_tps6699x_reset_feature_flags,
 	.get_autoneg_sink = emul_tps6699x_get_autoneg_sink,
+<<<<<<< HEAD   (2bb7cc0949e1dadae4faf8cad180744bbdbca6d3 pdc: Do not log SendCmdStart, SendCmdWait states)
+||||||| BASE   (e6b22e13d951fcb2917e632e3a00a4f21660d904 ocelotrvp: Derive board_id from SKU ID)
+	.set_identity = emul_tps6699x_set_identity,
+	.set_revision = emul_tps6699x_set_revision,
+	.set_current_cam = emul_tps6699x_set_current_cam,
+	.get_sbu_mux_mode = emul_tps6699x_get_sbu_mux_mode,
+=======
+	.set_identity = emul_tps6699x_set_identity,
+	.set_revision = emul_tps6699x_set_revision,
+	.set_current_cam = emul_tps6699x_set_current_cam,
+	.get_sbu_mux_mode = emul_tps6699x_get_sbu_mux_mode,
+	.get_max_pdp = emul_tps6699x_get_max_pdp,
+>>>>>>> CHANGE (2d5a1cffce4e5ac8a39442cb3b764d2d5e1cf794 pdc: Set Max PDP based on 3A port config)
 };
 
 /* clang-format off */

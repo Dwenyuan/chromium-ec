@@ -328,6 +328,26 @@ union rts54_request {
 		uint8_t port_num;
 		union battery_status_t bstat;
 	} __packed set_battery_status;
+<<<<<<< HEAD   (2bb7cc0949e1dadae4faf8cad180744bbdbca6d3 pdc: Do not log SendCmdStart, SendCmdWait states)
+||||||| BASE   (e6b22e13d951fcb2917e632e3a00a4f21660d904 ocelotrvp: Derive board_id from SKU ID)
+
+	struct get_alert_req {
+		struct rts54_subcommand_header header;
+		uint8_t port_num;
+	} get_alert;
+=======
+
+	struct get_alert_req {
+		struct rts54_subcommand_header header;
+		uint8_t port_num;
+	} get_alert;
+
+	struct set_max_pdp_req {
+		struct rts54_subcommand_header header;
+		uint8_t reserved;
+		uint8_t max_pdp;
+	} set_max_pdp;
+>>>>>>> CHANGE (2d5a1cffce4e5ac8a39442cb3b764d2d5e1cf794 pdc: Set Max PDP based on 3A port config)
 };
 
 union rts54_response {
@@ -577,6 +597,7 @@ struct rts5453p_emul_pdc_data {
 	/** PDC feature flags */
 	ATOMIC_DEFINE(features, EMUL_PDC_FEATURE_COUNT);
 	int dead_battery;
+	uint8_t max_pdp;
 };
 
 /**

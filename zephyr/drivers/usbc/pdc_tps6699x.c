@@ -183,6 +183,20 @@ enum cmd_t {
 	CMD_SET_DRS,
 	/** Set Sx App Config register (AP power state) */
 	CMD_SET_SX_APP_CONFIG,
+<<<<<<< HEAD   (2bb7cc0949e1dadae4faf8cad180744bbdbca6d3 pdc: Do not log SendCmdStart, SendCmdWait states)
+||||||| BASE   (e6b22e13d951fcb2917e632e3a00a4f21660d904 ocelotrvp: Derive board_id from SKU ID)
+	/** Set intel retimer compliance mode */
+	CMD_SET_BBR_CTS,
+	/** Get attention VDO */
+	CMD_GET_ATTENTION_VDO,
+=======
+	/** Set intel retimer compliance mode */
+	CMD_SET_BBR_CTS,
+	/** Get attention VDO */
+	CMD_GET_ATTENTION_VDO,
+	/** Set Max PDP */
+	CMD_SET_MAX_PDP,
+>>>>>>> CHANGE (2d5a1cffce4e5ac8a39442cb3b764d2d5e1cf794 pdc: Set Max PDP based on 3A port config)
 };
 
 /**
@@ -331,6 +345,8 @@ struct pdc_data_t {
 	union reg_data raw_ucsi_cmd_data;
 	/* Current AP power state */
 	uint8_t sx_state;
+	/* Device Max PDP */
+	enum max_pdp_t max_pdp;
 };
 
 /**
@@ -364,6 +380,15 @@ static void cmd_update_retimer(struct pdc_data_t *data);
 static void cmd_get_current_pdo(struct pdc_data_t *data);
 static void cmd_is_vconn_sourcing(struct pdc_data_t *data);
 static void cmd_set_sx_app_config(struct pdc_data_t *data);
+<<<<<<< HEAD   (2bb7cc0949e1dadae4faf8cad180744bbdbca6d3 pdc: Do not log SendCmdStart, SendCmdWait states)
+||||||| BASE   (e6b22e13d951fcb2917e632e3a00a4f21660d904 ocelotrvp: Derive board_id from SKU ID)
+static void cmd_get_attention_vdo(struct pdc_data_t *data);
+static void task_trig(struct pdc_data_t *data);
+=======
+static void cmd_get_attention_vdo(struct pdc_data_t *data);
+static void cmd_set_max_pdp(struct pdc_data_t *data);
+static void task_trig(struct pdc_data_t *data);
+>>>>>>> CHANGE (2d5a1cffce4e5ac8a39442cb3b764d2d5e1cf794 pdc: Set Max PDP based on 3A port config)
 static void task_gaid(struct pdc_data_t *data);
 static void task_srdy(struct pdc_data_t *data);
 static void task_dbfg(struct pdc_data_t *data);
@@ -974,6 +999,25 @@ static enum smf_state_result st_idle_run(void *o)
 			break;
 		case CMD_SET_SX_APP_CONFIG:
 			cmd_set_sx_app_config(data);
+<<<<<<< HEAD   (2bb7cc0949e1dadae4faf8cad180744bbdbca6d3 pdc: Do not log SendCmdStart, SendCmdWait states)
+||||||| BASE   (e6b22e13d951fcb2917e632e3a00a4f21660d904 ocelotrvp: Derive board_id from SKU ID)
+			break;
+		case CMD_SET_BBR_CTS:
+			task_trig(data);
+			break;
+		case CMD_GET_ATTENTION_VDO:
+			cmd_get_attention_vdo(data);
+=======
+			break;
+		case CMD_SET_BBR_CTS:
+			task_trig(data);
+			break;
+		case CMD_GET_ATTENTION_VDO:
+			cmd_get_attention_vdo(data);
+			break;
+		case CMD_SET_MAX_PDP:
+			cmd_set_max_pdp(data);
+>>>>>>> CHANGE (2d5a1cffce4e5ac8a39442cb3b764d2d5e1cf794 pdc: Set Max PDP based on 3A port config)
 		}
 	}
 
@@ -1776,6 +1820,160 @@ error_recovery:
 	set_state(data, ST_ERROR_RECOVERY);
 }
 
+<<<<<<< HEAD   (2bb7cc0949e1dadae4faf8cad180744bbdbca6d3 pdc: Do not log SendCmdStart, SendCmdWait states)
+||||||| BASE   (e6b22e13d951fcb2917e632e3a00a4f21660d904 ocelotrvp: Derive board_id from SKU ID)
+static void cmd_get_attention_vdo(struct pdc_data_t *data)
+{
+	union reg_received_attention_vdm received_attention_vdm;
+	struct pdc_config_t const *cfg = data->dev->config;
+
+	int rv;
+
+	if (data->user_buf == NULL) {
+		LOG_ERR("TI%d: Null user buffer; can't read attention reg",
+			cfg->connector_number);
+		goto error_recovery;
+	}
+
+	rv = tps_rd_received_attention_vdm(&cfg->i2c, &received_attention_vdm);
+	if (rv) {
+		LOG_ERR("TI%d: Failed to read received attention vdm (%d)",
+			cfg->connector_number, rv);
+		goto error_recovery;
+	}
+
+	union get_attention_vdo_t get_attention_vdo = {
+		.alt_mode_index = 0,
+		.num_vdos = received_attention_vdm.number_valid_vdos,
+		.sequence_number = received_attention_vdm.sequence_number,
+		.vdm_heade = received_attention_vdm.vdm_header,
+		.vdo = received_attention_vdm.vdo,
+	};
+	memcpy(data->user_buf, &get_attention_vdo,
+	       sizeof(union get_attention_vdo_t));
+
+	/* Command has completed */
+	data->cci_event.command_completed = 1;
+	/* Inform the system of the event */
+	call_cci_event_cb(data);
+
+	set_state(data, ST_IDLE);
+	return;
+
+error_recovery:
+	set_state(data, ST_ERROR_RECOVERY);
+}
+
+=======
+static void cmd_get_attention_vdo(struct pdc_data_t *data)
+{
+	union reg_received_attention_vdm received_attention_vdm;
+	struct pdc_config_t const *cfg = data->dev->config;
+
+	int rv;
+
+	if (data->user_buf == NULL) {
+		LOG_ERR("TI%d: Null user buffer; can't read attention reg",
+			cfg->connector_number);
+		goto error_recovery;
+	}
+
+	rv = tps_rd_received_attention_vdm(&cfg->i2c, &received_attention_vdm);
+	if (rv) {
+		LOG_ERR("TI%d: Failed to read received attention vdm (%d)",
+			cfg->connector_number, rv);
+		goto error_recovery;
+	}
+
+	union get_attention_vdo_t get_attention_vdo = {
+		.alt_mode_index = 0,
+		.num_vdos = received_attention_vdm.number_valid_vdos,
+		.sequence_number = received_attention_vdm.sequence_number,
+		.vdm_heade = received_attention_vdm.vdm_header,
+		.vdo = received_attention_vdm.vdo,
+	};
+	memcpy(data->user_buf, &get_attention_vdo,
+	       sizeof(union get_attention_vdo_t));
+
+	/* Command has completed */
+	data->cci_event.command_completed = 1;
+	/* Inform the system of the event */
+	call_cci_event_cb(data);
+
+	set_state(data, ST_IDLE);
+	return;
+
+error_recovery:
+	set_state(data, ST_ERROR_RECOVERY);
+}
+
+static void cmd_set_max_pdp(struct pdc_data_t *data)
+{
+	struct pdc_config_t const *cfg = data->dev->config;
+	union reg_source_cap_ext_data_block source_cap_ext;
+	union reg_source_info source_info;
+	int rv;
+
+	/* Set Max PDP fields in SIDO1, SIDO2 and SCEDB */
+	rv = tps_rw_source_cap_ext_data_block(&cfg->i2c, &source_cap_ext,
+					      I2C_MSG_READ);
+	if (rv) {
+		LOG_ERR("TI%d: Read Source Cap Ext failed (%d)",
+			cfg->connector_number, rv);
+		goto error_recovery;
+	}
+
+	rv = tps_rw_source_info(&cfg->i2c, &source_info, I2C_MSG_READ);
+	if (rv) {
+		LOG_ERR("TI%d: Read Source Info failed (%d)",
+			cfg->connector_number, rv);
+		goto error_recovery;
+	}
+
+	if (data->max_pdp == MAX_PDP_7_5W) {
+		source_cap_ext.source_pdp = 7;
+		source_info.maximum_pdp = 7;
+		source_info.maximum_pdp_2 = 15;
+		source_info.port_managed_garunteed = 1;
+	} else if (data->max_pdp == MAX_PDP_15W) {
+		source_cap_ext.source_pdp = 15;
+		source_info.maximum_pdp = 15;
+		source_info.maximum_pdp_2 = 30;
+		source_info.port_managed_garunteed = 0;
+	} else {
+		LOG_ERR("TI%d: Invald Max PDP", cfg->connector_number);
+		goto error_recovery;
+	}
+
+	rv = tps_rw_source_cap_ext_data_block(&cfg->i2c, &source_cap_ext,
+					      I2C_MSG_WRITE);
+	if (rv) {
+		LOG_ERR("TI%d: Write Source Cap Ext failed (%d)",
+			cfg->connector_number, rv);
+		goto error_recovery;
+	}
+
+	rv = tps_rw_source_info(&cfg->i2c, &source_info, I2C_MSG_WRITE);
+	if (rv) {
+		LOG_ERR("TI%d: Write Source Info failed (%d)",
+			cfg->connector_number, rv);
+		goto error_recovery;
+	}
+
+	/* Command has completed */
+	data->cci_event.command_completed = 1;
+	/* Inform the system of the event */
+	call_cci_event_cb(data);
+
+	/* Transition to idle state */
+	set_state(data, ST_IDLE);
+	return;
+
+error_recovery:
+	set_state(data, ST_ERROR_RECOVERY);
+}
+
+>>>>>>> CHANGE (2d5a1cffce4e5ac8a39442cb3b764d2d5e1cf794 pdc: Set Max PDP based on 3A port config)
 static int write_task_cmd(struct pdc_config_t const *cfg,
 			  enum command_task task, union reg_data *cmd_data)
 {
@@ -2799,6 +2997,47 @@ static int tps_set_ap_power_state(const struct device *dev,
 	return tps_post_command(dev, CMD_SET_SX_APP_CONFIG, NULL);
 }
 
+<<<<<<< HEAD   (2bb7cc0949e1dadae4faf8cad180744bbdbca6d3 pdc: Do not log SendCmdStart, SendCmdWait states)
+||||||| BASE   (e6b22e13d951fcb2917e632e3a00a4f21660d904 ocelotrvp: Derive board_id from SKU ID)
+static int tps_set_bbr_cts(const struct device *dev, bool enable)
+{
+	struct pdc_data_t *data = dev->data;
+
+	data->retimer_feature_en = enable;
+
+	return tps_post_command(dev, CMD_SET_BBR_CTS, NULL);
+}
+
+static int tps_get_attention_vdo(const struct device *dev,
+				 union get_attention_vdo_t *vdo)
+{
+	return tps_post_command(dev, CMD_GET_ATTENTION_VDO, vdo);
+}
+
+=======
+static int tps_set_bbr_cts(const struct device *dev, bool enable)
+{
+	struct pdc_data_t *data = dev->data;
+
+	data->retimer_feature_en = enable;
+
+	return tps_post_command(dev, CMD_SET_BBR_CTS, NULL);
+}
+
+static int tps_get_attention_vdo(const struct device *dev,
+				 union get_attention_vdo_t *vdo)
+{
+	return tps_post_command(dev, CMD_GET_ATTENTION_VDO, vdo);
+}
+
+static int tps_set_max_pdp(const struct device *dev, enum max_pdp_t max_pdp)
+{
+	struct pdc_data_t *data = dev->data;
+	data->max_pdp = max_pdp;
+	return tps_post_command(dev, CMD_SET_MAX_PDP, NULL);
+}
+
+>>>>>>> CHANGE (2d5a1cffce4e5ac8a39442cb3b764d2d5e1cf794 pdc: Set Max PDP based on 3A port config)
 static int tps_execute_ucsi_cmd(const struct device *dev, uint8_t ucsi_command,
 				uint8_t data_size, uint8_t *command_specific,
 				uint8_t *lpm_data_out,
@@ -2878,6 +3117,15 @@ static DEVICE_API(pdc, pdc_driver_api) = {
 	.set_sbu_mux_mode = tps_set_sbu_mux_mode,
 	.get_sbu_mux_mode = tps_get_sbu_mux_mode,
 	.set_ap_power_state = tps_set_ap_power_state,
+<<<<<<< HEAD   (2bb7cc0949e1dadae4faf8cad180744bbdbca6d3 pdc: Do not log SendCmdStart, SendCmdWait states)
+||||||| BASE   (e6b22e13d951fcb2917e632e3a00a4f21660d904 ocelotrvp: Derive board_id from SKU ID)
+	.set_bbr_cts = tps_set_bbr_cts,
+	.get_attention_vdo = tps_get_attention_vdo,
+=======
+	.set_bbr_cts = tps_set_bbr_cts,
+	.get_attention_vdo = tps_get_attention_vdo,
+	.set_max_pdp = tps_set_max_pdp,
+>>>>>>> CHANGE (2d5a1cffce4e5ac8a39442cb3b764d2d5e1cf794 pdc: Set Max PDP based on 3A port config)
 };
 
 static void pdc_interrupt_callback(const struct device *dev,

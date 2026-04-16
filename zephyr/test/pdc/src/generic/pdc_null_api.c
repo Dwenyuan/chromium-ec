@@ -378,6 +378,55 @@ ZTEST(pdc_api_null_check, test_pdc_battery_capability)
 		      -ENOSYS);
 }
 
+<<<<<<< HEAD   (2bb7cc0949e1dadae4faf8cad180744bbdbca6d3 pdc: Do not log SendCmdStart, SendCmdWait states)
+||||||| BASE   (e6b22e13d951fcb2917e632e3a00a4f21660d904 ocelotrvp: Derive board_id from SKU ID)
+ZTEST(pdc_api_null_check, test_pdc_get_vendor_status)
+{
+	union vendor_status_change_bits_t *vendor_status = { 0 };
+	int rv = pdc_get_vendor_status(&fake_pdc, vendor_status);
+
+	zassert_equal(-ENOSYS, rv, "Got %d, expected -ENOSYS (%d)", rv,
+		      -ENOSYS);
+}
+
+ZTEST(pdc_api_null_check, test_pdc_get_alert)
+{
+	uint32_t *ado = NULL;
+	int rv = pdc_get_alert(&fake_pdc, ado);
+
+	zassert_equal(-ENOSYS, rv, "Got %d, expected -ENOSYS (%d)", rv,
+		      -ENOSYS);
+}
+
+=======
+ZTEST(pdc_api_null_check, test_pdc_get_vendor_status)
+{
+	union vendor_status_change_bits_t *vendor_status = { 0 };
+	int rv = pdc_get_vendor_status(&fake_pdc, vendor_status);
+
+	zassert_equal(-ENOSYS, rv, "Got %d, expected -ENOSYS (%d)", rv,
+		      -ENOSYS);
+}
+
+ZTEST(pdc_api_null_check, test_pdc_get_alert)
+{
+	uint32_t *ado = NULL;
+	int rv = pdc_get_alert(&fake_pdc, ado);
+
+	zassert_equal(-ENOSYS, rv, "Got %d, expected -ENOSYS (%d)", rv,
+		      -ENOSYS);
+}
+
+ZTEST(pdc_api_null_check, test_pdc_set_max_pdp)
+{
+	enum max_pdp_t max_pdp = 0;
+	int rv = pdc_set_max_pdp(&fake_pdc, max_pdp);
+
+	zassert_equal(-ENOSYS, rv, "Got %d, expected -ENOSYS (%d)", rv,
+		      -ENOSYS);
+}
+
+>>>>>>> CHANGE (2d5a1cffce4e5ac8a39442cb3b764d2d5e1cf794 pdc: Set Max PDP based on 3A port config)
 ZTEST(pdc_api_null_check, test_completeness)
 {
 	/* Count the number of PDC API methods supported */

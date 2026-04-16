@@ -130,6 +130,34 @@ typedef int (*emul_pdc_set_dead_battery_t)(const struct emul *target,
 typedef int (*emul_pdc_get_dead_battery_t)(const struct emul *target);
 typedef int (*emul_pdc_get_autoneg_sink_t)(const struct emul *target,
 					   int *max_voltage, int *max_current);
+<<<<<<< HEAD   (2bb7cc0949e1dadae4faf8cad180744bbdbca6d3 pdc: Do not log SendCmdStart, SendCmdWait states)
+||||||| BASE   (e6b22e13d951fcb2917e632e3a00a4f21660d904 ocelotrvp: Derive board_id from SKU ID)
+typedef int (*emul_pdc_get_sys_power_state_t)(const struct emul *target,
+					      enum power_state *state);
+typedef int (*emul_pdc_set_identity_t)(const struct emul *target,
+				       uint32_t *vdos);
+typedef int (*emul_pdc_set_revision_t)(const struct emul *target,
+				       uint32_t rmdo);
+typedef int (*emul_pdc_set_current_cam_t)(const struct emul *target,
+					  uint32_t current_cam);
+typedef int (*emul_pdc_set_alert_t)(const struct emul *target, uint32_t ado);
+typedef int (*emul_pdc_get_sbu_mux_mode_t)(const struct emul *target,
+					   enum pdc_sbu_mux_mode *mode);
+=======
+typedef int (*emul_pdc_get_sys_power_state_t)(const struct emul *target,
+					      enum power_state *state);
+typedef int (*emul_pdc_set_identity_t)(const struct emul *target,
+				       uint32_t *vdos);
+typedef int (*emul_pdc_set_revision_t)(const struct emul *target,
+				       uint32_t rmdo);
+typedef int (*emul_pdc_set_current_cam_t)(const struct emul *target,
+					  uint32_t current_cam);
+typedef int (*emul_pdc_set_alert_t)(const struct emul *target, uint32_t ado);
+typedef int (*emul_pdc_get_sbu_mux_mode_t)(const struct emul *target,
+					   enum pdc_sbu_mux_mode *mode);
+typedef int (*emul_pdc_get_max_pdp_t)(const struct emul *target,
+				      enum max_pdp_t *max_pdp);
+>>>>>>> CHANGE (2d5a1cffce4e5ac8a39442cb3b764d2d5e1cf794 pdc: Set Max PDP based on 3A port config)
 
 __subsystem struct emul_pdc_driver_api {
 	emul_pdc_set_response_delay_t set_response_delay;
@@ -177,6 +205,23 @@ __subsystem struct emul_pdc_driver_api {
 	emul_pdc_get_autoneg_sink_t get_autoneg_sink;
 	emul_pdc_get_battery_capability_t get_battery_capability;
 	emul_pdc_get_battery_status_t get_battery_status;
+<<<<<<< HEAD   (2bb7cc0949e1dadae4faf8cad180744bbdbca6d3 pdc: Do not log SendCmdStart, SendCmdWait states)
+||||||| BASE   (e6b22e13d951fcb2917e632e3a00a4f21660d904 ocelotrvp: Derive board_id from SKU ID)
+	emul_pdc_get_sys_power_state_t get_sys_power_state;
+	emul_pdc_set_identity_t set_identity;
+	emul_pdc_set_revision_t set_revision;
+	emul_pdc_set_current_cam_t set_current_cam;
+	emul_pdc_set_alert_t set_alert;
+	emul_pdc_get_sbu_mux_mode_t get_sbu_mux_mode;
+=======
+	emul_pdc_get_sys_power_state_t get_sys_power_state;
+	emul_pdc_set_identity_t set_identity;
+	emul_pdc_set_revision_t set_revision;
+	emul_pdc_set_current_cam_t set_current_cam;
+	emul_pdc_set_alert_t set_alert;
+	emul_pdc_get_sbu_mux_mode_t get_sbu_mux_mode;
+	emul_pdc_get_max_pdp_t get_max_pdp;
+>>>>>>> CHANGE (2d5a1cffce4e5ac8a39442cb3b764d2d5e1cf794 pdc: Set Max PDP based on 3A port config)
 };
 
 static inline int emul_pdc_set_ucsi_version(const struct emul *target,
@@ -929,4 +974,193 @@ static inline int emul_pdc_get_autoneg_sink(const struct emul *target,
 	return -ENOSYS;
 }
 
+<<<<<<< HEAD   (2bb7cc0949e1dadae4faf8cad180744bbdbca6d3 pdc: Do not log SendCmdStart, SendCmdWait states)
+||||||| BASE   (e6b22e13d951fcb2917e632e3a00a4f21660d904 ocelotrvp: Derive board_id from SKU ID)
+static inline int emul_pdc_get_sys_power_state(const struct emul *target,
+					       enum power_state *state)
+{
+	if (!target || !target->backend_api) {
+		return -ENOTSUP;
+	}
+
+	const struct emul_pdc_driver_api *api = target->backend_api;
+	if (api->get_sys_power_state) {
+		return api->get_sys_power_state(target, state);
+	}
+	return -ENOSYS;
+}
+
+static inline int emul_pdc_set_identity(const struct emul *target,
+					uint32_t *identity)
+{
+	if (!target || !target->backend_api) {
+		return -ENOTSUP;
+	}
+
+	const struct emul_pdc_driver_api *api = target->backend_api;
+	if (api->set_identity) {
+		return api->set_identity(target, identity);
+	}
+	return -ENOSYS;
+}
+
+static inline int emul_pdc_set_revision(const struct emul *target,
+					const uint32_t rmdo)
+{
+	if (!target || !target->backend_api) {
+		return -ENOTSUP;
+	}
+
+	const struct emul_pdc_driver_api *api = target->backend_api;
+
+	if (api->set_revision) {
+		return api->set_revision(target, rmdo);
+	}
+	return -ENOSYS;
+}
+
+static inline int emul_pdc_set_current_cam(const struct emul *target,
+					   const uint32_t current_cam)
+{
+	if (!target || !target->backend_api) {
+		return -ENOTSUP;
+	}
+
+	const struct emul_pdc_driver_api *api = target->backend_api;
+	if (api->set_current_cam) {
+		return api->set_current_cam(target, current_cam);
+	}
+	return -ENOSYS;
+}
+
+static inline int emul_pdc_set_alert(const struct emul *target,
+				     const uint32_t ado)
+{
+	if (!target || !target->backend_api) {
+		return -ENOTSUP;
+	}
+
+	const struct emul_pdc_driver_api *api = target->backend_api;
+	if (api->set_alert) {
+		return api->set_alert(target, ado);
+	}
+	return -ENOSYS;
+}
+
+static inline int emul_pdc_get_sbu_mux_mode(const struct emul *target,
+					    enum pdc_sbu_mux_mode *mode)
+{
+	if (!target || !target->backend_api) {
+		return -ENOTSUP;
+	}
+
+	const struct emul_pdc_driver_api *api = target->backend_api;
+	if (api->get_sbu_mux_mode) {
+		return api->get_sbu_mux_mode(target, mode);
+	}
+	return -ENOSYS;
+}
+
+=======
+static inline int emul_pdc_get_sys_power_state(const struct emul *target,
+					       enum power_state *state)
+{
+	if (!target || !target->backend_api) {
+		return -ENOTSUP;
+	}
+
+	const struct emul_pdc_driver_api *api = target->backend_api;
+	if (api->get_sys_power_state) {
+		return api->get_sys_power_state(target, state);
+	}
+	return -ENOSYS;
+}
+
+static inline int emul_pdc_set_identity(const struct emul *target,
+					uint32_t *identity)
+{
+	if (!target || !target->backend_api) {
+		return -ENOTSUP;
+	}
+
+	const struct emul_pdc_driver_api *api = target->backend_api;
+	if (api->set_identity) {
+		return api->set_identity(target, identity);
+	}
+	return -ENOSYS;
+}
+
+static inline int emul_pdc_set_revision(const struct emul *target,
+					const uint32_t rmdo)
+{
+	if (!target || !target->backend_api) {
+		return -ENOTSUP;
+	}
+
+	const struct emul_pdc_driver_api *api = target->backend_api;
+
+	if (api->set_revision) {
+		return api->set_revision(target, rmdo);
+	}
+	return -ENOSYS;
+}
+
+static inline int emul_pdc_set_current_cam(const struct emul *target,
+					   const uint32_t current_cam)
+{
+	if (!target || !target->backend_api) {
+		return -ENOTSUP;
+	}
+
+	const struct emul_pdc_driver_api *api = target->backend_api;
+	if (api->set_current_cam) {
+		return api->set_current_cam(target, current_cam);
+	}
+	return -ENOSYS;
+}
+
+static inline int emul_pdc_set_alert(const struct emul *target,
+				     const uint32_t ado)
+{
+	if (!target || !target->backend_api) {
+		return -ENOTSUP;
+	}
+
+	const struct emul_pdc_driver_api *api = target->backend_api;
+	if (api->set_alert) {
+		return api->set_alert(target, ado);
+	}
+	return -ENOSYS;
+}
+
+static inline int emul_pdc_get_sbu_mux_mode(const struct emul *target,
+					    enum pdc_sbu_mux_mode *mode)
+{
+	if (!target || !target->backend_api) {
+		return -ENOTSUP;
+	}
+
+	const struct emul_pdc_driver_api *api = target->backend_api;
+	if (api->get_sbu_mux_mode) {
+		return api->get_sbu_mux_mode(target, mode);
+	}
+	return -ENOSYS;
+}
+
+static inline int emul_pdc_get_max_pdp(const struct emul *target,
+				       enum max_pdp_t *max_pdp)
+{
+	if (!target || !target->backend_api) {
+		return -ENOTSUP;
+	}
+
+	const struct emul_pdc_driver_api *api = target->backend_api;
+
+	if (api->get_max_pdp) {
+		return api->get_max_pdp(target, max_pdp);
+	}
+	return -ENOSYS;
+}
+
+>>>>>>> CHANGE (2d5a1cffce4e5ac8a39442cb3b764d2d5e1cf794 pdc: Set Max PDP based on 3A port config)
 #endif /* ZEPHYR_INCLUDE_EMUL_PDC_H_ */
