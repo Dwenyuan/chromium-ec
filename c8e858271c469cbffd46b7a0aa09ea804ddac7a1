@@ -22,6 +22,53 @@
       },
       "revId": "c8e858271c469cbffd46b7a0aa09ea804ddac7a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "637f2ebe_c227cd4c",
+        "filename": "zephyr/test/fingerprint/task/src/fpsensor_match.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-04-17T17:56:45Z",
+      "side": 1,
+      "message": "Rather than skipping the test, let\u0027s run it and do something like:\n\n```\n/*\n\t * TODO: Currently, a NO_MATCH result incorrectly sets the invalid flag. \n\t * We are asserting the WRONG behavior here to ensure the test runs.\n\t * Once https://crrev.com/c/7707105 is merged, this MUST be changed \n\t * to zassert_false.\n\t */\n\tzassert_true(\n\t\tstats.timestamps_invalid \u0026 FPSTATS_MATCHING_INV,\n\t\t\"Pending fix: Stats are currently (incorrectly) flagged invalid on \u0027No Match\u0027\");\n\t\t\n```",
+      "parentUuid": "1e05177a_4464a474",
+      "range": {
+        "startLine": 706,
+        "startChar": 0,
+        "endLine": 707,
+        "endChar": 19
+      },
+      "revId": "c8e858271c469cbffd46b7a0aa09ea804ddac7a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06d84715_7b24a669",
+        "filename": "zephyr/test/fingerprint/task/src/fpsensor_match.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-04-17T17:56:45Z",
+      "side": 1,
+      "message": "**1. Uninitialized Structs (Flakiness Risk)**\n* **Location:** `test_match_no_match_keeps_stats_valid`, `test_match_internal_error_sets_invalid_flag`, and `test_match_no_templates_sets_invalid`.\n* **Issue:** In all three tests, `struct ec_response_fp_stats stats;` is declared on the stack without initialization. While `ec_cmd_fp_stats()` is expected to populate this struct, if the command fails or if the implementation is ever modified to only partially populate the struct, you will be performing bitwise assertions against garbage memory. This can lead to flaky, hard-to-debug test failures.\n* **Remediation:** Zero-initialize the struct at declaration in all three tests.\n  ```c\n  struct ec_response_fp_stats stats \u003d {0};\n  ```",
+      "range": {
+        "startLine": 709,
+        "startChar": 0,
+        "endLine": 709,
+        "endChar": 35
+      },
+      "revId": "c8e858271c469cbffd46b7a0aa09ea804ddac7a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
