@@ -117,6 +117,30 @@
       },
       "revId": "c8e858271c469cbffd46b7a0aa09ea804ddac7a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04dabddd_d474ab59",
+        "filename": "zephyr/test/fingerprint/task/src/fpsensor_match.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-04-17T22:24:52Z",
+      "side": 1,
+      "message": "You didn\u0027t fix it in all three tests as requested. Please read comments thoroughly, so I don\u0027t have to keep re-reviewing.",
+      "parentUuid": "a82cc7d6_086038cb",
+      "range": {
+        "startLine": 709,
+        "startChar": 0,
+        "endLine": 709,
+        "endChar": 35
+      },
+      "revId": "c8e858271c469cbffd46b7a0aa09ea804ddac7a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
