@@ -70,6 +70,24 @@
       "parentUuid": "dc790204_5290caa4",
       "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8431d675_24440459",
+        "filename": "zephyr/drivers/boot_keys/boot_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-17T11:23:07Z",
+      "side": 1,
+      "message": "The other thing I don\u0027t understand is that the code seem to explicitly only check for BOOT_KEY_REFRESH\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/platform/ec/common/battery.c;l\u003d484?q\u003dcommon%2Fbattery.c\u0026ss\u003dchromiumos%2Fchromiumos%2Fcodesearch:src%2Fplatform%2Fec%2F\n\nWas that code path triggering only with refresh+power as a side effect of how the common keyboard logic was written? either way it seems wrong and I think that code should check for both bits.\n\nApologies for the back and forth of this it just feels like there something going on, with the previous code as well, seems like this is the right change to clafiy it. FYI I also bumped into crrev.com/c/7772908 and fixed it, though that should not be causing any issues in practice",
+      "parentUuid": "124924cc_70903bf2",
+      "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
