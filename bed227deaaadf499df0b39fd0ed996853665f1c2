@@ -34,6 +34,24 @@
       "parentUuid": "bd502d30_f3c017b4",
       "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc790204_5290caa4",
+        "filename": "zephyr/drivers/boot_keys/boot_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-17T10:07:27Z",
+      "side": 1,
+      "message": "Sorry I\u0027m still having a hard time understanding this: I see from the bug that the problem is that the device enters cutoff when it shouldn\u0027t but from the bug description is seems like the power button bit is sticking? But here you are adding logic to refresh, but I don\u0027t see the point of saving it separately and propagating the value on release, how does it help compared to just use the value? Feels like there\u0027s something else going on, can you expand more on this?",
+      "parentUuid": "61538d76_a9f6ba2b",
+      "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
