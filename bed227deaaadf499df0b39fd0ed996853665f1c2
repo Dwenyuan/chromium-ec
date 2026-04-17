@@ -52,6 +52,24 @@
       "parentUuid": "61538d76_a9f6ba2b",
       "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "124924cc_70903bf2",
+        "filename": "zephyr/drivers/boot_keys/boot_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-17T11:12:30Z",
+      "side": 1,
+      "message": "I\u0027m checking the code again trying to figure what\u0027s going on exactly and I realize now that when we jump to RW then since the handler does not fire, it never sets the `boot_keys_release_only` bit and this logic keeps tracking as a consequence, is that the source of the problem? Then we should fix that logic instead",
+      "parentUuid": "dc790204_5290caa4",
+      "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
