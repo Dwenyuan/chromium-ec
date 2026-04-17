@@ -88,6 +88,24 @@
       "parentUuid": "124924cc_70903bf2",
       "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1fc4d24_957fcce9",
+        "filename": "zephyr/drivers/boot_keys/boot_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 3387694
+      },
+      "writtenOn": "2026-04-17T14:53:22Z",
+      "side": 1,
+      "message": "I have detail explained on issue.\nI think we can discuss the detail on issue.\n\nMy logic is follow below two conditions.\n1. Set/clear BIT normally when system in RO.\n2. Only set BOOT_KEY_REFRESH by power_button released when system in RW.",
+      "parentUuid": "8431d675_24440459",
+      "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
