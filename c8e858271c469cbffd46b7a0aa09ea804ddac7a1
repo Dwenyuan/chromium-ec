@@ -141,6 +141,30 @@
       },
       "revId": "c8e858271c469cbffd46b7a0aa09ea804ddac7a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ddf3424_e1fecbdf",
+        "filename": "zephyr/test/fingerprint/task/src/fpsensor_match.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-04-18T05:10:46Z",
+      "side": 1,
+      "message": "sorry. I missed that it states `in all 3 tests`. I did it were the comment was highlighted.",
+      "parentUuid": "04dabddd_d474ab59",
+      "range": {
+        "startLine": 709,
+        "startChar": 0,
+        "endLine": 709,
+        "endChar": 35
+      },
+      "revId": "c8e858271c469cbffd46b7a0aa09ea804ddac7a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
