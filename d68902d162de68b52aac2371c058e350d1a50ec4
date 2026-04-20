@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72f850cb_296fc377",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2026-04-20T20:13:22Z",
+      "side": 1,
+      "message": "This is not an acceptable fix for the false WDT reset.\n\nThis fix masks a real hardware triggered watchdog timeout that occurs without first triggering a watchdog warning.  This can happen if a watchdog timeout occurs while interrupts are disabled.\n\nThis can be tested by running \"crash hang\" from the EC command line.  With this change, the reset reason is listed as \"reset-pin\" without listing \"watchdog\".",
+      "revId": "d68902d162de68b52aac2371c058e350d1a50ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
