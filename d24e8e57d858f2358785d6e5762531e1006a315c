@@ -39,6 +39,30 @@
       },
       "revId": "d24e8e57d858f2358785d6e5762531e1006a315c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "541b430c_424f1e4b",
+        "filename": "zephyr/test/pdc/src/rts54xx/rts54xx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 3773521
+      },
+      "writtenOn": "2026-04-20T09:31:36Z",
+      "side": 1,
+      "message": "It is passing now.",
+      "parentUuid": "9e68faa0_45ce7d63",
+      "range": {
+        "startLine": 281,
+        "startChar": 1,
+        "endLine": 282,
+        "endChar": 63
+      },
+      "revId": "d24e8e57d858f2358785d6e5762531e1006a315c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
