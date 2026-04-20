@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91ec7a7b_8a9dee8f",
+        "filename": "zephyr/drivers/usbc/pdc_rts54xx.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1696,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-04-20T23:33:40Z",
+      "side": 1,
+      "message": "Nit: Instead of doing doing the bit fields yourself, you could define a packed union struct for this combined field and assign into its fields directly in `rts54_set_vdo_idh`.\n\nAs a side effect of doing that, you could rid of the two range checks above and the return-value check below. Right now, the inputs are constants, so they\u0027re effectively dead code.",
+      "revId": "69b87a8804cd6481e459f6a37bdf180607699a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "591e7df6_c50be2ba",
+        "filename": "zephyr/drivers/usbc/pdc_rts54xx.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1705,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-04-20T23:33:40Z",
+      "side": 1,
+      "message": "Nit: const",
+      "revId": "69b87a8804cd6481e459f6a37bdf180607699a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f52ae94b_d3808586",
+        "filename": "zephyr/drivers/usbc/pdc_rts54xx.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1706,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-04-20T23:33:40Z",
+      "side": 1,
+      "message": "Can there be a constant for the different origin values, or at least the one we\u0027re using?",
+      "revId": "69b87a8804cd6481e459f6a37bdf180607699a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "486619df_a6b6317b",
+        "filename": "zephyr/drivers/usbc/pdc_rts54xx.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1718,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-04-20T23:33:40Z",
+      "side": 1,
+      "message": "Nit: Maybe `get_vdo_num_origin` could return an error value other than this in the future. You could just pass `num_origin` through here, and it would pipe up whatever error was returned below.",
+      "revId": "69b87a8804cd6481e459f6a37bdf180607699a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68aceec1_11abef5b",
+        "filename": "zephyr/emul/emul_realtek_rts54xx.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-04-20T23:33:40Z",
+      "side": 1,
+      "message": "Is this supposed to silently do nothing if the index is out of bounds?",
+      "revId": "69b87a8804cd6481e459f6a37bdf180607699a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "683146ce_168a21f5",
+        "filename": "zephyr/program/tanjiro/pdc.dtsi",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-04-20T23:33:40Z",
+      "side": 1,
+      "message": "I think this CL should be split up similar to the following, in whatever order is most convenient:\n* Changes specific to RTS54xx driver and binding but generic across boards.\n* Changes generic across PDCs and boards.\n* Anything specific to tanjiro.",
+      "revId": "69b87a8804cd6481e459f6a37bdf180607699a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

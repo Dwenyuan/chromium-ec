@@ -39,6 +39,30 @@
       },
       "revId": "482ca00615a78e31e40ea67681fd208e2e5a8c7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0d8e58e_3a67aaa7",
+        "filename": "zephyr/program/tanjiro/pdc.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-04-20T23:33:40Z",
+      "side": 1,
+      "message": "If you\u0027re asking where in the device tree this property should be located, I think this is a workable place, but this isn\u0027t really a property of the PDC itself. I think it\u0027s more like a property of the port. I would anticipate that at some point, you might want to implement this feature for a different PDC, and I would hope that the new implementation could reuse the existing device tree property.\n\nSo I think it might be better placed within `usbc-policy`, and I guess my second choice would be `named-usbc-port`.",
+      "parentUuid": "c5cf241d_355d627f",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 29
+      },
+      "revId": "482ca00615a78e31e40ea67681fd208e2e5a8c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
