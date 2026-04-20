@@ -704,7 +704,8 @@ void task_print_list(void)
 		     sp++)
 			;
 
-		ccprintf("%4d %c %-16s %08x %11.6lld  %3d/%3d\n", i,
+		ccprintf("%c%3d %c %-16s %08x %11.6lld  %3d/%3d\n",
+			 (tasks + i == current_task) ? '*' : ' ', i,
 			 ((uint32_t)tasks_ready & BIT(i)) ? 'R' : ' ',
 			 task_names[i], (int)tasks[i].events, tasks[i].runtime,
 			 tasks_init[i].stack_size -
