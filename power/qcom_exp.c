@@ -329,6 +329,9 @@ DECLARE_HOOK(HOOK_AC_CHANGE, power_ac_changed, HOOK_PRIO_DEFAULT);
 /* 1 if the system is currently in the off-mode charging heartbeat state. */
 static char heartbeat_mode;
 
+/* 1 if the heartbeat wake is enabled. */
+static int heartbeat_enabled = 1;
+
 #ifdef CONFIG_ZEPHYR
 static void qcom_rtc_set_host_event(void)
 {
@@ -375,9 +378,10 @@ void board_chipset_set_heartbeat_alarm_on_shutdown(void)
 {
 	if (heartbeat_mode) {
 		/* Move heart beat to RTC alarm based wake (45min) */
-		system_set_rtc_alarm(HEARTBEAT_WAKE_INTERVAL_SEC, 0);
+		if (heartbeat_enabled)
+			system_set_rtc_alarm(HEARTBEAT_WAKE_INTERVAL_SEC, 0);
 		heartbeat_mode = 0;
-	} else if (extpower_is_present()) {
+	} else if (heartbeat_enabled && extpower_is_present()) {
 		/* If chipset shutdown and external power is connected, wake
 		 * after 30 seconds to boot the AP and enable charging.
 		 * This short delay ensures the system is fully powered down
@@ -1411,3 +1415,27 @@ test_mockable_static int command_power(int argc, const char **argv)
 	return EC_SUCCESS;
 }
 DECLARE_CONSOLE_COMMAND(power, command_power, "on/off", "Turn AP power on/off");
+
+#ifdef CONFIG_PLATFORM_EC_HOSTCMD_ENABLE_OFFMODE_HEARTBEAT
+static int command_heartbeat(int argc, const char **argv)
+{
+	int v;
+
+	if (argc < 2) {
+		ccprintf("Heartbeat wake is %s\n",
+			 heartbeat_enabled ? "enabled" : "disabled");
+		return EC_SUCCESS;
+	}
+
+	if (!parse_bool(argv[1], &v))
+		return EC_ERROR_PARAM1;
+
+	heartbeat_enabled = v;
+	ccprintf("Heartbeat wake %s\n",
+		 heartbeat_enabled ? "enabled" : "disabled");
+
+	return EC_SUCCESS;
+}
+DECLARE_CONSOLE_COMMAND(heartbeat, command_heartbeat, "enable/disable",
+			"Enable/disable heartbeat wake");
+#endif
