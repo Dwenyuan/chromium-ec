@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e8bb8a1_efc641d2",
+        "filename": "power/qcom_exp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1552197
+      },
+      "writtenOn": "2026-04-21T12:19:22Z",
+      "side": 1,
+      "message": "`command_heartbeatwake`?",
+      "range": {
+        "startLine": 368,
+        "startChar": 11,
+        "endLine": 368,
+        "endChar": 28
+      },
+      "revId": "3fec5c86f3feafa2977eaadb1c65d9d514370e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46ffd5bd_c824354e",
+        "filename": "power/qcom_exp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1552197
+      },
+      "writtenOn": "2026-04-21T12:19:22Z",
+      "side": 1,
+      "message": "`is`",
+      "range": {
+        "startLine": 382,
+        "startChar": 24,
+        "endLine": 382,
+        "endChar": 25
+      },
+      "revId": "3fec5c86f3feafa2977eaadb1c65d9d514370e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
