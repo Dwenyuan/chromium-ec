@@ -63,6 +63,30 @@
       },
       "revId": "482ca00615a78e31e40ea67681fd208e2e5a8c7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a227460_3e1bff9d",
+        "filename": "zephyr/program/tanjiro/pdc.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1523797
+      },
+      "writtenOn": "2026-04-21T04:10:40Z",
+      "side": 1,
+      "message": "This is the correct place assuming you want only C0 marked, across all Tanjuro devices.",
+      "parentUuid": "c5cf241d_355d627f",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 29
+      },
+      "revId": "482ca00615a78e31e40ea67681fd208e2e5a8c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
