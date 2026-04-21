@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "517bdcca_73a06f39",
+        "filename": "zephyr/drivers/usbc/pdc_rts54xx.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1696,
+      "author": {
+        "id": 3773521
+      },
+      "writtenOn": "2026-04-21T08:00:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91ec7a7b_8a9dee8f",
+      "revId": "69b87a8804cd6481e459f6a37bdf180607699a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "591e7df6_c50be2ba",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-04-20T23:33:40Z",
       "side": 1,
       "message": "Nit: const",
+      "revId": "69b87a8804cd6481e459f6a37bdf180607699a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40a7a920_e2756aab",
+        "filename": "zephyr/drivers/usbc/pdc_rts54xx.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1705,
+      "author": {
+        "id": 3773521
+      },
+      "writtenOn": "2026-04-21T08:00:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "591e7df6_c50be2ba",
       "revId": "69b87a8804cd6481e459f6a37bdf180607699a78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "009bb992_64ba58d3",
+        "filename": "zephyr/drivers/usbc/pdc_rts54xx.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1706,
+      "author": {
+        "id": 3773521
+      },
+      "writtenOn": "2026-04-21T08:00:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f52ae94b_d3808586",
+      "revId": "69b87a8804cd6481e459f6a37bdf180607699a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "486619df_a6b6317b",
@@ -65,6 +119,24 @@
       "writtenOn": "2026-04-20T23:33:40Z",
       "side": 1,
       "message": "Nit: Maybe `get_vdo_num_origin` could return an error value other than this in the future. You could just pass `num_origin` through here, and it would pipe up whatever error was returned below.",
+      "revId": "69b87a8804cd6481e459f6a37bdf180607699a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49bdd6e9_a3369072",
+        "filename": "zephyr/drivers/usbc/pdc_rts54xx.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1718,
+      "author": {
+        "id": 3773521
+      },
+      "writtenOn": "2026-04-21T08:00:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "486619df_a6b6317b",
       "revId": "69b87a8804cd6481e459f6a37bdf180607699a78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

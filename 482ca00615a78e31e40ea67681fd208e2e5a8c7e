@@ -87,6 +87,30 @@
       },
       "revId": "482ca00615a78e31e40ea67681fd208e2e5a8c7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c9f6408_f54d6e58",
+        "filename": "zephyr/program/tanjiro/pdc.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 3773521
+      },
+      "writtenOn": "2026-04-21T08:00:39Z",
+      "side": 1,
+      "message": "I think only sapphire should have it, can can I specify similar file for only sapphire?",
+      "parentUuid": "4a227460_3e1bff9d",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 29
+      },
+      "revId": "482ca00615a78e31e40ea67681fd208e2e5a8c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
