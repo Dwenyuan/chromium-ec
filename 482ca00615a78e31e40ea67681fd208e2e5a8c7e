@@ -111,6 +111,30 @@
       },
       "revId": "482ca00615a78e31e40ea67681fd208e2e5a8c7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eed1009_757008e1",
+        "filename": "zephyr/program/tanjiro/pdc.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 3773521
+      },
+      "writtenOn": "2026-04-21T09:23:35Z",
+      "side": 1,
+      "message": "Will be delivered in the next CL.",
+      "parentUuid": "8c9f6408_f54d6e58",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 29
+      },
+      "revId": "482ca00615a78e31e40ea67681fd208e2e5a8c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

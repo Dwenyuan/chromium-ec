@@ -158,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "198fe20e_c8c2cbb8",
+        "filename": "zephyr/emul/emul_realtek_rts54xx.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 3773521
+      },
+      "writtenOn": "2026-04-21T09:23:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68aceec1_11abef5b",
+      "revId": "69b87a8804cd6481e459f6a37bdf180607699a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "683146ce_168a21f5",
@@ -171,6 +189,24 @@
       "writtenOn": "2026-04-20T23:33:40Z",
       "side": 1,
       "message": "I think this CL should be split up similar to the following, in whatever order is most convenient:\n* Changes specific to RTS54xx driver and binding but generic across boards.\n* Changes generic across PDCs and boards.\n* Anything specific to tanjiro.",
+      "revId": "69b87a8804cd6481e459f6a37bdf180607699a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65f5d6a8_61c29415",
+        "filename": "zephyr/program/tanjiro/pdc.dtsi",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 3773521
+      },
+      "writtenOn": "2026-04-21T09:23:35Z",
+      "side": 1,
+      "message": "Will try to follow this in the future, for now since it is almost done let\u0027s deliver changes for RTK and DT together and I enable this for sapphire in the next CL.",
+      "parentUuid": "683146ce_168a21f5",
       "revId": "69b87a8804cd6481e459f6a37bdf180607699a78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
