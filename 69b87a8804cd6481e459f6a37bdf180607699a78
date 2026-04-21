@@ -209,6 +209,24 @@
       "parentUuid": "683146ce_168a21f5",
       "revId": "69b87a8804cd6481e459f6a37bdf180607699a78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "109f2ab1_d070e69a",
+        "filename": "zephyr/program/tanjiro/pdc.dtsi",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-04-21T21:10:45Z",
+      "side": 1,
+      "message": "I specifically suggest moving any tanjiro change into its own CL, so if we need to revert or bisect across the tanjiro change later, it won\u0027t cause conflicts by pulling out this entire feature.",
+      "parentUuid": "65f5d6a8_61c29415",
+      "revId": "69b87a8804cd6481e459f6a37bdf180607699a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
