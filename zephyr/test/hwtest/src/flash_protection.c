@@ -12,7 +12,7 @@
 #include <zephyr/logging/log.h>
 #include <zephyr/ztest.h>
 
-LOG_MODULE_REGISTER(test_flash_protection_rw);
+LOG_MODULE_REGISTER(test_flash_protection);
 
 /**
  * @brief Step 0: Set RO_AT_BOOT and trigger a reboot.
@@ -75,4 +75,4 @@ static void (*test_steps[])(void) = {
 	test_verify_protection_after_reboot,
 };
 
-MULTISTEP_TEST(flash_protection_rw, test_steps);
+MULTISTEP_TEST(flash_protection, test_steps);
