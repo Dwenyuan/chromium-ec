@@ -16,6 +16,24 @@
       "message": "This cast should now be unnecessary.",
       "revId": "6c3e7e30ca1d5d180a0f101deff4979048d646b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd8ab96_60293457",
+        "filename": "zephyr/drivers/usbc/pdc_rts54xx.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1700,
+      "author": {
+        "id": 3773521
+      },
+      "writtenOn": "2026-04-22T08:32:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89b6f3f3_2e35e04b",
+      "revId": "6c3e7e30ca1d5d180a0f101deff4979048d646b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

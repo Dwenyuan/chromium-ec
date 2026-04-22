@@ -227,6 +227,24 @@
       "parentUuid": "65f5d6a8_61c29415",
       "revId": "69b87a8804cd6481e459f6a37bdf180607699a78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "439e3a4a_991b3800",
+        "filename": "zephyr/program/tanjiro/pdc.dtsi",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 3773521
+      },
+      "writtenOn": "2026-04-22T08:32:05Z",
+      "side": 1,
+      "message": "Do you suggest moving something else beside enabling this feature for tanjiro? It is already done in the next CL in the chain.",
+      "parentUuid": "109f2ab1_d070e69a",
+      "revId": "69b87a8804cd6481e459f6a37bdf180607699a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
