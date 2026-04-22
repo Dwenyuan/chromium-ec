@@ -10,6 +10,8 @@
 
 #define CONFIG_LTO
 
+#define CONFIG_TASK_PROFILING_PERIODIC_RESET
+
 /* Free up additional flash space. */
 #undef CONFIG_CMD_I2C_SCAN
 #undef CONFIG_CMD_I2C_XFER

@@ -1,0 +1,48 @@
+core: task: Add PC and LR columns to task list
+
+This change introduces CONFIG_TASKINFO_CONTEXT_REGS,
+adds 'PC' and 'LR' columns to the 'taskinfo' output.
+
+This is helpful for identifying where tasks are blocked or
+what they were doing before a system hang.
+
+BUG=none
+TEST=Run 'taskinfo' on supported boards and verify PC/LR extraction.
+
+Change-Id: Iced3006849ef47a27a80f03df299150e6337a1df
+
+core: task: Refine stack usage output format
+
+This change updates the 'taskinfo' output to show more detailed stack
+usage information. The 'StkUsed' column now displays:
+  current / max / total
+where:
+  - current: Current stack usage based on the saved SP.
+  - max: Maximum historical stack usage based on the STACK_UNUSED_VALUE watermark.
+  - total: Total allocated stack size.
+
+This provides better visibility into task stack health and historical
+peak usage.
+
+BUG=none
+TEST=Run 'taskinfo' and verify the new stack usage format.
+
+Change-Id: I45cc83e6d77317ae962368c4faf1364271f1ab1a
+
+core: task: Mark current task with asterisk
+
+This change updates the 'taskinfo' output to clearly mark the currently
+executing task with an asterisk ('*') prefix. This makes it easier to
+identify the active task in the list.
+
+To avoid flash overflow on size-constrained boards like servo_v4p1,
+this change also refactors the task_print_list function across all
+architectures. By inlining variables and using direct pointer arithmetic
+for the stack usage and current task checks, the binary size impact
+is significantly reduced.
+
+BUG=none
+TEST=Run 'taskinfo' and verify the current task is marked with '*'.
+TEST=Build for servo_v4p1 and verify sufficient free flash space.
+
+Change-Id: Idf4be68ffde9608fb79ba119c0f43f5d0dddd502

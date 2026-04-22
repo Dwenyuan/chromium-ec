@@ -4261,6 +4261,12 @@
  */
 #define CONFIG_TASK_PROFILING
 
+/*
+ * Periodically reset task profiling stats.
+ */
+#undef CONFIG_TASK_PROFILING_PERIODIC_RESET
+#define CONFIG_TASK_PROFILING_PERIODIC_RESET_PERIOD_MS 2000
+
 /*****************************************************************************/
 /* Mock config */
 
@@ -7259,5 +7265,10 @@
 #ifdef HAVE_PRIVATE
 #include "private_config.h"
 #endif /* HAVE_PRIVATE */
+
+#if defined(CONFIG_TASK_PROFILING_PERIODIC_RESET) && \
+	!defined(CONFIG_TASK_PROFILING)
+#error "CONFIG_TASK_PROFILING_PERIODIC_RESET requires CONFIG_TASK_PROFILING"
+#endif
 
 #endif /* __CROS_EC_CONFIG_H */

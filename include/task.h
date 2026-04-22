@@ -235,6 +235,11 @@ void task_print_list(void);
 void task_print_profiling(void);
 
 /**
+ * Resets the task profiling information
+ */
+void task_reset_profiling(void);
+
+/**
  * Returns the name of the task.
  */
 const char *task_get_name(task_id_t tskid);

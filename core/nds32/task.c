@@ -10,6 +10,7 @@
 #include "common.h"
 #include "console.h"
 #include "cpu.h"
+#include "hooks.h"
 #include "hwtimer_chip.h"
 #include "intc.h"
 #include "irq_chip.h"
@@ -52,7 +53,7 @@ static const char *const task_names[] = {
 #ifdef CONFIG_TASK_PROFILING
 static int task_will_switch;
 static uint32_t exc_sub_time;
-static uint64_t task_start_time; /* Time task scheduling started */
+static uint64_t profiling_start_time; /* Time profiling started */
 static uint32_t exc_start_time; /* Time of task->exception transition */
 static uint32_t exc_end_time; /* Time of exception->task transition */
 static uint64_t exc_total_time; /* Total time in exceptions */
@@ -712,6 +713,23 @@ void task_print_list(void)
 	}
 }
 
+#ifdef CONFIG_TASK_PROFILING_PERIODIC_RESET
+static void task_profiling_reset_deferred(void);
+DECLARE_DEFERRED(task_profiling_reset_deferred);
+
+static void task_profiling_reset_deferred(void)
+{
+	if (get_time().val - profiling_start_time >=
+	    (uint64_t)CONFIG_TASK_PROFILING_PERIODIC_RESET_PERIOD_MS * MSEC) {
+		task_reset_profiling();
+	}
+	hook_call_deferred(
+		&task_profiling_reset_deferred_data,
+		(uint64_t)CONFIG_TASK_PROFILING_PERIODIC_RESET_PERIOD_MS *
+			MSEC);
+}
+#endif
+
 void task_print_profiling(void)
 {
 	int total = 0;
@@ -730,11 +748,41 @@ void task_print_profiling(void)
 	ccprintf("Service calls:          %11d\n", svc_calls);
 	ccprintf("Total exceptions:       %11d\n", total + svc_calls);
 	ccprintf("Task switches:          %11d\n", task_switches);
-	ccprintf("Task switching started: %11.6lld s\n", task_start_time);
-	ccprintf("Time in tasks:          %11.6lld s\n",
-		 get_time().val - task_start_time);
+	if (!IS_ENABLED(CONFIG_TASK_PROFILING_PERIODIC_RESET)) {
+		ccprintf("Task switching started: %11.6lld s\n",
+			 profiling_start_time);
+		ccprintf("Time in tasks:          %11.6lld s\n",
+			 get_time().val - profiling_start_time);
+	} else {
+		ccprintf("Profiling reset period: %11d ms\n",
+			 CONFIG_TASK_PROFILING_PERIODIC_RESET_PERIOD_MS);
+		ccprintf("Profiling elapsed time: %11.6lld s\n",
+			 get_time().val - profiling_start_time);
+	}
+
 	ccprintf("Time in exceptions:     %11.6lld s\n", exc_total_time);
 	cflush();
+}
+
+void task_reset_profiling(void)
+{
+	int i;
+
+	if (!IS_ENABLED(CONFIG_TASK_PROFILING))
+		return;
+
+	/* Reset individual task runtimes */
+	for (i = 0; i < TASK_ID_COUNT; i++)
+		tasks[i].runtime = 0;
+
+	/* Reset global counters */
+	memset(irq_dist, 0, sizeof(irq_dist));
+	svc_calls = 0;
+	task_switches = 0;
+	exc_total_time = 0;
+
+	/* Reset start time to now */
+	profiling_start_time = get_time().val;
 }
 
 static int command_task_info(int argc, const char **argv)
@@ -811,8 +859,16 @@ void task_pre_init(void)
 int task_start(void)
 {
 #ifdef CONFIG_TASK_PROFILING
-	task_start_time = get_time().val;
-	exc_end_time = get_time().le.lo;
+	timestamp_t t = get_time();
+
+	profiling_start_time = t.val;
+	exc_end_time = t.le.lo;
+#ifdef CONFIG_TASK_PROFILING_PERIODIC_RESET
+	hook_call_deferred(
+		&task_profiling_reset_deferred_data,
+		(uint64_t)CONFIG_TASK_PROFILING_PERIODIC_RESET_PERIOD_MS *
+			MSEC);
+#endif
 #endif
 
 	return __task_start();
