@@ -178,6 +178,24 @@
       "parentUuid": "850d2e10_a683cf22",
       "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "323e45b3_a760a67a",
+        "filename": "zephyr/drivers/boot_keys/boot_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-23T15:49:06Z",
+      "side": 1,
+      "message": "Ok now I understand the problem, missed the bit where the combo had \"tap power\" not \"hold power\".\n\nI do see how it make sense to change this, the way it\u0027s written now seems unnecessarily complicated. Trying to think of this could be rewritten in a less invasive way. How about having a separate boolean to track the event of \"power button tapped\" as in released, and then use that bit to mask what is reported in `keyboard_scan_get_boot_keys`?",
+      "parentUuid": "22a270c8_8953d0b7",
+      "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
