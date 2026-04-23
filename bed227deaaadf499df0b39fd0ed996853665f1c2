@@ -124,6 +124,24 @@
       "parentUuid": "e1fc4d24_957fcce9",
       "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de9c07b1_7cc0974d",
+        "filename": "zephyr/drivers/boot_keys/boot_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 3387694
+      },
+      "writtenOn": "2026-04-23T09:31:42Z",
+      "side": 1,
+      "message": "I mean the boot_key_value should only be set when system is in boot init state or at a specific time.\nThis bit will always be set in zephyr driver. In legacy driver, it only set in ec boot init or at a specific time.\nI\u0027m not changing the button detection, but changing the BOOT_KEY_REFRESH set timing.",
+      "parentUuid": "990b83b9_81bc6b8b",
+      "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
