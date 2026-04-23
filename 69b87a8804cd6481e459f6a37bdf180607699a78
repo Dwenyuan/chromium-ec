@@ -245,6 +245,24 @@
       "parentUuid": "109f2ab1_d070e69a",
       "revId": "69b87a8804cd6481e459f6a37bdf180607699a78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52e52a79_c42973ce",
+        "filename": "zephyr/program/tanjiro/pdc.dtsi",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-04-23T20:08:21Z",
+      "side": 1,
+      "message": "I think the split is basically fine right now. I could imagine a scenario where you need to cherry pick the binding change to a non-Realtek board and have to resolve a conflict in the Realtek driver that could have been avoided by splitting the generic changes from the Realtek-specific ones. Since we typically have multiple PDC configurations in the same firmware branch, I think the risk of extra toil here is pretty minimal.\n\nIf you were to follow my other suggestion to move the device-mode property into the policy binding, I think you\u0027d end up with a little more generic plumbing in this CL, and maybe it would be more worth it to split out the generic stuff. But I don\u0027t think it\u0027s critical.",
+      "parentUuid": "439e3a4a_991b3800",
+      "revId": "69b87a8804cd6481e459f6a37bdf180607699a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
