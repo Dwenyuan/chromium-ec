@@ -196,6 +196,24 @@
       "parentUuid": "22a270c8_8953d0b7",
       "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89769ceb_20e6c023",
+        "filename": "zephyr/drivers/boot_keys/boot_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-23T16:09:00Z",
+      "side": 1,
+      "message": "Actually, would not it be enough to change the init to fire the `boot_keys_timeout_dwork` even if we are in RW? That way `boot_keys_release_only` will be set and once the user releases the refresh button it won\u0027t set again.\n\nThe \"tap power\" event does not to be tracked, it\u0027s implicitly handled by the fact that the EC restarted.\n\nThat seems to be the problem? That this code is tracking boot buttons even in rw.",
+      "parentUuid": "323e45b3_a760a67a",
+      "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
