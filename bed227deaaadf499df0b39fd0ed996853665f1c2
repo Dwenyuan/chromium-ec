@@ -106,6 +106,24 @@
       "parentUuid": "8431d675_24440459",
       "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "990b83b9_81bc6b8b",
+        "filename": "zephyr/drivers/boot_keys/boot_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-23T07:38:33Z",
+      "side": 1,
+      "message": "If the intent is to trigger the cutoff code only when refresh+power are pressed, I think the fix should be the update the cutoff logic to check for refresh+power, not to change the button detection to hide refresh in some weird condition.",
+      "parentUuid": "e1fc4d24_957fcce9",
+      "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
