@@ -14,6 +14,8 @@
 
 #define CPRINTS(format, args...) cprints(CC_SYSTEM, "CBI " format, ##args)
 
+/* also test change */
+
 static int cbi_gpio_read(uint8_t offset, uint8_t *data, int len)
 {
 	int board_id;
