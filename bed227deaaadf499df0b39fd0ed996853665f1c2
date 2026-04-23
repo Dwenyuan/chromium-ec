@@ -142,6 +142,24 @@
       "parentUuid": "990b83b9_81bc6b8b",
       "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "850d2e10_a683cf22",
+        "filename": "zephyr/drivers/boot_keys/boot_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-23T09:45:40Z",
+      "side": 1,
+      "message": "Sure that\u0027s how it happens to work with the legacy driver but it does not quite strike me as a conscious decision, just how it happens to be implemented, we don\u0027t have to build up a complex logic on the new code to exactly match the legacy code when we can just change the logic to match the new one, would it work correctly if you did this?\n\n\n```\n--- a/common/battery.c\n+++ b/common/battery.c\n@@ -474,6 +474,11 @@ static void pending_cutoff_deferred(void)\n }\n DECLARE_DEFERRED(pending_cutoff_deferred);\n \n+#ifdef CONFIG_ZEPHYR\n+#define BOOT_KEYS_CUTOFF_MASK (BIT(BOOT_KEY_REFRESH) | BIT(BOOT_KEY_POWER))\n+#else\n+#define BOOT_KEYS_CUTOFF_MASK BIT(BOOT_KEY_REFRESH)\n+#endif\n static void ac_change(void)\n {\n        static bool was_ac_on;\n@@ -481,7 +486,7 @@ static void ac_change(void)\n \n        if (IS_ENABLED(HAS_TASK_KEYSCAN) ||\n            IS_ENABLED(CONFIG_CROS_EC_KEYBOARD_INPUT))\n-               key \u003d keyboard_scan_get_boot_keys() \u003d\u003d BIT(BOOT_KEY_REFRESH);\n+               key \u003d keyboard_scan_get_boot_keys() \u003d\u003d BOOT_KEYS_CUTOFF_MASK;\n \n #ifdef CONFIG_VOLUME_BUTTONS\n        if (!key) {\n```",
+      "parentUuid": "de9c07b1_7cc0974d",
+      "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
