@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fecb6e41_5b399d75",
+        "filename": "common/usbc/usb_pe_drp_sm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4987,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-04-23T17:16:48Z",
+      "side": 1,
+      "message": "At minimum, this can only happen if the Accept flag is set.",
+      "revId": "309310a3fc099d68af28c2dc77b7bac695048c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
