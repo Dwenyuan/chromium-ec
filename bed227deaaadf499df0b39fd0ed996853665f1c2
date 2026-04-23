@@ -160,6 +160,24 @@
       "parentUuid": "de9c07b1_7cc0974d",
       "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22a270c8_8953d0b7",
+        "filename": "zephyr/drivers/boot_keys/boot_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 3387694
+      },
+      "writtenOn": "2026-04-23T14:39:38Z",
+      "side": 1,
+      "message": "The behavior will change to press refresh key and power button together when unplug ac, which is different with previous projects and [guidance on chromium website](https://www.chromium.org/chromium-os/developer-library/guides/debugging/debug-buttons/#:~:text\u003dOlder%20devices%20(see%20Battery%20cutoff)%20can%20be,in%20the%20keyboard%20bottom%2Drow.%20Firmware%20Keyboard%20Interface.).\nDoes it mean we will change the cutoff behavior on zephyr boot key driver afterwards?",
+      "parentUuid": "850d2e10_a683cf22",
+      "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
