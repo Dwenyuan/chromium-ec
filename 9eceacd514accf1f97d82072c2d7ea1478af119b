@@ -46,6 +46,30 @@
       },
       "revId": "9eceacd514accf1f97d82072c2d7ea1478af119b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c8cf4e3_b53153f2",
+        "filename": "common/fpsensor/fpsensor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1441652
+      },
+      "writtenOn": "2026-04-23T17:12:29Z",
+      "side": 1,
+      "message": "I asked to change the name to indicate that this is a template for **statistics purposes**. Now this is even more confusing.\n\nI think that problems with finding a good name for a variable may be a good indicator that `fpsensor.cc` is doing too much. This is not a refactoring recommendation. I\u0027m leaving this up to you.",
+      "parentUuid": "ac4b4f32_67af4220",
+      "range": {
+        "startLine": 63,
+        "startChar": 14,
+        "endLine": 63,
+        "endChar": 30
+      },
+      "revId": "9eceacd514accf1f97d82072c2d7ea1478af119b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
