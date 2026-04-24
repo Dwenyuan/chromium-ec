@@ -231,6 +231,24 @@
       "message": "It means we need to remove these two conditions\n```\n\t/* Don\u0027t check when jumping from RO to RW. */\n\tif (system_jumped_late()) {\n\t\treturn;\n\t}\n\n\t/* Only check if reset is from GSC through the reset pin. */\n\tif ((system_get_reset_flags() \u0026 EC_RESET_FLAG_RESET_PIN) \u003d\u003d 0) {\n\t\treturn;\n\t}\n```\nAnd it will always only detect boot key release after jumping into RW.\n\nAfter removing these two conditions, cutoff and recovery can work properly.\n\nCheck the EC code; it looks like all boot_key related functions will be checked in init state.\n```\nESC can trigger recovery mode.\nDOWN_ARROW can trigger init ap off.\nLEFT_SHIFT can trigger critical update.\nREFRESH can trigger cutoff.\n```\nAre these behaviors fit Google\u0027s boot_key definition?",
       "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b4713c8_3441c56c",
+        "filename": "zephyr/drivers/boot_keys/boot_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-24T17:26:38Z",
+      "side": 1,
+      "message": "No but then we can move the condition in `boot_keys_init` to stop that function from setting those events. Does it need a condition in `keyboard_scan_get_boot_keys` as well? Need to check the code, either way I think it\u0027s better than the logic proposed here, just the code seems simpler to follow.",
+      "parentUuid": "2e59a9a6_ed4b6415",
+      "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
