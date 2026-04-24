@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8ad512c_1639fd3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-04-24T18:44:32Z",
+      "side": 1,
+      "message": "The failure seems like an infra issue:\n\u003e `lucicfg: command not found`\n\nI don\u0027t immediately see a known issue. I\u0027d keep trying once a day or so and see if you can wait it out.",
+      "revId": "884662a0bbbfb17178592d75ba425a1e7c37e286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
