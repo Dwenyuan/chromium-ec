@@ -249,6 +249,24 @@
       "parentUuid": "2e59a9a6_ed4b6415",
       "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9e45b73_11c158ba",
+        "filename": "zephyr/drivers/boot_keys/boot_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 3387694
+      },
+      "writtenOn": "2026-04-27T15:21:07Z",
+      "side": 1,
+      "message": "1. If we need to add condition in `boot_key_init` to stop setting events, we should always set `boot_keys_release_only \u003d true` in `boot_key_init`.\n2. We can\u0027t set condition in `keyboard_scan_get_boot_keys` due to we don\u0027t know the actually press timing.\n3. If we want to simpler condition, we should try `key_press_value` to get key press state and set `boot_keys_value` in other function that really need to set these BITs.",
+      "parentUuid": "1b4713c8_3441c56c",
+      "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
