@@ -267,6 +267,24 @@
       "parentUuid": "1b4713c8_3441c56c",
       "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beff8937_439a9aad",
+        "filename": "zephyr/drivers/boot_keys/boot_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-27T16:09:19Z",
+      "side": 1,
+      "message": "wouldn\u0027t it work to just schedule `boot_keys_timeout_dwork` as it\u0027s done for the RO firmware? the timing is set to allow a keyboard debouncing pass and some margin, so it\u0027d get a state for the keyboard at boot time and once released never retrigger them again",
+      "parentUuid": "b9e45b73_11c158ba",
+      "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
