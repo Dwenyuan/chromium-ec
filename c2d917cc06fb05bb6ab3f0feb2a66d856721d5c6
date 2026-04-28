@@ -16,6 +16,24 @@
       "message": "Please define these values, like in an enum.",
       "revId": "c2d917cc06fb05bb6ab3f0feb2a66d856721d5c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d91b2b1b_35a8be74",
+        "filename": "zephyr/subsys/adsp_comms/adsp_comms.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 3391351
+      },
+      "writtenOn": "2026-04-28T14:39:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fb18a5d1_ba83d476",
+      "revId": "c2d917cc06fb05bb6ab3f0feb2a66d856721d5c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
