@@ -339,6 +339,24 @@
       "parentUuid": "a4bedf71_eda47e25",
       "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "526a7b67_7c1149fa",
+        "filename": "zephyr/drivers/boot_keys/boot_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 3387694
+      },
+      "writtenOn": "2026-04-28T13:19:31Z",
+      "side": 1,
+      "message": "Thanks for your great help.",
+      "parentUuid": "cc78a56b_cd950566",
+      "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
