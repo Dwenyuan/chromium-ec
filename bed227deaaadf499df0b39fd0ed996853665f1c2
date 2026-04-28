@@ -216,6 +216,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12f5887e_eb19421c",
+        "filename": "zephyr/drivers/boot_keys/boot_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-28T10:11:29Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "89769ceb_20e6c023",
+      "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e59a9a6_ed4b6415",
@@ -301,6 +319,24 @@
       "side": 1,
       "message": "I moved these two conditions into `boot_keys_timeout_handler` to ensure these events can be blocked.\n```\n\t/* Don\u0027t check when jumping from RO to RW. */\n\tif (system_jumped_late()) {\n\t\treturn;\n\t}\n\n\t/* Only check if reset is from GSC through the reset pin. */\n\tif ((system_get_reset_flags() \u0026 EC_RESET_FLAG_RESET_PIN) \u003d\u003d 0) {\n\t\treturn;\n\t}\n```\nAlso we can make sure `boot_keys_release_only \u003d true;` to prevent boot keys press detection when we no longer need to detect boot keys.",
       "parentUuid": "1b4713c8_3441c56c",
+      "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc78a56b_cd950566",
+        "filename": "zephyr/drivers/boot_keys/boot_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-28T10:11:29Z",
+      "side": 1,
+      "message": "Thanks looks good, I think it may need the tests to be adjusted, kicking a dry run let\u0027s see how it goes.",
+      "parentUuid": "a4bedf71_eda47e25",
       "revId": "bed227deaaadf499df0b39fd0ed996853665f1c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
