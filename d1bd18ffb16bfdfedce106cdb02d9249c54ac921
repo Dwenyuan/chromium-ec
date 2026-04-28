@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c88592a2_086eafe1",
+        "filename": "zephyr/program/bluey/quenbi/project.overlay",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000407
+      },
+      "writtenOn": "2026-04-28T16:26:09Z",
+      "side": 1,
+      "message": "I think you can merge them together. Please apply to other files.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 3
+      },
+      "revId": "d1bd18ffb16bfdfedce106cdb02d9249c54ac921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
