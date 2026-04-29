@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee68b1c4_644feeae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2026-04-29T17:46:06Z",
+      "side": 1,
+      "message": "Cherry-picked to main corsola firmware branch here: https://chromium-review.git.corp.google.com/c/chromiumos/platform/ec/+/7803402",
+      "revId": "670f9c3207c3357cc7d63b0c12a1d9e7da0fac8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
