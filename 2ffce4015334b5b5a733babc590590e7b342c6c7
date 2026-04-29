@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68b89c0c_4014e11e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-04-29T11:39:06Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"enbale\" is a possible misspelling of \"enable\".\n\nTo bypass Spellchecker, add a f...\n\n\"enbale\" is a possible misspelling of \"enable\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 9,
+        "startChar": 12,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "2ffce4015334b5b5a733babc590590e7b342c6c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afe3ef4a_2bbee67c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-04-29T11:39:06Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"feeded\" is a possible misspelling of \"fed\".\n\nTo bypass Spellchecker, add a foot...\n\n\"feeded\" is a possible misspelling of \"fed\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 13,
+        "startChar": 30,
+        "endLine": 13,
+        "endChar": 36
+      },
+      "revId": "2ffce4015334b5b5a733babc590590e7b342c6c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f95c46cc_da1ef8d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-04-29T11:39:06Z",
+      "side": 1,
+      "message": "Two main question:\n- does Focal support counters to support [WDT_COUNTER](https://github.com/zephyrproject-rtos/zephyr/blob/main/drivers/watchdog/Kconfig#L56)?\n- The watchdog is fed with in the HOOK_TICK task. It is using system work_queue. It uses the system timer, which is the ARM SysTick in this case. The HOOK_TICK period is 250ms. It\u0027s more than enough time for SOC to enter low-power mode. So the SOC sets SysTick alarm for 250ms and enters low-power mode. However, according to my experience, SysTick is not clocked in low-power mode. That means the SOC will not be waken-up to feed watchdog, so after entering low-power mode SOC will be rebooted by watchdog. Is my understanding correct?",
+      "revId": "2ffce4015334b5b5a733babc590590e7b342c6c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2948012a_61a1abee",
+        "filename": "zephyr/program/fpmcu/ft9001/prj.conf",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-04-29T11:39:06Z",
+      "side": 1,
+      "message": "Please remove this line.",
+      "revId": "2ffce4015334b5b5a733babc590590e7b342c6c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6922e14c_98da0109",
+        "filename": "zephyr/program/fpmcu/ft9001/prj.conf",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-04-29T11:39:06Z",
+      "side": 1,
+      "message": "Please increase the watchdog period to higher values. Other boards use 10s. Maybe at lease 5s? I know that erasing big parts of flash takes a long time.",
+      "revId": "2ffce4015334b5b5a733babc590590e7b342c6c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
