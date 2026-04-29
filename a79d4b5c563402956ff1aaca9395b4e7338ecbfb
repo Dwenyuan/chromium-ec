@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e20ac724_cc709bbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-04-29T16:22:15Z",
+      "side": 1,
+      "message": "Although the motivating model here is on `ec-legacy`, the modified code is still used in `main`. Therefore, you need to make a CL for that part in `platform/ec`, land it, and cherry-pick it to `legacy-ec`. You would modify the legacy tests to still pass, ideally before landing the cherry pick from `main`.\n\n@scollyer@chromium.org This is a deviation from the spec state machines to reduce latency and pass a particularly demanding compliance scenario. I\u0027m interested in your thoughts about the cleanest way to structure this.",
+      "revId": "a79d4b5c563402956ff1aaca9395b4e7338ecbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b7d0ec3_5800737e",
+        "filename": "common/usbc/usb_pe_drp_sm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 4986,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-04-29T16:22:15Z",
+      "side": 1,
+      "message": "This has to only happen in the Accept case.\n\nIt\u0027s not \"predictive,\" but it\u0027s earlier than the state machine diagrams would imply. I\u0027d say something like, \"Update the TCPC message-header register here instead of waiting until the TC runs to reduce latency. If the partner initiates an AMS shortly after the Accept, avoid sending a GoodCRC with the incorrect data role.\"",
+      "revId": "a79d4b5c563402956ff1aaca9395b4e7338ecbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a1f36ec_b6815f69",
+        "filename": "common/usbc/usb_pe_drp_sm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 4988,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-04-29T16:22:15Z",
+      "side": 1,
+      "message": "As a first stab at modularity, I think we should wrap this in a `tc_` function that the PE code can call. The TC should remain nominally responsible for updating the TCPC registers.",
+      "revId": "a79d4b5c563402956ff1aaca9395b4e7338ecbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
