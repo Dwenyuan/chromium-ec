@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f6af9bd_bc848821",
+        "filename": "common/usbc/usb_pe_drp_sm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5015,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-04-30T17:13:40Z",
+      "side": 1,
+      "message": "This needs to only happen in the Accept case.\n```suggestion\n\n\t\t/* Accept Message sent. Transtion to PE_DRS_Change */\n\t\tif (PE_CHK_FLAG(port, PE_FLAGS_ACCEPT)) {\n\t\t\tPE_CLR_FLAG(port, PE_FLAGS_ACCEPT);\n\t\t\ttc_update_msg_header_after_dr_swap_accept(port);\n\t\t\tset_state_pe(port, PE_DRS_CHANGE);\n```",
+      "range": {
+        "startLine": 5010,
+        "startChar": 0,
+        "endLine": 5015,
+        "endChar": 37
+      },
+      "revId": "23aac61c613654528f2e203abb2cf4a7b92792ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "013318e7_d5f4171e",
+        "filename": "common/usbc/usb_tc_drp_acc_trysrc_sm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-04-30T17:13:40Z",
+      "side": 1,
+      "message": "I\u0027d just call it `tc_set_msg_header_data_role` and take the data role as an argument. The PE should be responsible for deciding what the new data role is in the DRS case and when the function is called.\n\nThere are other events that trigger a change to the message header fields, such as power role. You could imagine naming this function `tc_set_msg_header`, calling it during a PRS, and passing in power role as well. I don\u0027t think we need to anticipate that at this point, but we should leave concerns as separate as we can right now.",
+      "revId": "23aac61c613654528f2e203abb2cf4a7b92792ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f21e42a1_b2f10ad4",
+        "filename": "test/usb_typec_drp_acc_trysrc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-04-30T17:13:40Z",
+      "side": 1,
+      "message": "Note that these tests don\u0027t run in `platform/ec` anymore, so the edits to this file are inoperative here. I\u0027m not necessarily opposed to their inclusion here, because it will make the cherry pick to `ec-legacy` a little easier. Ultimately, I would expect this directory to be deleted from `main`.",
+      "revId": "23aac61c613654528f2e203abb2cf4a7b92792ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
