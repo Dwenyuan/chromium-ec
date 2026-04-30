@@ -66,6 +66,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3d9af1c_b39ee78e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4219742
+      },
+      "writtenOn": "2026-04-30T01:57:03Z",
+      "side": 1,
+      "message": "1, We have a TC timer, that can emulated to a watchdog, it has interrupt signal, and also can reset the SOC, it use 128k clock has more longer period.\n2, The hardware WDT will paulse in sleep mode automatically.",
+      "parentUuid": "f95c46cc_da1ef8d2",
+      "revId": "2ffce4015334b5b5a733babc590590e7b342c6c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2948012a_61a1abee",
         "filename": "zephyr/program/fpmcu/ft9001/prj.conf",
         "patchSetId": 2
@@ -94,6 +112,24 @@
       "writtenOn": "2026-04-29T11:39:06Z",
       "side": 1,
       "message": "Please increase the watchdog period to higher values. Other boards use 10s. Maybe at lease 5s? I know that erasing big parts of flash takes a long time.",
+      "revId": "2ffce4015334b5b5a733babc590590e7b342c6c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3dd291c_b908a82d",
+        "filename": "zephyr/program/fpmcu/ft9001/prj.conf",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 4219742
+      },
+      "writtenOn": "2026-04-30T01:57:03Z",
+      "side": 1,
+      "message": "This watchdog\u0027s max period is about 3.3s at sysclk 160M, if we need more longer time, maybe we need use TC timer.",
+      "parentUuid": "6922e14c_98da0109",
       "revId": "2ffce4015334b5b5a733babc590590e7b342c6c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
