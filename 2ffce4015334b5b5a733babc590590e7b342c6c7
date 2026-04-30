@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9081ca9_f9d5fb46",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-04-30T05:49:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69be7fe5_8d191204",
+      "range": {
+        "startLine": 9,
+        "startChar": 12,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "2ffce4015334b5b5a733babc590590e7b342c6c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afe3ef4a_2bbee67c",
@@ -95,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07700516_bfe3a814",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-04-30T05:49:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c010b7aa_63ee4e3b",
+      "range": {
+        "startLine": 13,
+        "startChar": 30,
+        "endLine": 13,
+        "endChar": 36
+      },
+      "revId": "2ffce4015334b5b5a733babc590590e7b342c6c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f95c46cc_da1ef8d2",
@@ -126,6 +174,24 @@
       "side": 1,
       "message": "1, We have a TC timer, that can emulated to a watchdog, it has interrupt signal, and also can reset the SOC, it use 128k clock has more longer period.\n2, The hardware WDT will paulse in sleep mode automatically.",
       "parentUuid": "f95c46cc_da1ef8d2",
+      "revId": "2ffce4015334b5b5a733babc590590e7b342c6c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea470ac0_67452bb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-04-30T05:49:35Z",
+      "side": 1,
+      "message": "Let me double-check that. According to my previous check, SOC was rebooted by watchdog after some USB suspend signals.",
+      "parentUuid": "b3d9af1c_b39ee78e",
       "revId": "2ffce4015334b5b5a733babc590590e7b342c6c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -165,6 +231,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d172c080_6d457702",
+        "filename": "zephyr/program/fpmcu/ft9001/prj.conf",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-04-30T05:49:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a36aca0_11549a45",
+      "revId": "2ffce4015334b5b5a733babc590590e7b342c6c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6922e14c_98da0109",
@@ -196,6 +280,24 @@
       "side": 1,
       "message": "This watchdog\u0027s max period is about 3.3s at sysclk 160M, if we need more longer time, maybe we need use TC timer.",
       "parentUuid": "6922e14c_98da0109",
+      "revId": "2ffce4015334b5b5a733babc590590e7b342c6c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1e074b6_f97dde6f",
+        "filename": "zephyr/program/fpmcu/ft9001/prj.conf",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-04-30T05:49:35Z",
+      "side": 1,
+      "message": "I see, we can try with 3s.",
+      "parentUuid": "e3dd291c_b908a82d",
       "revId": "2ffce4015334b5b5a733babc590590e7b342c6c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
