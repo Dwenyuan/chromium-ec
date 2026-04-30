@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98e69abd_99d15c1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3923218
+      },
+      "writtenOn": "2026-04-30T12:11:21Z",
+      "side": 1,
+      "message": "I have cherry-picked same change to platform/ec path, will ensure it will merge first before ec-legacy",
+      "parentUuid": "e20ac724_cc709bbe",
+      "revId": "a79d4b5c563402956ff1aaca9395b4e7338ecbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b7d0ec3_5800737e",
