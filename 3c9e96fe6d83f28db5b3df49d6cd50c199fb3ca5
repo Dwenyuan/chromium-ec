@@ -1,0 +1,289 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c7edfa8_55ac23e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-30T15:30:11Z",
+      "side": 1,
+      "message": "Hey just an initial pass for now, there\u0027s a lot of logging, it\u0027s going to use a lot of flash, could you rethink about whether you need all these messages? Generally you\u0027d really just want the errors, sorry for being pedantinc about this but we are hitting the flash size limit on devices quite often.",
+      "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dae85c4a_21c82579",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-30T15:30:11Z",
+      "side": 1,
+      "message": "drop the initializer, `return 0` at the end (all error branches are returning explicitly, as they should)",
+      "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c63976cd_8c3d61d1",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-30T15:30:11Z",
+      "side": 1,
+      "message": "add a return variable, explicit checking and keep the normal execution inline",
+      "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc128aa2_8cfec147",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-30T15:30:11Z",
+      "side": 1,
+      "message": "these don\u0027t need an initializer",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 23
+      },
+      "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7f9af95_67cda96d",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-30T15:30:11Z",
+      "side": 1,
+      "message": "hey this is a lot of flash just for info messages, how about just printing errors?",
+      "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96794471_59b9cff2",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-30T15:30:11Z",
+      "side": 1,
+      "message": "swap the condition, keep normal execution in line, errors on branches",
+      "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f382f680_a42b8ff0",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-30T15:30:11Z",
+      "side": 1,
+      "message": "that 0x50 could use a define",
+      "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cc3b4ae_cfb391c2",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-30T15:30:11Z",
+      "side": 1,
+      "message": "`sizeof(cmd)`, same on the other calls above (sorry I review bottom to top)",
+      "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "033ebaf7_6f72d039",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-30T15:30:11Z",
+      "side": 1,
+      "message": "dead code, drop",
+      "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05c59985_28626fa0",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-30T15:30:11Z",
+      "side": 1,
+      "message": "this could use a define",
+      "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c5a8cf8_475c649e",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-30T15:30:11Z",
+      "side": 1,
+      "message": "hey I know this is very nitpicky but please drop all `!` from the log messages, they add no information and take flash space for no reason",
+      "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff4e77d1_78df1cf9",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-30T15:30:11Z",
+      "side": 1,
+      "message": "this should not be possible since the command is declared with a minimum argument count, drop, save some flash",
+      "range": {
+        "startLine": 724,
+        "startChar": 0,
+        "endLine": 730,
+        "endChar": 0
+      },
+      "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ccce8bb_8d133cac",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-30T15:30:11Z",
+      "side": 1,
+      "message": "code under zephyr/ should aways use braces on conditions (same for the whole file), but also I would not log anything in the success case, if the command does not print an error then it means it succeeded and there\u0027s no point echoing back the input that the user just wrote, just drop these and simplify the code a bit",
+      "range": {
+        "startLine": 743,
+        "startChar": 0,
+        "endLine": 745,
+        "endChar": 13
+      },
+      "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "588eea7e_8503afba",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-30T15:30:11Z",
+      "side": 1,
+      "message": "why are these global symbols? they are only used in the other file, I think the separate header could go as well?",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 53
+      },
+      "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aae623f5_cef54bd4",
+        "filename": "zephyr/include/dt-bindings/imvp.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-04-30T15:30:11Z",
+      "side": 1,
+      "message": "I think it\u0027d be a better idea to refactor this stuff around, have a `dt-bindings/imvp` directory with a `rt3645.h` and `rtq3700fh.h` files with their own defines in it",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 80
+      },
+      "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
