@@ -16,6 +16,24 @@
       "message": "Leave a comment here about how this already happened in the PE.",
       "revId": "f5188b1193eeb503db3c0387a8bf426936315a85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a47e1837_e993b8db",
+        "filename": "common/usbc/usb_tc_drp_acc_trysrc_sm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 3923218
+      },
+      "writtenOn": "2026-04-30T10:14:55Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "4d0e2e45_c4fb7426",
+      "revId": "f5188b1193eeb503db3c0387a8bf426936315a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

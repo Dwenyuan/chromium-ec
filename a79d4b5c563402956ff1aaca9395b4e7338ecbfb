@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0bd9797_9ca07eaf",
+        "filename": "common/usbc/usb_pe_drp_sm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 4986,
+      "author": {
+        "id": 3923218
+      },
+      "writtenOn": "2026-04-30T10:14:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b7d0ec3_5800737e",
+      "revId": "a79d4b5c563402956ff1aaca9395b4e7338ecbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a1f36ec_b6815f69",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-04-29T16:22:15Z",
       "side": 1,
       "message": "As a first stab at modularity, I think we should wrap this in a `tc_` function that the PE code can call. The TC should remain nominally responsible for updating the TCPC registers.",
+      "revId": "a79d4b5c563402956ff1aaca9395b4e7338ecbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77d8a232_78136e9e",
+        "filename": "common/usbc/usb_pe_drp_sm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 4988,
+      "author": {
+        "id": 3923218
+      },
+      "writtenOn": "2026-04-30T10:14:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a1f36ec_b6815f69",
       "revId": "a79d4b5c563402956ff1aaca9395b4e7338ecbfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
