@@ -388,6 +388,17 @@ void tc_usb_firmware_fw_update_run(int port);
  */
 void tc_usb_firmware_fw_update_limited_run(int port);
 
+/**
+ * TC set message header data role
+ *
+ * Update the data role field in the TCPC message header.
+ * Caller is responsible for deciding the correct data role.
+ *
+ * @param port USB-C port number
+ * @param data_role Data role to program into TCPC
+ */
+void tc_set_msg_header_data_role(int port, enum pd_data_role data_role);
+
 #ifdef CONFIG_USB_CTVPD
 
 /**
