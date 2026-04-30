@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69be7fe5_8d191204",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 4219742
+      },
+      "writtenOn": "2026-04-30T02:32:03Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "68b89c0c_4014e11e",
+      "range": {
+        "startLine": 9,
+        "startChar": 12,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "2ffce4015334b5b5a733babc590590e7b342c6c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "afe3ef4a_2bbee67c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2026-04-29T11:39:06Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Spellchecker: \"feeded\" is a possible misspelling of \"fed\".\n\nTo bypass Spellchecker, add a foot...\n\n\"feeded\" is a possible misspelling of \"fed\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 13,
+        "startChar": 30,
+        "endLine": 13,
+        "endChar": 36
+      },
+      "revId": "2ffce4015334b5b5a733babc590590e7b342c6c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c010b7aa_63ee4e3b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 4219742
+      },
+      "writtenOn": "2026-04-30T02:32:03Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "afe3ef4a_2bbee67c",
       "range": {
         "startLine": 13,
         "startChar": 30,
@@ -95,6 +143,24 @@
       "writtenOn": "2026-04-29T11:39:06Z",
       "side": 1,
       "message": "Please remove this line.",
+      "revId": "2ffce4015334b5b5a733babc590590e7b342c6c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a36aca0_11549a45",
+        "filename": "zephyr/program/fpmcu/ft9001/prj.conf",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 4219742
+      },
+      "writtenOn": "2026-04-30T02:32:03Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "2948012a_61a1abee",
       "revId": "2ffce4015334b5b5a733babc590590e7b342c6c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
