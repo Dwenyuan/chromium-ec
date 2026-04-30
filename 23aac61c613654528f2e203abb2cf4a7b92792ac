@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22e615ea_170a55f4",
+        "filename": "common/usbc/usb_pe_drp_sm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5015,
+      "author": {
+        "id": 3923218
+      },
+      "writtenOn": "2026-04-30T21:01:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f6af9bd_bc848821",
+      "range": {
+        "startLine": 5010,
+        "startChar": 0,
+        "endLine": 5015,
+        "endChar": 37
+      },
+      "revId": "23aac61c613654528f2e203abb2cf4a7b92792ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "013318e7_d5f4171e",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-04-30T17:13:40Z",
       "side": 1,
       "message": "I\u0027d just call it `tc_set_msg_header_data_role` and take the data role as an argument. The PE should be responsible for deciding what the new data role is in the DRS case and when the function is called.\n\nThere are other events that trigger a change to the message header fields, such as power role. You could imagine naming this function `tc_set_msg_header`, calling it during a PRS, and passing in power role as well. I don\u0027t think we need to anticipate that at this point, but we should leave concerns as separate as we can right now.",
+      "revId": "23aac61c613654528f2e203abb2cf4a7b92792ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8184d296_d61f4085",
+        "filename": "common/usbc/usb_tc_drp_acc_trysrc_sm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 3923218
+      },
+      "writtenOn": "2026-04-30T21:01:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "013318e7_d5f4171e",
       "revId": "23aac61c613654528f2e203abb2cf4a7b92792ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
