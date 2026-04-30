@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e7810e6_ed569d70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-04-30T17:01:12Z",
+      "side": 1,
+      "message": "I\u0027ll continue the review in `platform/ec`. Once that CL actually merges, you should re-cherry-pick it and upload that for review here. (It will end up as a new patchset under this change ID.) We generally avoid cherry picking a CL before it merges to avoid any accidental difference between the original CL and cherry picked CL.",
+      "parentUuid": "98e69abd_99d15c1b",
+      "revId": "a79d4b5c563402956ff1aaca9395b4e7338ecbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b7d0ec3_5800737e",
