@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbc1fee1_89cb142e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-05-01T18:22:34Z",
+      "side": 1,
+      "message": "Other than comment nits, this looks fine to me.\n\n@scollyer@chromium.org What do you think about the structure here?",
+      "revId": "fb144ade372766af1eeeefe57a357307bb5799ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10e11ddb_597769ef",
+        "filename": "common/usbc/usb_pe_drp_sm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5008,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-05-01T18:22:34Z",
+      "side": 1,
+      "message": "Nit: This is ungrammatical and doesn\u0027t tell the reader much. How about, \"Update the data role in TCPC message-header register immediately ...\"?",
+      "range": {
+        "startLine": 5008,
+        "startChar": 6,
+        "endLine": 5008,
+        "endChar": 37
+      },
+      "revId": "fb144ade372766af1eeeefe57a357307bb5799ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b244cea0_e84001d0",
+        "filename": "common/usbc/usb_tc_drp_acc_trysrc_sm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1881,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-05-01T18:22:34Z",
+      "side": 1,
+      "message": "Nit: I\u0027d say \"from PE_DRS_Evaluate_Swap.\" Specifying the function that the PE calls doesn\u0027t really tell the reader anything interesting about the flow here.",
+      "range": {
+        "startLine": 1880,
+        "startChar": 59,
+        "endLine": 1881,
+        "endChar": 33
+      },
+      "revId": "fb144ade372766af1eeeefe57a357307bb5799ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa110e87_49d2c685",
+        "filename": "include/usb_tc_sm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-05-01T18:22:34Z",
+      "side": 1,
+      "message": "Nit: The headline isn\u0027t very informative, and the caller is obviously responsible for the arguments. How about this?\n```\n* Updates the data role in the TCPC\u0027s stored message header\n* \n* This directly triggers an update to the data role, without waiting for the\n* TC to run.\n```",
+      "range": {
+        "startLine": 392,
+        "startChar": 3,
+        "endLine": 395,
+        "endChar": 60
+      },
+      "revId": "fb144ade372766af1eeeefe57a357307bb5799ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
