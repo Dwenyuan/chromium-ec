@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ea8dc33_ed82bc4b",
+        "filename": "common/usbc/usb_pe_drp_sm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5008,
+      "author": {
+        "id": 3923218
+      },
+      "writtenOn": "2026-05-04T07:50:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10e11ddb_597769ef",
+      "range": {
+        "startLine": 5008,
+        "startChar": 6,
+        "endLine": 5008,
+        "endChar": 37
+      },
+      "revId": "fb144ade372766af1eeeefe57a357307bb5799ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b244cea0_e84001d0",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cd0eedb_e5ac3d4d",
+        "filename": "common/usbc/usb_tc_drp_acc_trysrc_sm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1881,
+      "author": {
+        "id": 3923218
+      },
+      "writtenOn": "2026-05-04T07:50:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b244cea0_e84001d0",
+      "range": {
+        "startLine": 1880,
+        "startChar": 59,
+        "endLine": 1881,
+        "endChar": 33
+      },
+      "revId": "fb144ade372766af1eeeefe57a357307bb5799ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa110e87_49d2c685",
@@ -77,6 +125,30 @@
       "writtenOn": "2026-05-01T18:22:34Z",
       "side": 1,
       "message": "Nit: The headline isn\u0027t very informative, and the caller is obviously responsible for the arguments. How about this?\n```\n* Updates the data role in the TCPC\u0027s stored message header\n* \n* This directly triggers an update to the data role, without waiting for the\n* TC to run.\n```",
+      "range": {
+        "startLine": 392,
+        "startChar": 3,
+        "endLine": 395,
+        "endChar": 60
+      },
+      "revId": "fb144ade372766af1eeeefe57a357307bb5799ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3952b147_3afaa4da",
+        "filename": "include/usb_tc_sm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 3923218
+      },
+      "writtenOn": "2026-05-04T07:50:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa110e87_49d2c685",
       "range": {
         "startLine": 392,
         "startChar": 3,
