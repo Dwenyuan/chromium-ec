@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aad28b7c_759f0dae",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 3594165
+      },
+      "writtenOn": "2026-05-04T07:55:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dae85c4a_21c82579",
+      "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c63976cd_8c3d61d1",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-04-30T15:30:11Z",
       "side": 1,
       "message": "add a return variable, explicit checking and keep the normal execution inline",
+      "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3098a78_291d076e",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 3594165
+      },
+      "writtenOn": "2026-05-04T07:55:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c63976cd_8c3d61d1",
       "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f229636f_88b69c5b",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 3594165
+      },
+      "writtenOn": "2026-05-04T07:55:52Z",
+      "side": 1,
+      "message": "I initialized reg_val_8 and reg_val_16 to 0 because if the I2C read fails, the underlying function won\u0027t populate them. Since our LOG_ERR still tries to print their values during an error, it would access uninitialized memory. The compiler caught this with -Werror\u003dmaybe-uninitialized.\"",
+      "parentUuid": "bc128aa2_8cfec147",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 23
+      },
+      "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7f9af95_67cda96d",
@@ -88,6 +148,24 @@
       "writtenOn": "2026-04-30T15:30:11Z",
       "side": 1,
       "message": "hey this is a lot of flash just for info messages, how about just printing errors?",
+      "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31f9013d_ec32b822",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 3594165
+      },
+      "writtenOn": "2026-05-04T07:55:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7f9af95_67cda96d",
       "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f9dc3ae_9c52384f",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 3594165
+      },
+      "writtenOn": "2026-05-04T07:55:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96794471_59b9cff2",
+      "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f382f680_a42b8ff0",
@@ -122,6 +218,24 @@
       "writtenOn": "2026-04-30T15:30:11Z",
       "side": 1,
       "message": "that 0x50 could use a define",
+      "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81949394_dce1e862",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 3594165
+      },
+      "writtenOn": "2026-05-04T07:55:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f382f680_a42b8ff0",
       "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -143,6 +257,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9513bf7_d4405592",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 3594165
+      },
+      "writtenOn": "2026-05-04T07:55:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cc3b4ae_cfb391c2",
+      "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "033ebaf7_6f72d039",
@@ -156,6 +288,24 @@
       "writtenOn": "2026-04-30T15:30:11Z",
       "side": 1,
       "message": "dead code, drop",
+      "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "386a7a2a_8061d791",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 3594165
+      },
+      "writtenOn": "2026-05-04T07:55:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "033ebaf7_6f72d039",
       "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -177,6 +327,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32010cdc_641e1170",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 3594165
+      },
+      "writtenOn": "2026-05-04T07:55:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05c59985_28626fa0",
+      "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c5a8cf8_475c649e",
@@ -194,6 +362,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e73dc7ba_59ff536f",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 3594165
+      },
+      "writtenOn": "2026-05-04T07:55:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c5a8cf8_475c649e",
+      "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff4e77d1_78df1cf9",
@@ -207,6 +393,30 @@
       "writtenOn": "2026-04-30T15:30:11Z",
       "side": 1,
       "message": "this should not be possible since the command is declared with a minimum argument count, drop, save some flash",
+      "range": {
+        "startLine": 724,
+        "startChar": 0,
+        "endLine": 730,
+        "endChar": 0
+      },
+      "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7649fc3_af13d0ac",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 3594165
+      },
+      "writtenOn": "2026-05-04T07:55:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff4e77d1_78df1cf9",
       "range": {
         "startLine": 724,
         "startChar": 0,
@@ -240,6 +450,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65e78e35_69f0019d",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 3594165
+      },
+      "writtenOn": "2026-05-04T07:55:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ccce8bb_8d133cac",
+      "range": {
+        "startLine": 743,
+        "startChar": 0,
+        "endLine": 745,
+        "endChar": 13
+      },
+      "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "588eea7e_8503afba",
@@ -263,6 +497,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df62a03f_6ad8cc1e",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 3594165
+      },
+      "writtenOn": "2026-05-04T07:55:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "588eea7e_8503afba",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 53
+      },
+      "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aae623f5_cef54bd4",
@@ -276,6 +534,30 @@
       "writtenOn": "2026-04-30T15:30:11Z",
       "side": 1,
       "message": "I think it\u0027d be a better idea to refactor this stuff around, have a `dt-bindings/imvp` directory with a `rt3645.h` and `rtq3700fh.h` files with their own defines in it",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 80
+      },
+      "revId": "3c9e96fe6d83f28db5b3df49d6cd50c199fb3ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e967fa4_3e973a74",
+        "filename": "zephyr/include/dt-bindings/imvp.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 3594165
+      },
+      "writtenOn": "2026-05-04T07:55:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aae623f5_cef54bd4",
       "range": {
         "startLine": 9,
         "startChar": 0,
