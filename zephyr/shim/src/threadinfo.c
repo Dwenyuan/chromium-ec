@@ -8,11 +8,29 @@
 #include "panic_utils.h"
 
 #include <stdbool.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
+#include <zephyr/init.h>
 #include <zephyr/kernel.h>
 #include <zephyr/kernel_structs.h>
+#include <zephyr/shell/shell.h>
+
+#define THREADINFO_MAX_COL_WIDTH 16
+
+/* Width of the Name column. */
+#ifdef CONFIG_THREAD_NAME
+#define COL_WIDTH_NAME                                           \
+	(CONFIG_THREAD_MAX_NAME_LEN < THREADINFO_MAX_COL_WIDTH ? \
+		 CONFIG_THREAD_MAX_NAME_LEN :                    \
+		 THREADINFO_MAX_COL_WIDTH)
+#else
+#define COL_WIDTH_NAME 0
+#endif
+
+#define THREADINFO_COL_SEP_PRE "| "
+#define THREADINFO_COL_SEP_POST " "
 
 /* Helper to get program counter for a thread.
  * Note: For ARM, this reads from the stacked registers assuming standard
@@ -80,41 +98,8 @@ static void get_thread_registers(const struct k_thread *thread, uint32_t *pc,
 #endif
 }
 
-#ifdef CONFIG_PLATFORM_EC_HOSTCMD_THREAD_INFO
-
-struct list_data {
-	struct ec_response_thread_info_list *resp;
-	int count;
-};
-
-static void match_thread_list(const struct k_thread *thread, void *user_data)
-{
-	struct list_data *d = user_data;
-	/* Limit to EC_THREAD_INFO_MAX_COUNT threads as per
-	 * ec_response_thread_info_list fixed array size.
-	 */
-	if (d->count < EC_THREAD_INFO_MAX_COUNT) {
-		d->resp->thread_ids[d->count++] = (uint32_t)(uintptr_t)thread;
-	}
-}
-
-static enum ec_status hc_thread_info_list(struct host_cmd_handler_args *args)
-{
-	struct ec_response_thread_info_list *r = args->response;
-	struct list_data d = { .resp = r, .count = 0 };
-
-	k_thread_foreach_unlocked(match_thread_list, &d);
-	r->thread_count = d.count;
-	args->response_size = sizeof(uint32_t) + d.count * sizeof(uint32_t);
-
-	return EC_RES_SUCCESS;
-}
-DECLARE_HOST_COMMAND(EC_CMD_THREAD_INFO_LIST, hc_thread_info_list,
-		     EC_VER_MASK(0));
-
 extern struct k_thread z_idle_threads[];
 
-/* Checks if a thread is the idle thread. */
 static bool thread_is_idle(const struct k_thread *thread)
 {
 #if defined(CONFIG_SMP)
@@ -124,32 +109,9 @@ static bool thread_is_idle(const struct k_thread *thread)
 #endif
 }
 
-struct detail_data {
-	uintptr_t target_id;
-	const struct k_thread *found;
-};
-
-static void match_thread_detail(const struct k_thread *thread, void *user_data)
+static void get_thread_info_detail(const struct k_thread *thread,
+				   struct ec_response_thread_info_detail *r)
 {
-	struct detail_data *d = user_data;
-	if ((uintptr_t)thread == d->target_id) {
-		d->found = thread;
-	}
-}
-
-static enum ec_status hc_thread_info_detail(struct host_cmd_handler_args *args)
-{
-	const struct ec_params_thread_info_detail *p = args->params;
-	struct ec_response_thread_info_detail *r = args->response;
-
-	struct detail_data d = { .target_id = p->thread_id, .found = NULL };
-	k_thread_foreach_unlocked(match_thread_detail, &d);
-
-	if (!d.found) {
-		return EC_RES_INVALID_PARAM;
-	}
-
-	const struct k_thread *thread = d.found;
 	const k_tid_t current = k_current_get();
 
 	memset(r, 0, sizeof(*r));
@@ -171,10 +133,12 @@ static enum ec_status hc_thread_info_detail(struct host_cmd_handler_args *args)
 		r->stack_cur = 0;
 	}
 
+#ifdef CONFIG_INIT_STACKS
 	size_t unused_stack;
 	if (k_thread_stack_space_get(thread, &unused_stack) == 0) {
 		r->stack_max = thread->stack_info.size - unused_stack;
 	}
+#endif /* CONFIG_INIT_STACKS */
 #endif /* CONFIG_THREAD_STACK_INFO */
 
 #ifdef CONFIG_SCHED_THREAD_USAGE
@@ -244,12 +208,378 @@ static enum ec_status hc_thread_info_detail(struct host_cmd_handler_args *args)
 			r->valid_flags |= EC_THREAD_INFO_DETAIL_SP_VALID;
 		}
 	}
+}
+
+/* Helper macros to define column enabled status as literal 1 or 0 for
+ * COND_CODE_1 */
+#define COL_ENABLED_NAME IS_ENABLED(CONFIG_THREAD_NAME)
+#define COL_ENABLED_ID 1
+#define COL_ENABLED_ENTRY 1
+#define COL_ENABLED_PRIO 1
+#define COL_ENABLED_STATE 1
+#define COL_ENABLED_WAITOBJ 1
+#define COL_ENABLED_TIMEOUT 1
+#define COL_ENABLED_TIME IS_ENABLED(CONFIG_SCHED_THREAD_USAGE)
+#define COL_ENABLED_PEAK IS_ENABLED(CONFIG_SCHED_THREAD_USAGE_ANALYSIS)
+#define COL_ENABLED_AVG IS_ENABLED(CONFIG_SCHED_THREAD_USAGE_ANALYSIS)
+#define COL_ENABLED_STKCUR IS_ENABLED(CONFIG_THREAD_STACK_INFO)
+#define COL_ENABLED_STKMAX                                \
+	COND_CODE_1(IS_ENABLED(CONFIG_THREAD_STACK_INFO), \
+		    (IS_ENABLED(CONFIG_INIT_STACKS)), (0))
+#define COL_ENABLED_STKSIZE IS_ENABLED(CONFIG_THREAD_STACK_INFO)
+#define COL_ENABLED_PC 1
+#define COL_ENABLED_LR IS_ENABLED(CONFIG_ARM)
+#define COL_ENABLED_SP 1
+
+/*
+ * Defines the columns displayed by the threadinfo command.
+ * This uses the X-macro pattern.
+ */
+#define THREADINFO_COLUMNS_FOREACH(X)                                \
+	X(NAME, COL_WIDTH_NAME, "Name", fill_name, COL_ENABLED_NAME) \
+	X(ID, 8, "tid", fill_id, COL_ENABLED_ID)                     \
+	X(ENTRY, 8, "Entry", fill_entry, COL_ENABLED_ENTRY)          \
+	X(PRIO, 4, "Prio", fill_prio, COL_ENABLED_PRIO)              \
+	X(STATE, 5, "State", fill_state, COL_ENABLED_STATE)          \
+	X(WAITOBJ, 8, "WaitObj", fill_waitobj, COL_ENABLED_WAITOBJ)  \
+	X(TIMEOUT, 7, "Timeout", fill_timeout, COL_ENABLED_TIMEOUT)  \
+	X(TIME, 7, "Time", fill_time, COL_ENABLED_TIME)              \
+	X(PEAK, 7, "Peak", fill_peak, COL_ENABLED_PEAK)              \
+	X(AVG, 7, "Avg", fill_avg, COL_ENABLED_AVG)                  \
+	X(STKCUR, 6, "StkCur", fill_stkcur, COL_ENABLED_STKCUR)      \
+	X(STKMAX, 6, "StkMax", fill_stkmax, COL_ENABLED_STKMAX)      \
+	X(STKSIZE, 6, "StkSize", fill_stksize, COL_ENABLED_STKSIZE)  \
+	X(PC, 8, "PC", fill_pc, COL_ENABLED_PC)                      \
+	X(LR, 8, "LR", fill_lr, COL_ENABLED_LR)                      \
+	X(SP, 8, "SP", fill_sp, COL_ENABLED_SP)
+
+/*
+ * Formats a time in microseconds to a string with exactly 3 significant digits,
+ * right-aligned within 7 characters.
+ */
+static void format_time_3_sig_digits(char *buf, size_t size, uint64_t us)
+{
+	const char *unit;
+	uint32_t val;
+
+	if (us >= 3600000000ULL) {
+		unit = "h ";
+		val = (uint32_t)(us / 36000000ULL);
+	} else if (us >= 60000000ULL) {
+		unit = "m ";
+		val = (uint32_t)(us / 600000ULL);
+	} else if (us >= 1000000ULL) {
+		unit = "s ";
+		val = (uint32_t)(us / 10000ULL);
+	} else if (us >= 1000ULL) {
+		unit = "ms";
+		val = (uint32_t)(us / 10ULL);
+	} else {
+		unit = "us";
+		val = (uint32_t)us * 100;
+	}
+
+	uint32_t whole = val / 100;
+	uint32_t frac = val % 100;
+
+	if (whole >= 100) {
+		snprintf(buf, size, " %u %s", (unsigned int)whole, unit);
+	} else if (whole >= 10) {
+		snprintf(buf, size, "%u.%u %s", (unsigned int)whole,
+			 (unsigned int)(frac / 10), unit);
+	} else {
+		snprintf(buf, size, "%u.%02u %s", (unsigned int)whole,
+			 (unsigned int)frac, unit);
+	}
+}
+
+struct thread_info_work {
+	const struct k_thread *thread;
+	struct ec_response_thread_info_detail detail;
+};
+
+static void fill_name(const struct thread_info_work *work, char *buf,
+		      size_t size)
+{
+#ifdef CONFIG_THREAD_NAME
+	if (work->detail.valid_flags & EC_THREAD_INFO_DETAIL_NAME_VALID) {
+		strncpy(buf, work->detail.name, size - 1);
+		buf[size - 1] = '\0';
+	}
+#endif
+}
+
+static void fill_id(const struct thread_info_work *work, char *buf, size_t size)
+{
+	snprintf(buf, size, "%08x", (uint32_t)(uintptr_t)work->thread);
+}
+
+static void fill_entry(const struct thread_info_work *work, char *buf,
+		       size_t size)
+{
+	snprintf(buf, size, "%08x", work->detail.entry_point);
+}
+
+static void fill_state(const struct thread_info_work *work, char *buf,
+		       size_t size)
+{
+	if (work->detail.is_current) {
+		strncpy(buf, "current", size - 1);
+		buf[size - 1] = '\0';
+	} else {
+		k_thread_state_str((k_tid_t)work->thread, buf, size);
+	}
+}
+
+#ifdef CONFIG_SCHED_THREAD_USAGE
+static void fill_time(const struct thread_info_work *work, char *buf,
+		      size_t size)
+{
+	if (work->detail.valid_flags &
+	    EC_THREAD_INFO_DETAIL_RUNTIME_USAGE_VALID) {
+		format_time_3_sig_digits(buf, size,
+					 work->detail.execution_time_us);
+	}
+}
+#endif
+
+#ifdef CONFIG_SCHED_THREAD_USAGE_ANALYSIS
+static void fill_peak(const struct thread_info_work *work, char *buf,
+		      size_t size)
+{
+	if (work->detail.valid_flags &
+	    EC_THREAD_INFO_DETAIL_USAGE_ANALYSIS_VALID) {
+		format_time_3_sig_digits(buf, size,
+					 work->detail.window_peak_us);
+	}
+}
+
+static void fill_avg(const struct thread_info_work *work, char *buf,
+		     size_t size)
+{
+	if (work->detail.valid_flags &
+	    EC_THREAD_INFO_DETAIL_USAGE_ANALYSIS_VALID) {
+		format_time_3_sig_digits(buf, size, work->detail.window_avg_us);
+	}
+}
+#endif
+
+static void fill_prio(const struct thread_info_work *work, char *buf,
+		      size_t size)
+{
+	snprintf(buf, size, "%d", (int)work->detail.prio);
+}
+
+#ifdef CONFIG_THREAD_STACK_INFO
+static void fill_stkcur(const struct thread_info_work *work, char *buf,
+			size_t size)
+{
+	if (work->detail.valid_flags & EC_THREAD_INFO_DETAIL_STACK_VALID) {
+		if (work->thread == k_current_get() && !k_is_in_isr()) {
+			return;
+		}
+		snprintf(buf, size, "%u", work->detail.stack_cur);
+	}
+}
+#endif
+
+#if defined(CONFIG_THREAD_STACK_INFO) && defined(CONFIG_INIT_STACKS)
+static void fill_stkmax(const struct thread_info_work *work, char *buf,
+			size_t size)
+{
+	if (work->detail.valid_flags & EC_THREAD_INFO_DETAIL_STACK_VALID) {
+		snprintf(buf, size, "%u", work->detail.stack_max);
+	}
+}
+#endif
+
+#ifdef CONFIG_THREAD_STACK_INFO
+static void fill_stksize(const struct thread_info_work *work, char *buf,
+			 size_t size)
+{
+	if (work->detail.valid_flags & EC_THREAD_INFO_DETAIL_STACK_VALID) {
+		snprintf(buf, size, "%zu", (size_t)work->detail.stack_size);
+	}
+}
+#endif
+
+static void fill_sp(const struct thread_info_work *work, char *buf, size_t size)
+{
+	if (work->detail.valid_flags & EC_THREAD_INFO_DETAIL_SP_VALID) {
+		snprintf(buf, size, "%08x", work->detail.sp);
+	} else if (work->thread == k_current_get()) {
+		snprintf(buf, size, "%08x",
+			 (uint32_t)get_stack_ptr(work->thread));
+	}
+}
+
+static void fill_waitobj(const struct thread_info_work *work, char *buf,
+			 size_t size)
+{
+	if (work->detail.pending_on != 0) {
+		snprintf(buf, size, "%08x", work->detail.pending_on);
+	}
+}
+
+static void fill_timeout(const struct thread_info_work *work, char *buf,
+			 size_t size)
+{
+	if (work->detail.timeout_us != 0 &&
+	    work->detail.timeout_us != 0xffffffff) {
+		format_time_3_sig_digits(buf, size, work->detail.timeout_us);
+	}
+}
+
+static void fill_pc(const struct thread_info_work *work, char *buf, size_t size)
+{
+	if (work->detail.valid_flags & EC_THREAD_INFO_DETAIL_PC_VALID) {
+		snprintf(buf, size, "%08x", work->detail.pc);
+	}
+}
+
+#ifdef CONFIG_ARM
+static void fill_lr(const struct thread_info_work *work, char *buf, size_t size)
+{
+	if (work->detail.valid_flags & EC_THREAD_INFO_DETAIL_LR_VALID) {
+		snprintf(buf, size, "%08x", work->detail.lr);
+	}
+}
+#endif
+
+static void print_col(const struct shell *sh, const char *str, size_t width)
+{
+	shell_fprintf(sh, SHELL_NORMAL,
+		      THREADINFO_COL_SEP_PRE "%-*.*s" THREADINFO_COL_SEP_POST,
+		      width, width, str);
+}
+
+struct threadinfo_col {
+	const char *header;
+	uint8_t width;
+	void (*fill)(const struct thread_info_work *work, char *buf,
+		     size_t size);
+};
+
+static const struct threadinfo_col cols[] = {
+#define COL_ENTRY(col_id, col_width, col_header, fill_func, cond) \
+	COND_CODE_1(cond,                                         \
+		    ({ .header = col_header,                      \
+		       .width = col_width,                        \
+		       .fill = fill_func }, ),                    \
+		    ())
+	THREADINFO_COLUMNS_FOREACH(COL_ENTRY)
+#undef COL_ENTRY
+};
+
+static void print_thread_row(const struct k_thread *thread, void *user_data)
+{
+	const struct shell *shell = (const struct shell *)user_data;
+	char buf[THREADINFO_MAX_COL_WIDTH];
+	struct thread_info_work work;
+
+	work.thread = thread;
+	get_thread_info_detail(thread, &work.detail);
+
+	for (int i = 0; i < ARRAY_SIZE(cols); i++) {
+		buf[0] = '\0';
+		cols[i].fill(&work, buf, sizeof(buf));
+		print_col(shell, buf, cols[i].width);
+	}
+	shell_fprintf(shell, SHELL_NORMAL, "\n");
+}
+
+static void print_header(const struct shell *shell)
+{
+	for (int i = 0; i < ARRAY_SIZE(cols); i++) {
+		print_col(shell, cols[i].header, cols[i].width);
+	}
+	shell_fprintf(shell, SHELL_NORMAL, "\n");
+
+	for (int i = 0; i < ARRAY_SIZE(cols); i++) {
+		print_col(shell, "--------", cols[i].width);
+	}
+	shell_fprintf(shell, SHELL_NORMAL, "\n");
+}
+
+static void threadinfo_dump(const struct shell *shell)
+{
+	print_header(shell);
+	k_thread_foreach_unlocked(print_thread_row, (void *)shell);
+}
+
+#ifdef CONFIG_PLATFORM_EC_CONSOLE_CMD_THREADINFO
+static int cmd_threadinfo(const struct shell *shell, size_t argc, char *argv[])
+{
+	threadinfo_dump(shell);
+	return 0;
+}
+
+SHELL_CMD_ARG_REGISTER(threadinfo, NULL, "Prints thread info", cmd_threadinfo,
+		       1, 1);
+#endif
+
+#ifdef CONFIG_PLATFORM_EC_HOSTCMD_THREAD_INFO
+
+struct list_data {
+	struct ec_response_thread_info_list *resp;
+	int count;
+};
+
+static void match_thread_list(const struct k_thread *thread, void *user_data)
+{
+	struct list_data *d = user_data;
+	/* Limit to EC_THREAD_INFO_MAX_COUNT threads as per
+	 * ec_response_thread_info_list fixed array size.
+	 */
+	if (d->count < EC_THREAD_INFO_MAX_COUNT) {
+		d->resp->thread_ids[d->count++] = (uint32_t)(uintptr_t)thread;
+	}
+}
+
+static enum ec_status hc_thread_info_list(struct host_cmd_handler_args *args)
+{
+	struct ec_response_thread_info_list *r = args->response;
+	struct list_data d = { .resp = r, .count = 0 };
+
+	k_thread_foreach_unlocked(match_thread_list, &d);
+	r->thread_count = d.count;
+	args->response_size = sizeof(uint32_t) + d.count * sizeof(uint32_t);
+
+	return EC_RES_SUCCESS;
+}
+DECLARE_HOST_COMMAND(EC_CMD_THREAD_INFO_LIST, hc_thread_info_list,
+		     EC_VER_MASK(0));
+
+struct detail_data {
+	uintptr_t target_id;
+	const struct k_thread *found;
+};
+
+static void match_thread_detail(const struct k_thread *thread, void *user_data)
+{
+	struct detail_data *d = user_data;
+	if ((uintptr_t)thread == d->target_id) {
+		d->found = thread;
+	}
+}
+
+static enum ec_status hc_thread_info_detail(struct host_cmd_handler_args *args)
+{
+	const struct ec_params_thread_info_detail *p = args->params;
+	struct ec_response_thread_info_detail *r = args->response;
+
+	struct detail_data d = { .target_id = p->thread_id, .found = NULL };
+	k_thread_foreach_unlocked(match_thread_detail, &d);
+
+	if (!d.found) {
+		return EC_RES_INVALID_PARAM;
+	}
+
+	get_thread_info_detail(d.found, r);
 
 	args->response_size = sizeof(*r);
-
 	return EC_RES_SUCCESS;
 }
 DECLARE_HOST_COMMAND(EC_CMD_THREAD_INFO_DETAIL, hc_thread_info_detail,
 		     EC_VER_MASK(0));
-
 #endif
