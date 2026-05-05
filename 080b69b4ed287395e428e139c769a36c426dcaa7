@@ -16,6 +16,23 @@
       "message": "Scott is OOO.",
       "revId": "080b69b4ed287395e428e139c769a36c426dcaa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2fd1c83_54eaed33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3436255
+      },
+      "writtenOn": "2026-05-05T06:04:26Z",
+      "side": 1,
+      "message": "@harikrishna.m@7rays.corp-partner.google.com, looks like the zephyr-cov CQ fails with the below build error, \n\n```\n/usr/x86_64-pc-linux-gnu/binutils-bin/2.45/ld.bfd.real: build/coverage/usb_pe_drp_old_noextended/RO/common/usbc/usb_pe_drp_sm.o: in function `pe_drs_evaluate_swap_run\u0027:\n/mnt/host/source/src/platform/ec/common/usbc/usb_pe_drp_sm.c:5015:(.text.pe_drs_evaluate_swap_run+0x7f): undefined reference to `tc_set_msg_header_data_role\u0027\n  CC      RO/common/usbc_utils.o\ncollect2: error: ld returned 1 exit status\nmake[2]: *** [Makefile.rules:220: build/coverage/usb_pe_drp_old_noextended/usb_pe_drp_old_noextended.exe] Error 1\nmake[1]: *** [Makefile.rules:167: host-coverage-usb_pe_drp_old_noextended] Error 2\nmake[1]: *** Waiting for unfinished jobs....\n  CC      RO/test/usb_tcpmv2_td_pd_vndi3_e3.o\n  CC      RO/common/util.o\n  CC      RO/driver/usb_mux/usb_mux.o\n  CC      RO/common/version.o\nrgb_keyboard passed! (0.256 seconds)\n  CC      RO/core/host/disabled.o\n  CC      RO/test/usb_pe_drp_old.o\n  EXE     usb_tcpmv2_compliance.exe\n  CC      RO/core/host/main.o\n  CC      RO/test/usb_sm_checks.o\n  CC      RO/common/usbc/usb_sm.o\n  CC      RO/core/host/panic.o\n  CC      RO/common/usbc/usbc_pd_policy.o\n  EXE     usb_pe_drp_old.exe\n  CC      RO/core/host/stack_trace.o\n  CC      RO/common/usbc/usbc_task.o\n/usr/x86_64-pc-linux-gnu/binutils-bin/2.45/ld.bfd.real: build/coverage/usb_pe_drp_old/RO/common/usbc/usb_pe_drp_sm.o: in function `pe_drs_evaluate_swap_run\u0027:\n/mnt/host/source/src/platform/ec/common/usbc/usb_pe_drp_sm.c:5015:(.text.pe_drs_evaluate_swap_run+0x7f): undefined reference to `tc_set_msg_header_data_role\u0027\ncollect2: error: ld returned 1 exit status\nmake[2]: *** [Makefile.rules:220: build/coverage/usb_pe_drp_old/usb_pe_drp_old.exe] Error 1\nmake[1]: *** [Makefile.rules:167: host-coverage-usb_pe_drp_old] Error 2\n  CC      RO/core/host/task.o\n  CC      RO/common/usbc_utils.o\n  CC      RO/core/host/timer.o\n  CC      RO/common/util.o\n  CC      RO/driver/usb_mux/usb_mux.o\n  CC      RO/common/version.o\n  CC      RO/core/host/disabled.o\n  CC      RO/core/host/main.o\n  CC      RO/test/usb_pe_drp.o\n  CC      RO/core/host/panic.o\n  CC      RO/core/host/stack_trace.o\n  CC      RO/test/usb_sm_checks.o\n  CC      RO/core/host/task.o\n  EXE     usb_pe_drp.exe\n/usr/x86_64-pc-linux-gnu/binutils-bin/2.45/ld.bfd.real: build/coverage/usb_pe_drp/RO/common/usbc/usb_pe_drp_sm.o: in function `pe_drs_evaluate_swap_run\u0027:\n/mnt/host/source/src/platform/ec/common/usbc/usb_pe_drp_sm.c:5015:(.text.pe_drs_evaluate_swap_run+0x7f): undefined reference to `tc_set_msg_header_data_role\u0027\ncollect2: error: ld returned 1 exit status\nmake[2]: *** [Makefile.rules:220: build/coverage/usb_pe_drp/usb_pe_drp.exe] Error 1\nmake[1]: *** [Makefile.rules:167: host-coverage-usb_pe_drp] Error 2\n  CC      RO/core/host/timer.o\n  CC      RO/driver/usb_mux/usb_mux.o\n  CC      RO/test/usb_pe_drp_noextended.o\n  CC      RO/test/usb_sm_checks.o\n  EXE     usb_pe_drp_noextended.exe\n/usr/x86_64-pc-linux-gnu/binutils-bin/2.45/ld.bfd.real: build/coverage/usb_pe_drp_noextended/RO/common/usbc/usb_pe_drp_sm.o: in function `pe_drs_evaluate_swap_run\u0027:\n/mnt/host/source/src/platform/ec/common/usbc/usb_pe_drp_sm.c:5015:(.text.pe_drs_evaluate_swap_run+0x7f): undefined reference to `tc_set_msg_header_data_role\u0027\ncollect2: error: ld returned 1 exit status\nmake[2]: *** [Makefile.rules:220: build/coverage/usb_pe_drp_noextended/usb_pe_drp_noextended.exe] Error 1\nmake[1]: *** [Makefile.rules:167: host-coverage-usb_pe_drp_noextended] Error 2\nfan passed! (15.564 seconds)\nmake[1]: Leaving directory \u0027/mnt/host/source/src/platform/ec\u0027\nmake: *** [Makefile.cq:115: /mnt/host/source/src/platform/ec/build/coverage/lcov.info] Error 2\nmake: *** Waiting for unfinished jobs....\n```\n\nI think you still need to add the mock function definition similar to what you have in the ec-legacy CL for this.",
+      "revId": "080b69b4ed287395e428e139c769a36c426dcaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
