@@ -82,6 +82,10 @@ test_mockable void board_reset_pd_mcu(void)
 {
 }
 
+test_mockable void tc_update_msg_header_after_dr_swap_accept(int port)
+{
+}
+
 test_mockable void system_hibernate(uint32_t seconds, uint32_t microseconds)
 {
 }
