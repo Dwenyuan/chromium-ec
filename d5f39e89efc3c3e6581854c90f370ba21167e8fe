@@ -57,6 +57,30 @@
       },
       "revId": "d5f39e89efc3c3e6581854c90f370ba21167e8fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0be8e67_98a5a2f8",
+        "filename": "zephyr/program/fpmcu/helipilot/gpio.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-05-05T03:21:18Z",
+      "side": 1,
+      "message": "@david1.huang@lcfc.corp-partner.google.com\n\nare you making this change?",
+      "parentUuid": "6bfc6d11_0e0b83a9",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 50
+      },
+      "revId": "d5f39e89efc3c3e6581854c90f370ba21167e8fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
