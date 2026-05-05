@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b59e0b03_493cb85a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-05-05T11:42:01Z",
+      "side": 1,
+      "message": "I checked and and the console command\n```\ncrash watchdog\n```\ndoes\u0027t crash the FPMCU with the latest changes. Can you check?",
+      "revId": "ff59fd827b7cd5505e0e0f791a8ef5feb6ec5156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
