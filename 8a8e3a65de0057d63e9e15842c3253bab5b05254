@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f7fea95_2c7198fb",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 3594165
+      },
+      "writtenOn": "2026-05-06T08:49:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83c634c9_0f41fffa",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 21
+      },
+      "revId": "8a8e3a65de0057d63e9e15842c3253bab5b05254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2431b71_f2b4ca39",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-05-05T18:40:50Z",
       "side": 1,
       "message": "```suggestion\n\t\t\tLOG_ERR(\"Incomplete data entry\");\n```",
+      "revId": "8a8e3a65de0057d63e9e15842c3253bab5b05254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d6cfa53_a2eec844",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 3594165
+      },
+      "writtenOn": "2026-05-06T08:49:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2431b71_f2b4ca39",
       "revId": "8a8e3a65de0057d63e9e15842c3253bab5b05254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b61fba0_6a437453",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 3594165
+      },
+      "writtenOn": "2026-05-06T08:49:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a71b9874_dc38e4d4",
+      "revId": "8a8e3a65de0057d63e9e15842c3253bab5b05254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b5adec5_749ddba6",
@@ -75,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "087aa9e2_11d69dd9",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 3594165
+      },
+      "writtenOn": "2026-05-06T08:49:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b5adec5_749ddba6",
+      "revId": "8a8e3a65de0057d63e9e15842c3253bab5b05254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27f5f8dc_a230e718",
@@ -88,6 +166,24 @@
       "writtenOn": "2026-05-05T18:40:50Z",
       "side": 1,
       "message": "`return rv` here, unindent the block below, `return 0` at the end",
+      "revId": "8a8e3a65de0057d63e9e15842c3253bab5b05254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6a7f044_092174a0",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 3594165
+      },
+      "writtenOn": "2026-05-06T08:49:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27f5f8dc_a230e718",
       "revId": "8a8e3a65de0057d63e9e15842c3253bab5b05254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +211,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5c5f9ef_8d8e559a",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 3594165
+      },
+      "writtenOn": "2026-05-06T08:49:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45a08b34_1356daaa",
+      "range": {
+        "startLine": 582,
+        "startChar": 0,
+        "endLine": 584,
+        "endChar": 0
+      },
+      "revId": "8a8e3a65de0057d63e9e15842c3253bab5b05254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16b53705_049524fd",
@@ -128,6 +248,24 @@
       "writtenOn": "2026-05-05T18:40:50Z",
       "side": 1,
       "message": "you may want to log `arg` here",
+      "revId": "8a8e3a65de0057d63e9e15842c3253bab5b05254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c775d502_219f4b70",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 3594165
+      },
+      "writtenOn": "2026-05-06T08:49:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16b53705_049524fd",
       "revId": "8a8e3a65de0057d63e9e15842c3253bab5b05254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -155,6 +293,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fad90cae_36041a5d",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 3594165
+      },
+      "writtenOn": "2026-05-06T08:49:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ef8a627_92a9a79c",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 2
+      },
+      "revId": "8a8e3a65de0057d63e9e15842c3253bab5b05254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fd0a29d_70e970ab",
@@ -168,6 +330,30 @@
       "writtenOn": "2026-05-05T18:40:50Z",
       "side": 1,
       "message": "I\u0027m a bit confused by this comment, it sounds like it\u0027s supposed to describe a macro but it\u0027s not there?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 3
+      },
+      "revId": "8a8e3a65de0057d63e9e15842c3253bab5b05254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b765d9a_10d706d0",
+        "filename": "zephyr/include/dt-bindings/imvp/rtq3700fh.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3594165
+      },
+      "writtenOn": "2026-05-06T08:49:41Z",
+      "side": 1,
+      "message": "That comment is an outdated leftover from an older design iteration where update entries were packed into single 32-bit integers.",
+      "parentUuid": "1fd0a29d_70e970ab",
       "range": {
         "startLine": 9,
         "startChar": 0,
