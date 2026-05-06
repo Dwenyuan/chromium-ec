@@ -34,6 +34,24 @@
       "parentUuid": "b59e0b03_493cb85a",
       "revId": "ff59fd827b7cd5505e0e0f791a8ef5feb6ec5156",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c7df658_38a3b877",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-05-06T05:10:49Z",
+      "side": 1,
+      "message": "It should if the watchdog is enabled, but it doesn\u0027t according to my tests",
+      "parentUuid": "cadcb12f_501be37f",
+      "revId": "ff59fd827b7cd5505e0e0f791a8ef5feb6ec5156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
