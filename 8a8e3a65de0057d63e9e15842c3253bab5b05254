@@ -386,6 +386,30 @@
       },
       "revId": "8a8e3a65de0057d63e9e15842c3253bab5b05254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05a23305_232fa3eb",
+        "filename": "zephyr/include/dt-bindings/imvp/rtq3700fh.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-05-06T11:10:53Z",
+      "side": 1,
+      "message": "also about that data, does it change per device? you could define it once somewhere in `zephyr/include/dt-bindings` and pick it up from there",
+      "parentUuid": "2b5324e8_8f80c87f",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 3
+      },
+      "revId": "8a8e3a65de0057d63e9e15842c3253bab5b05254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
