@@ -52,6 +52,24 @@
       "parentUuid": "cadcb12f_501be37f",
       "revId": "ff59fd827b7cd5505e0e0f791a8ef5feb6ec5156",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26ab917e_133f0886",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4219742
+      },
+      "writtenOn": "2026-05-06T06:15:44Z",
+      "side": 1,
+      "message": "Are you use the zephyr driver on wdt-fix branch?\nhttps://github.com/focaltech-3545/zephyr-ft9001-public/tree/wdt-fix",
+      "parentUuid": "3c7df658_38a3b877",
+      "revId": "ff59fd827b7cd5505e0e0f791a8ef5feb6ec5156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
