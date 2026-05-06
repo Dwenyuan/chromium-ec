@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea738821_28cd166f",
+        "filename": "driver/battery/smart.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1000407
+      },
+      "writtenOn": "2026-05-06T16:55:49Z",
+      "side": 1,
+      "message": "Can this be done in other common code? The battery driver is not the appropriate place for this, as these fake functions are not limited to smart batteries; they should apply to all other battery drivers as well.",
+      "range": {
+        "startLine": 641,
+        "startChar": 0,
+        "endLine": 641,
+        "endChar": 25
+      },
+      "revId": "6565ecc9e3f2ccec6385e740ea494333f7192b02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
