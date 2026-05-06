@@ -362,6 +362,30 @@
       },
       "revId": "8a8e3a65de0057d63e9e15842c3253bab5b05254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b5324e8_8f80c87f",
+        "filename": "zephyr/include/dt-bindings/imvp/rtq3700fh.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-05-06T11:09:41Z",
+      "side": 1,
+      "message": "doesn\u0027t sound like the macro was a bad idea though? looking at the PR up on the stack all the\n\n```\n\t0x58 0x91 0x01 0x00 /* Page 0x58, Reg 0x91 */\n￼1431\n\t0x58 0x92 0x0A 0x09 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 /* Page 0x58, Reg 0x92 */\n￼1432\n\t0x58 0x94 0x01 0xF8 /* Page 0x58, Reg 0x94 *.\n```\n\nhow about introducing back a macro and get rid of the comments? I\u0027d imagine those could look like\n\n```\n#define RTQ_UPDATE_DATA(page, reg, data) page reg data\n\nthen in dt you\u0027d write\n\nRTQ_UPDATE_DATA(0x58, 0x92, 0x0A 0x09 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00)\nRTQ_UPDATE_DATA(0x58, 0x94, 0x01 0xf8)\n\n```\n\nIn general I think that if you feel the need to write a comment next to every line something is wrong with the API, even having the macro named like `RTQ_PG_REG_DATA()` could help? up to you just anything to avoid having data and comment duplicated",
+      "parentUuid": "7b765d9a_10d706d0",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 3
+      },
+      "revId": "8a8e3a65de0057d63e9e15842c3253bab5b05254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
