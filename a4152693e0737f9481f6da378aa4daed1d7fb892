@@ -57,6 +57,30 @@
       },
       "revId": "a4152693e0737f9481f6da378aa4daed1d7fb892",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8492585f_d5594e3a",
+        "filename": "zephyr/program/ocelot/ocelotrvp-rtk/gpio.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1352056
+      },
+      "writtenOn": "2026-05-06T22:23:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77dc1594_3bc20ca7",
+      "range": {
+        "startLine": 19,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 22
+      },
+      "revId": "a4152693e0737f9481f6da378aa4daed1d7fb892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
