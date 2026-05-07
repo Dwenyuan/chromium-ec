@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f7c9cd1_820bd34d",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-05-07T15:07:30Z",
+      "side": 1,
+      "message": "Hey, I don\u0027t think this is resolved?",
+      "parentUuid": "0f7fea95_2c7198fb",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 21
+      },
+      "revId": "8a8e3a65de0057d63e9e15842c3253bab5b05254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c2431b71_f2b4ca39",
         "filename": "zephyr/drivers/imvp/rtq3700fh.c",
         "patchSetId": 14
