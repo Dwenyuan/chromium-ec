@@ -434,6 +434,30 @@
       },
       "revId": "8a8e3a65de0057d63e9e15842c3253bab5b05254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15bd2b49_cdc4ee92",
+        "filename": "zephyr/include/dt-bindings/imvp/rtq3700fh.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-05-07T10:21:49Z",
+      "side": 1,
+      "message": "Yeah it\u0027s a bit hacky, works though I like the result, good stuff.",
+      "parentUuid": "6079941d_4dc6a9d7",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 3
+      },
+      "revId": "8a8e3a65de0057d63e9e15842c3253bab5b05254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
