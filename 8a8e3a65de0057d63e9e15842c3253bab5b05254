@@ -410,6 +410,30 @@
       },
       "revId": "8a8e3a65de0057d63e9e15842c3253bab5b05254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6079941d_4dc6a9d7",
+        "filename": "zephyr/include/dt-bindings/imvp/rtq3700fh.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3594165
+      },
+      "writtenOn": "2026-05-07T06:33:52Z",
+      "side": 1,
+      "message": "I ran into the Zephyr devicetree compiler (DTC) quirk while implementing the macros. dtsi file arrays \u003c \u003e strictly expect space-separated values, but standard C macros naturally expand with commas, which resulted in a parse error.\n\nTo resolve this, I updated the macro definitions in the dt-bindings header to expand using spaces instead of commas (e.g., #define RTQ_WRITE_BYTE(page, reg, data) page reg 1 data). I also adjusted the block data format in the .dtsi file to be passed as a single space-separated string.\n\nAs for the data itself, it might vary per device/SKU in the future, so I kept the macro invocations inside the .dtsi for now.\"",
+      "parentUuid": "05a23305_232fa3eb",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 3
+      },
+      "revId": "8a8e3a65de0057d63e9e15842c3253bab5b05254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
