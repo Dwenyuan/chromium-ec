@@ -105,6 +105,30 @@
       },
       "revId": "d5f39e89efc3c3e6581854c90f370ba21167e8fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51de8926_d4a15d87",
+        "filename": "zephyr/program/fpmcu/helipilot/gpio.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-05-07T20:17:53Z",
+      "side": 1,
+      "message": "You don\u0027t need to do a `repo sync`. You can just check out the `ec-legacy` branch directly in `src/platform/ec` with `git`.",
+      "parentUuid": "5f0024be_f4612810",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 50
+      },
+      "revId": "d5f39e89efc3c3e6581854c90f370ba21167e8fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
