@@ -81,6 +81,30 @@
       },
       "revId": "d5f39e89efc3c3e6581854c90f370ba21167e8fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f0024be_f4612810",
+        "filename": "zephyr/program/fpmcu/helipilot/gpio.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 3387694
+      },
+      "writtenOn": "2026-05-07T02:35:51Z",
+      "side": 1,
+      "message": "I need help to grab `ec-legacy` branch code.\nCurrent I can\u0027t repo sync code from `ec-legacy` for uplode this change to `ec-legacy`.",
+      "parentUuid": "e0be8e67_98a5a2f8",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 50
+      },
+      "revId": "d5f39e89efc3c3e6581854c90f370ba21167e8fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
