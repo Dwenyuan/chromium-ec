@@ -5737,10 +5737,17 @@ static int resume_pdc_comms(void)
 		 */
 		int ccd_port = pdc_power_mgmt_get_ccd_port();
 
-		LOG_INF("PD: Restore C%d (CCD) SBU mux to forced-debug mode",
-			ccd_port);
-		atomic_set_bit(pdc_data[ccd_port]->port.common_policy.flags,
-			       COMMON_POLICY_SET_SBU_MUX_TO_FORCED_DEBUG);
+		if (pdc_power_mgmt_is_pdc_port_valid(ccd_port)) {
+			/* pdc_power_mgmt_get_ccd_port may return -1 if the CCD
+			 * port is disabled, so guard access to pdc_data array.
+			 */
+			LOG_INF("PD: Restore C%d (CCD) SBU mux to "
+				"forced-debug mode",
+				ccd_port);
+			atomic_set_bit(
+				pdc_data[ccd_port]->port.common_policy.flags,
+				COMMON_POLICY_SET_SBU_MUX_TO_FORCED_DEBUG);
+		}
 	}
 #endif /* CONFIG_USBC_PDC_DRIVEN_CCD */
 
@@ -6248,10 +6255,15 @@ int pdc_power_mgmt_get_ccd_port(void)
 		}
 	}
 
-	/* This is unreachable since compile-time checks in the PDC driver
-	 * sources ensure that one port (per PDC type) is tagged as CCD when
-	 * CONFIG_USBC_PDC_DRIVEN_CCD is enabled. */
-	return -1; /* LCOV_EXCL_LINE */
+	/* Compile-time checks in the PDC driver sources ensure that one port
+	 * (per PDC type) is tagged as CCD when CONFIG_USBC_PDC_DRIVEN_CCD is
+	 * enabled.
+	 *
+	 * However, if that port happens to be disabled due to runtime PDC
+	 * driver selection, this function will return -1. Callers should guard
+	 * against this.
+	 */
+	return -1;
 }
 
 test_mockable int pdc_power_mgmt_get_sbu_mux_mode(enum pdc_sbu_mux_mode *mode,
@@ -6263,7 +6275,10 @@ test_mockable int pdc_power_mgmt_get_sbu_mux_mode(enum pdc_sbu_mux_mode *mode,
 
 	int port = pdc_power_mgmt_get_ccd_port();
 
-	__ASSERT(port >= 0, "No CCD port specified in devicetree");
+	if (port < 0) {
+		LOG_ERR("PD: No CCD port. Is that port disabled?");
+		return -ENOTSUP;
+	}
 
 	if (port_num) {
 		*port_num = port;
@@ -6282,7 +6297,10 @@ test_mockable int pdc_power_mgmt_set_sbu_mux_mode(enum pdc_sbu_mux_mode mode)
 {
 	int port = pdc_power_mgmt_get_ccd_port();
 
-	__ASSERT(port >= 0, "No CCD port specified in devicetree");
+	if (port < 0) {
+		LOG_ERR("PD: No CCD port. Is that port disabled?");
+		return -ENOTSUP;
+	}
 
 	pdc_data[port]->port.sbu_mux_mode = mode;
 

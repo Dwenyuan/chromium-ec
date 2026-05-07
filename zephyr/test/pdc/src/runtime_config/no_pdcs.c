@@ -40,3 +40,21 @@ ZTEST_USER(pdc_runtime_config_no_pdcs, test_board_get_state)
 	zassert_equal(PDC_INVALID, pdc_power_mgmt_get_task_state(2));
 	zassert_equal(PDC_INVALID, pdc_power_mgmt_get_task_state(3));
 }
+
+ZTEST_USER(pdc_runtime_config_no_pdcs, test_board_get_ccd_port)
+{
+	zassert_equal(-1, pdc_power_mgmt_get_ccd_port());
+}
+
+ZTEST_USER(pdc_runtime_config_no_pdcs, test_board_get_sbu_mux_mode)
+{
+	enum pdc_sbu_mux_mode mode;
+
+	zassert_equal(-ENOTSUP, pdc_power_mgmt_get_sbu_mux_mode(&mode, NULL));
+}
+
+ZTEST_USER(pdc_runtime_config_no_pdcs, test_board_set_sbu_mux_mode)
+{
+	zassert_equal(-ENOTSUP, pdc_power_mgmt_set_sbu_mux_mode(
+					PDC_SBU_MUX_MODE_FORCE_DBG));
+}
