@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d090cbfc_4439a30e",
+        "filename": "zephyr/drivers/usbc/pdc_rts54xx.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 1708,
+      "author": {
+        "id": 3773521
+      },
+      "writtenOn": "2026-05-07T10:16:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa4cadd9_f7c90aeb",
+      "revId": "2594226403461f6c6bced15c50858ca6b056096a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9cb8d1a_1bdecd22",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-05-07T09:36:16Z",
       "side": 1,
       "message": "Could you add a comment to these defines so it\u0027s clear that these are used by SET_VDO_COMMAND, please?",
+      "revId": "2594226403461f6c6bced15c50858ca6b056096a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45230fb8_55e861d9",
+        "filename": "zephyr/drivers/usbc/pdc_rts54xx.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 3773521
+      },
+      "writtenOn": "2026-05-07T10:16:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9cb8d1a_1bdecd22",
       "revId": "2594226403461f6c6bced15c50858ca6b056096a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
