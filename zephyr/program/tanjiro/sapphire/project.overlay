@@ -24,6 +24,11 @@
 #include <sapphire/overlay.dtsi>
 
 / {
+	ec-console {
+		compatible = "ec-console";
+		disabled = "events", "lpc", "hostcmd", "motionsense","pchg";
+	};
+
 	aliases {
 		bmi3xx-int = &lid_accel;
 		lsm6dsm-int = &lid_accel;
@@ -468,6 +473,16 @@
 	};
 };
 
+&i2c1 {
+	battery: battery@52 {
+		reg = <0x0b>;
+	};
+};
+
 &i2c_ap_i2c_ec_scl_1v8 {
 	status = "disabled";
+};
+
+&sha0 {
+	status = "okay";
 };
