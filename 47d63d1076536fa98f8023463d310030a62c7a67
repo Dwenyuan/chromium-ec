@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9983742_6b3f1b20",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 21
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-05-08T14:48:04Z",
+      "side": 1,
+      "message": "should be something like\n\n`drivers: rtq3700fh: Add device driver`",
+      "revId": "47d63d1076536fa98f8023463d310030a62c7a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4005a110_d2c59443",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-05-08T14:48:04Z",
+      "side": 1,
+      "message": "swap the condition, inline patch ends with `return 0`, error handling on the branch",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 12
+      },
+      "revId": "47d63d1076536fa98f8023463d310030a62c7a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
