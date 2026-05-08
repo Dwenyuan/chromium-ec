@@ -24,7 +24,7 @@
 
 static int ft_switch_to_rom(void)
 {
-	int ret = 0;
+	int ret = FT_SUCCESS;
 	uint16_t tx_len = 8;
 	uint8_t tx_buffer[64] = {
 		0x03, 0x00, 0xce, 0xfa, 0x00, 0xaa, 0x06,
@@ -59,7 +59,7 @@ static int ft_switch_to_rom(void)
 
 static int ft_switch_to_boot(void)
 {
-	int ret = 0;
+	int ret = FT_SUCCESS;
 	uint16_t tx_len = 8;
 	uint8_t tx_buffer[64] = {
 		0x03,
@@ -137,7 +137,7 @@ static int ft_get_ec_build_version(void)
 	    strstr(info, FT_PROJECT_NAME_9849)) {
 		ret = 0;
 	} else {
-		ret = -2;
+		ret = FT_NO_SUCH_DEV;
 	}
 
 	return ret;
@@ -146,12 +146,13 @@ static int ft_get_ec_build_version(void)
 static int ft_device_init(ft_device_info_t *info)
 {
 	uint16_t pid, vid;
-	int ret = 0;
+	int ret = FT_SUCCESS;
 
 	ret = mbedtls_usb_exist(&pid, &vid);
 
 	if (ret) {
 		FF_LOGE("can't find focal device !");
+		mbedtls_usb_free();
 		return -1;
 	}
 
@@ -182,22 +183,21 @@ static int ft_device_init(ft_device_info_t *info)
 
 	if (!info->current_mode) {
 		FF_LOGE("can't find focal device,please check again");
-		return -1;
+		return FT_NO_SUCH_DEV;
 	}
 
-	mbedtls_usb_init(pid, vid);
 	ret = mbedtls_usb_connect(pid, vid);
 	if (ret < 0) {
 		FF_LOGE("open vid(%x) pid(%x) failed\n", vid, pid);
 		return ret;
 	}
 
-	return 0;
+	return FT_SUCCESS;
 }
 
 int main(int argc, char **argv)
 {
-	int ret = 0;
+	int ret = FT_SUCCESS;
 	ft_device_info_t info;
 
 	char tmp[PATH_MAX];
@@ -212,10 +212,10 @@ int main(int argc, char **argv)
 		switch (option) {
 		case 'h':
 			FF_LOGI("%s", ft_cmd_help_string);
-			return 0;
+			return FT_SUCCESS;
 		case 'v':
 			FF_LOGI("tool version is %s", FOCAL_SOFT_VERSION);
-			return 0;
+			return FT_SUCCESS;
 		default:
 			FF_LOGE("unknown: %c", optopt);
 			break;
@@ -224,18 +224,19 @@ int main(int argc, char **argv)
 
 	if (argc < 2 || argc > 3) {
 		FF_LOGE("para err");
-		return -1;
+		return FT_PARA_ERR;
 	} else {
 		ret = ft_device_init(&info);
 		if (ret < 0) {
-			return -2;
+			return FT_NO_SUCH_DEV;
 		}
 
 		if (info.current_mode != ROM_MODE &&
 		    info.current_mode != BOOT_MODE) {
 			if (ft_get_ec_build_version()) {
 				FF_LOGE("This module is not focal device,please check again!");
-				return -2;
+				mbedtls_usb_free();
+				return FT_NO_SUCH_DEV;
 			}
 		}
 
@@ -244,18 +245,21 @@ int main(int argc, char **argv)
 			strncpy(tmp, argv[2], sizeof(tmp) - 1);
 			tmp[PATH_MAX - 1] = '\0';
 
-			if (!memcmp(tmp, "force_update_full_ec_bin",
-				    sizeof("force_update_full_ec_bin"))) {
-				FF_LOGD("force update ec bin");
+			if (!strncmp(tmp, FT_ENTER_FORCE_UPDATE_CMD_STR,
+				     strlen(FT_ENTER_FORCE_UPDATE_CMD_STR))) {
+				FF_LOGD("cmd:%s",
+					FT_ENTER_FORCE_UPDATE_CMD_STR);
 				info.next_mode = FORCE_UPDATE_MODE;
-			} else if (!memcmp(tmp, "flash_set_protect",
-					   sizeof("flash_set_protect"))) {
-				FF_LOGD("flash_set_protect");
+			} else if (!strncmp(
+					   tmp, FT_ENTER_SET_FLASH_WP_CMD_STR,
+					   strlen(FT_ENTER_SET_FLASH_WP_CMD_STR))) {
+				FF_LOGD("cmd:%s",
+					FT_ENTER_SET_FLASH_WP_CMD_STR);
 				info.action = FT_ACTION_WP_SET;
 				info.action_para = atoi(argv[1]);
 			} else {
 				FF_LOGE("para err");
-				return -1;
+				return FT_PARA_ERR;
 			}
 		}
 
@@ -265,51 +269,41 @@ int main(int argc, char **argv)
 		strncpy(tmp, argv[1], sizeof(tmp) - 1);
 		tmp[PATH_MAX - 1] = '\0';
 
-		if (!memcmp(tmp, "back_to_second_boot",
-			    sizeof("back_to_second_boot"))) {
-			FF_LOGD("back to second boot");
+		if (!strncmp(tmp, FT_ENTER_BOOT_CMD_STR,
+			     strlen(FT_ENTER_BOOT_CMD_STR))) {
+			FF_LOGD("cmd:%s", FT_ENTER_BOOT_CMD_STR);
 			info.next_mode = BOOT_MODE;
 
 			ft_switch_to_boot();
 			mbedtls_usb_free();
-			return 0;
+			return FT_SUCCESS;
 		}
 
-		if (!memcmp(tmp, "back_to_bootloader",
-			    sizeof("back_to_bootloader"))) {
-			FF_LOGD("back to  bootloader");
-			info.next_mode = BOOT_MODE;
-
-			ft_switch_to_boot();
-			mbedtls_usb_free();
-			return 0;
-		}
-
-		if (!memcmp(tmp, "back_to_rom_boot",
-			    sizeof("back_to_rom_boot"))) {
-			FF_LOGD("back to rom boot");
+		if (!strncmp(tmp, FT_ENTER_ROM_CMD_STR,
+			     strlen(FT_ENTER_ROM_CMD_STR))) {
+			FF_LOGD("cmd:%s", FT_ENTER_ROM_CMD_STR);
 			info.next_mode = ROM_MODE;
 			mbedtls_usb_free();
 			update_fw(&info);
-			return 0;
+			return FT_SUCCESS;
 		}
 
-		if (!memcmp(tmp, "enter_usb_suspend",
-			    sizeof("enter_usb_suspend"))) {
+		if (!strncmp(tmp, FT_ENTER_ENTER_USB_SUSPEND_CMD_STR,
+			     strlen(FT_ENTER_ENTER_USB_SUSPEND_CMD_STR))) {
 			mbedtls_usb_free();
 			focal_device_disable();
-			return 0;
+			return FT_SUCCESS;
 		}
 
-		if (!memcmp(tmp, "enter_usb_resume",
-			    sizeof("enter_usb_resume"))) {
+		if (!strncmp(tmp, FT_ENTER_ENTER_USB_RESUME_CMD_STR,
+			     strlen(FT_ENTER_ENTER_USB_RESUME_CMD_STR))) {
 			mbedtls_usb_free();
-			return 0;
+			return FT_SUCCESS;
 		}
 
-		if (!memcmp(tmp, "flash_get_protect",
-			    sizeof("flash_get_protect"))) {
-			FF_LOGD("flash_get_protect");
+		if (!strncmp(tmp, FT_ENTER_GET_FLASH_WP_CMD_STR,
+			     strlen(FT_ENTER_GET_FLASH_WP_CMD_STR))) {
+			FF_LOGD("cmd:%s", FT_ENTER_GET_FLASH_WP_CMD_STR);
 			info.action = FT_ACTION_WP_GET;
 		}
 
@@ -318,15 +312,18 @@ int main(int argc, char **argv)
 		}
 	}
 
-	if (!memcmp(tmp, "get_ec_version", sizeof("get_ec_version"))) {
+	if (!memcmp(tmp, FT_ENTER_GET_EC_VERSION_CMD_STR,
+		    strlen(FT_ENTER_GET_EC_VERSION_CMD_STR))) {
+		mbedtls_usb_free();
 		// already show fw version before.
-		return 0;
+		return FT_SUCCESS;
 	}
 
 	if (info.action == FT_ACTION_NORMAL) {
 		if (access(info.ec_bin, F_OK)) {
 			FF_LOGE("can't find %s", info.ec_bin);
-			return -1;
+			mbedtls_usb_free();
+			return FT_NO_SUCH_FILE;
 		}
 	}
 
@@ -352,5 +349,5 @@ int main(int argc, char **argv)
 	mbedtls_usb_free();
 	update_fw(&info);
 
-	return 0;
+	return FT_SUCCESS;
 }

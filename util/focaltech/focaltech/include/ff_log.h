@@ -43,7 +43,6 @@ typedef enum {
 
 /* Log level can be runtime configurable. */
 
-
 #ifdef __cplusplus
 extern "C" {
 #endif

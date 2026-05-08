@@ -110,11 +110,11 @@ static int usb_write(unsigned char *cmd, int cmd_len, unsigned char *data,
 	return ret;
 }
 
-static int Erase_Page(int length, int addr)
+static int ft_erase_page(int length, int addr)
 {
 	unsigned char transfer_cmd[FT_CMD_LENGTH] = { 0 };
 	int count = 0, ret_value;
-	FF_LOGD("Erase_Page len=0x%x,addr=0x%x", length, addr);
+	FF_LOGD("ft_erase_page len=0x%x,addr=0x%x", length, addr);
 
 	build_ft_cmd(transfer_cmd, FT_CMD_ACTION, FT_SUBCMD_ERASE_PAGE,
 		     FT_PARA_UNSET);
@@ -130,11 +130,11 @@ static int Erase_Page(int length, int addr)
 	return ret_value;
 }
 
-static int Get_boot_version(char *version)
+static int ft_get_boot_version(char *version)
 {
 	unsigned char transfer_cmd[FT_CMD_LENGTH] = { 0 };
 	unsigned char databuffer[FT_BOOT_VERSION_MAX] = { 0 };
-	int ret_value = 0;
+	int ret_value = FT_SUCCESS;
 	int data_len = sizeof(databuffer);
 
 	build_ft_cmd(transfer_cmd, FT_CMD_READ_INFO, FT_SUBCMD_READ_DATA,
@@ -181,7 +181,7 @@ static ft_flash_protect_area_t ft_get_flash_protect(void)
 
 static int ft_set_flash_protect(ft_flash_protect_area_t wp_area)
 {
-	int ret = 0;
+	int ret = FT_SUCCESS;
 	unsigned char flash_wp_cmd[CMD_LENGTH] = { 0 };
 
 	FF_LOGD("set flash write protect area=%d", wp_area);
@@ -189,7 +189,7 @@ static int ft_set_flash_protect(ft_flash_protect_area_t wp_area)
 	if (wp_area <= FLASH_WP_AREA_UNKNOWN ||
 	    wp_area >= FLASH_WP_AREA_OUT_RANGE) {
 		FF_LOGE("Invalid wp_area");
-		return -1;
+		return FT_PARA_ERR;
 	}
 
 	uint8_t databuffer[512] = { 0 };
@@ -218,9 +218,9 @@ static int ft_set_flash_protect(ft_flash_protect_area_t wp_area)
 	return ret;
 }
 
-static int download_page(uint32_t downaddr, int per_len, unsigned char *p)
+static int ft_download_page(uint32_t downaddr, int per_len, unsigned char *p)
 {
-	int ret_value = 0;
+	int ret_value = FT_SUCCESS;
 	int tmpaddr = FT_WRITE_SRAM_ADDR;
 	unsigned char write_bin_cmd[FT_CMD_LENGTH] = { 0 };
 	unsigned char code_bin_cmd[FT_CMD_LENGTH] = { 0 };
@@ -255,13 +255,13 @@ exit:
 	return ret_value;
 }
 
-static int downloadbin(char *name, int addr)
+static int ft_download_bin(char *name, int addr)
 {
 	FILE *file = NULL;
 	unsigned int file_len;
 	unsigned char *buffer = NULL;
 	unsigned char *p = NULL;
-	int ret_value = 0, cnt;
+	int ret_value = FT_SUCCESS, cnt;
 
 	int downaddr = addr;
 
@@ -272,32 +272,39 @@ static int downloadbin(char *name, int addr)
 	file = fopen(name, "rb");
 	if (!file) {
 		fprintf(stderr, "can not open the %s file!", name);
-		ret_value = -1;
+		ret_value = FT_NO_SUCH_FILE;
 		goto exit;
 	}
 
 	file_len = calc_file_len(file);
+	if (file_len > FT_EC_BIN_SIZE_MAX || file_len <= 0) {
+		FF_LOGE("ec bin file size error");
+		ret_value = FT_NO_SUCH_FILE;
+		goto exit;
+	}
+
 	total_frame = file_len / FOCAL_CONFIG_SIZE;
 	if (file_len % FOCAL_CONFIG_SIZE)
 		total_frame++;
 
 	if (addr != FOCAL_BOOT_CFG_ADDR) {
-		ret_value = Erase_Page(FOCAL_CONFIG_SIZE, FOCAL_ROM_CFG_ADDR);
+		ret_value =
+			ft_erase_page(FOCAL_CONFIG_SIZE, FOCAL_ROM_CFG_ADDR);
 		if (ret_value) {
-			FF_LOGE("Erase_Page error0!");
+			FF_LOGE("ft_erase_page error0!");
 			goto exit;
 		}
 	}
 
-	ret_value = Erase_Page(file_len, addr);
+	ret_value = ft_erase_page(file_len, addr);
 	if (ret_value) {
-		FF_LOGE("Erase_Page error!");
+		FF_LOGE("ft_erase_page error!");
 		goto exit;
 	}
 
-	len = total_frame * FOCAL_CONFIG_SIZE; // file_len;
+	len = total_frame * FOCAL_CONFIG_SIZE;
 
-	buffer = (unsigned char *)malloc(len + 16); // malloc(len+16);
+	buffer = (unsigned char *)malloc(len + 16);
 
 	if (!buffer) {
 		FF_LOGE("Memory error!");
@@ -309,7 +316,7 @@ static int downloadbin(char *name, int addr)
 	cnt = fread(buffer, 1, file_len, file);
 	if (cnt != file_len) {
 		FF_LOGE("read bin failed");
-		ret_value = -1;
+		ret_value = FT_NO_SUCH_FILE;
 		goto exit;
 	}
 
@@ -323,7 +330,7 @@ static int downloadbin(char *name, int addr)
 	}
 
 	while (len >= per_len) {
-		ret_value = download_page(downaddr, per_len, p);
+		ret_value = ft_download_page(downaddr, per_len, p);
 
 		len -= per_len;
 		p += per_len;
@@ -341,7 +348,7 @@ static int downloadbin(char *name, int addr)
 			len = (len + 3) / 4 * 4;
 		}
 
-		ret_value = download_page(downaddr, len, p);
+		ret_value = ft_download_page(downaddr, len, p);
 		if (ret_value) {
 			FF_LOGE("code bin error!");
 			goto exit;
@@ -351,7 +358,7 @@ static int downloadbin(char *name, int addr)
 	if (addr == FOCAL_BOOT_CFG_ADDR || addr == FOCAL_ROM_CFG_ADDR) {
 		FF_LOGI("write cfg page start");
 
-		ret_value = download_page(addr, FOCAL_CONFIG_SIZE, buffer);
+		ret_value = ft_download_page(addr, FOCAL_CONFIG_SIZE, buffer);
 		if (ret_value) {
 			FF_LOGE("code bin error!");
 			goto exit;
@@ -370,12 +377,12 @@ exit:
 	return ret_value;
 }
 
-static int VerifyData(char *name, int addr)
+static int ft_verify_data(char *name, int addr)
 {
 	FILE *file = NULL;
 	int file_len, cnt;
 	unsigned char *buffer = NULL;
-	int ret_value = 0;
+	int ret_value = FT_SUCCESS;
 	int downaddr = addr;
 	unsigned char veriry_bin_cmd[FT_CMD_LENGTH] = { 0 };
 
@@ -389,11 +396,16 @@ static int VerifyData(char *name, int addr)
 	file = fopen(name, "rb");
 	if (!file) {
 		FF_LOGE("can not open the %s file!", name);
-		ret_value = -1;
+		ret_value = FT_NO_SUCH_FILE;
 		goto exit;
 	}
 
 	file_len = calc_file_len(file);
+	if (file_len > FT_EC_BIN_SIZE_MAX || file_len <= 0) {
+		FF_LOGE("ec bin file size error");
+		ret_value = FT_NO_SUCH_FILE;
+		goto exit;
+	}
 
 	buffer = (unsigned char *)malloc(file_len + 16);
 
@@ -405,7 +417,7 @@ static int VerifyData(char *name, int addr)
 	cnt = fread(buffer, 1, file_len, file);
 	if (cnt != file_len) {
 		FF_LOGE("read failed");
-		ret_value = -1;
+		ret_value = FT_NO_SUCH_FILE;
 		goto exit;
 	}
 
@@ -429,7 +441,7 @@ static int VerifyData(char *name, int addr)
 		FF_LOGD("rHash=%x,%x,%x,%x", read_hash[0], read_hash[1],
 			read_hash[2], read_hash[3]);
 
-		ret_value = -1;
+		ret_value = FT_RESULT_FAIL;
 		goto exit;
 	}
 
@@ -443,9 +455,9 @@ exit:
 	return ret_value;
 }
 
-static int Disboot(unsigned int downaddr)
+static int ft_disboot(unsigned int downaddr)
 {
-	int ret_value = 0;
+	int ret_value = FT_SUCCESS;
 	int tmpaddr = FT_WRITE_SRAM_ADDR;
 	int readaddr = FT_READ_SRAM_ADDR;
 	unsigned char readdata[1024] = { 0 };
@@ -532,7 +544,7 @@ static int Disboot(unsigned int downaddr)
 		FF_LOGE("disboot error!");
 		FF_LOGD("readdata=%x,%x,%x,%x", readdata[0], readdata[1],
 			readdata[2], readdata[3]);
-		ret_value = -1;
+		ret_value = FT_RESULT_FAIL;
 
 		goto exit;
 	} else {
@@ -556,19 +568,19 @@ static int is_ec_bin_has_config_page(char *ec_bin, uint32_t *start_addr)
 	FILE *fp = fopen(ec_bin, "rb");
 	if (!fp) {
 		FF_LOGE("can't open %s", ec_bin);
-		return 0;
+		return FT_SUCCESS;
 	}
 
 	memset(buff, 0, FOCAL_CONFIG_SIZE);
 	cnt = fread(buff, 1, FOCAL_CONFIG_SIZE, fp);
 	if (cnt != FOCAL_CONFIG_SIZE) {
 		FF_LOGE("read config failed");
-		ret = 0;
+		ret = FT_SUCCESS;
 		goto exit;
 	}
 
 	if (config->code_valid_control_word != FOCAL_CODE_VALID_MAGIC) {
-		ret = 0;
+		ret = FT_SUCCESS;
 	} else {
 		*start_addr = config->code_start_address;
 	}
@@ -590,9 +602,9 @@ exit:
 
 static int ft_back_to_rom_boot(void)
 {
-	int ret = 0;
-	Erase_Page(FOCAL_CONFIG_SIZE, FOCAL_ROM_CFG_ADDR);
-	ret = Disboot(FOCAL_ROM_CFG_ADDR);
+	int ret = FT_SUCCESS;
+	ft_erase_page(FOCAL_CONFIG_SIZE, FOCAL_ROM_CFG_ADDR);
+	ret = ft_disboot(FOCAL_ROM_CFG_ADDR);
 	return ret;
 }
 
@@ -619,7 +631,7 @@ void update_fw(ft_device_info_t *info)
 		}
 
 		// step 2: get version
-		ret = Get_boot_version(boot_version);
+		ret = ft_get_boot_version(boot_version);
 		if (ret) {
 			FF_LOGE("Get_boot_version error!");
 			goto END;
@@ -648,12 +660,12 @@ void update_fw(ft_device_info_t *info)
 	if (info->action == FT_ACTION_WP_GET) {
 		if (info->current_mode != BOOT_MODE) {
 			FF_LOGE("should get flash wp in boot mode");
-			exit(-1);
+			exit(FT_RESULT_FAIL);
 		}
 
 		ret = ft_get_flash_protect();
 		if (!ret) {
-			exit(-1);
+			exit(FT_RESULT_FAIL);
 		}
 		return;
 	}
@@ -661,13 +673,13 @@ void update_fw(ft_device_info_t *info)
 	if (info->action == FT_ACTION_WP_SET) {
 		if (info->current_mode != BOOT_MODE) {
 			FF_LOGE("should set flash wp in boot mode");
-			exit(-1);
+			exit(FT_RESULT_FAIL);
 		}
 
 		ret = ft_set_flash_protect(
 			(ft_flash_protect_area_t)info->action_para);
 		if (ret) {
-			exit(-1);
+			exit(FT_RESULT_FAIL);
 		}
 		return;
 	}
@@ -703,14 +715,14 @@ void update_fw(ft_device_info_t *info)
 	}
 
 	// step 3: download bin
-	ret = downloadbin(ec_bin, downaddr);
+	ret = ft_download_bin(ec_bin, downaddr);
 	if (ret) {
 		FF_LOGE("downloadbin error!");
 		goto END;
 	}
 
 	// step 4: verification
-	ret = VerifyData(ec_bin, downaddr);
+	ret = ft_verify_data(ec_bin, downaddr);
 	if (ret) {
 		FF_LOGE("VerifyData error!");
 		goto END;
@@ -719,7 +731,7 @@ void update_fw(ft_device_info_t *info)
 	FF_LOGI("Down success!");
 
 	// step 5: disboot
-	ret = Disboot(downaddr);
+	ret = ft_disboot(downaddr);
 	if (ret) {
 		FF_LOGE("Disboot error!");
 		goto END;
@@ -730,11 +742,11 @@ void update_fw(ft_device_info_t *info)
 
 END:
 	if (downaddr == FOCAL_BOOT_CFG_ADDR || downaddr == FOCAL_ROM_CFG_ADDR) {
-		Erase_Page(FOCAL_CONFIG_SIZE, downaddr);
+		ft_erase_page(FOCAL_CONFIG_SIZE, downaddr);
 		FF_LOGI("stay in boot mode");
 	}
 
 	FF_LOGE("Down failed!");
-	exit(-1);
+	exit(FT_RESULT_FAIL);
 	return;
 }

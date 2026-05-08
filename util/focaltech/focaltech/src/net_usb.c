@@ -64,13 +64,13 @@ int LIBUSB_CALL usb_remove_event_callback(libusb_context *ctx,
 
 	if (LIBUSB_HOTPLUG_EVENT_DEVICE_LEFT == event) {
 		if (ret) {
-			*ret = 0x55aa;
+			*ret = FT_USB_DEVICE_REMOVE_MAGIC;
 		}
 		FF_LOGW("usb device removed: %04x:%04x", desc.idVendor,
 			desc.idProduct);
 	}
 
-	return 0;
+	return FT_SUCCESS;
 }
 
 int LIBUSB_CALL usb_event_callback(libusb_context *ctx, libusb_device *dev,
@@ -108,20 +108,18 @@ int LIBUSB_CALL usb_event_callback(libusb_context *ctx, libusb_device *dev,
 			    1) { // find out if kernel driver is attached
 				FF_LOGD("kernel driver active");
 				if (libusb_detach_kernel_driver(usb_ctx->handle,
-								0) ==
-				    0) // detach
-				       // it
+								0) == 0)
 					FF_LOGD("kernel driver detach");
 			}
 			int r = libusb_claim_interface(usb_ctx->handle,
 						       0); // claim interface 0
 							   // (the first) of
 							   // device (mine had
-							   // jsut 1)
+							   // just 1)
 			if (r < 0) {
 				FF_LOGE("libusb_claim_interface failed: %s",
 					libusb_error_name(r));
-				return -1;
+				return FT_NO_SUCH_DEV;
 			}
 			g_no_device_flag = 1;
 			FF_LOGD("usb device open success %p", usb_ctx->handle);
@@ -131,7 +129,7 @@ int LIBUSB_CALL usb_event_callback(libusb_context *ctx, libusb_device *dev,
 			desc.idProduct);
 
 		if (ret) {
-			*ret = 0x55aa;
+			*ret = FT_USB_DEVICE_REMOVE_MAGIC;
 		}
 
 		if (usb_ctx->handle) {
@@ -143,29 +141,20 @@ int LIBUSB_CALL usb_event_callback(libusb_context *ctx, libusb_device *dev,
 		}
 	}
 
-	return 0;
+	return FT_SUCCESS;
 }
 
 int mbedtls_usb_init(const uint32_t pid, const uint32_t vid)
 {
-	int ret = 0;
-	libusb_hotplug_callback_handle hp[2];
+	int ret = FT_SUCCESS;
 	usb_ctx->devs = NULL;
 	usb_ctx->handle = NULL;
 
-	ret = libusb_init(&usb_ctx->ctx);
-	if (ret < 0) {
-		FF_LOGE("failed to initialise libusb: %s",
-			libusb_error_name(ret));
-		return -1;
-	}
-
 	ret = libusb_has_capability(LIBUSB_CAP_HAS_HOTPLUG);
 	if (ret == 0) {
-		FF_LOGE("Hotplug capabilities are not supported on this platform: %s",
+		FF_LOGW("Hotplug capabilities are not supported on this platform: %s",
 			libusb_error_name(ret));
-		libusb_exit(usb_ctx->ctx);
-		return -1;
+		return FT_SUCCESS;
 	}
 
 	ret = libusb_hotplug_register_callback(
@@ -173,27 +162,27 @@ int mbedtls_usb_init(const uint32_t pid, const uint32_t vid)
 		LIBUSB_HOTPLUG_EVENT_DEVICE_ARRIVED |
 			LIBUSB_HOTPLUG_EVENT_DEVICE_LEFT,
 		0, vid, pid, LIBUSB_HOTPLUG_MATCH_ANY, usb_event_callback,
-		&callback_handle, &hp[0]);
+		&callback_handle, NULL);
 
 	if (LIBUSB_SUCCESS != ret) {
 		FF_LOGE("Error registering callback %s",
 			libusb_error_name(ret));
 		libusb_exit(usb_ctx->ctx);
-		return -1;
+		return FT_NO_SUCH_DEV;
 	}
-	return 0;
+	return FT_SUCCESS;
 }
 
 int mbedtls_usb_exist(uint16_t *pid, uint16_t *vid)
 {
 	libusb_device *dev = NULL;
-	int ret = -1, i = 0;
+	int ret = FT_NO_SUCH_DEV, i = 0;
 
 	ret = libusb_init(&usb_ctx->ctx);
 	if (ret < 0) {
 		FF_LOGE("failed to initialise libusb: %s",
 			libusb_error_name(ret));
-		return -1;
+		return FT_NO_SUCH_DEV;
 	}
 
 	ret = libusb_get_device_list(usb_ctx->ctx, &usb_ctx->devs);
@@ -224,7 +213,7 @@ int mbedtls_usb_exist(uint16_t *pid, uint16_t *vid)
 					continue;
 				}
 			}
-			ret = 0;
+			ret = FT_SUCCESS;
 			*vid = desc.idVendor;
 			*pid = desc.idProduct;
 			FF_LOGI("find device pid %x:vid %x", desc.idProduct,
@@ -234,21 +223,26 @@ int mbedtls_usb_exist(uint16_t *pid, uint16_t *vid)
 	}
 
 error:
-	FF_LOGD("free device list");
-	if (usb_ctx && usb_ctx->devs) {
-		libusb_free_device_list(usb_ctx->devs, 1);
-		usb_ctx->devs = NULL;
-	}
+	if (ret) {
+		FF_LOGD("free device list");
+		if (usb_ctx && usb_ctx->devs) {
+			libusb_free_device_list(usb_ctx->devs, 1);
+			usb_ctx->devs = NULL;
+		}
 
-	FF_LOGD("close the device");
-	if (usb_ctx->handle) {
-		libusb_close(usb_ctx->handle);
-		usb_ctx->handle = NULL;
-	}
+		FF_LOGD("close the device");
+		if (usb_ctx->handle) {
+			libusb_close(usb_ctx->handle);
+			usb_ctx->handle = NULL;
+		}
 
-	if (usb_ctx->ctx) {
-		libusb_exit(usb_ctx->ctx);
-		usb_ctx->ctx = NULL;
+		if (usb_ctx->ctx) {
+			libusb_exit(usb_ctx->ctx);
+			usb_ctx->ctx = NULL;
+		}
+
+	} else {
+		ret = mbedtls_usb_init(*pid, *vid);
 	}
 
 	return ret;
@@ -364,7 +358,7 @@ int mbedtls_usb_connect(const uint32_t pid, const uint32_t vid)
 		FF_LOGD("claim the device interface successfully.");
 	}
 
-	return 0;
+	return FT_SUCCESS;
 error1:
 	libusb_release_interface(usb_ctx->handle, 0);
 error2:
@@ -374,12 +368,12 @@ error3:
 	FF_LOGD("close the device.");
 	libusb_close(usb_ctx->handle);
 
-	return -1;
+	return FT_RESULT_FAIL;
 }
 
 int mbedtls_usb_reconnect(const uint32_t pid, const uint32_t vid)
 {
-	int ret = 0;
+	int ret = FT_SUCCESS;
 	while (g_no_device_flag == 0) {
 		ret = libusb_handle_events(NULL);
 		if (ret < 0) {
@@ -394,7 +388,7 @@ int mbedtls_usb_reconnect(const uint32_t pid, const uint32_t vid)
 
 int mbedtls_usb_send(const uint8_t *buf, uint32_t len)
 {
-	int ret = 0;
+	int ret = FT_SUCCESS;
 	int actual_len = 0;
 
 	uint8_t edp2out = usb_ctx->endpoint_out;
@@ -415,7 +409,7 @@ int mbedtls_usb_send(const uint8_t *buf, uint32_t len)
 
 int mbedtls_usb_recv(uint8_t *buf, uint32_t len)
 {
-	int ret = 0;
+	int ret = FT_SUCCESS;
 	int actual_len = 0;
 	uint8_t edp2in = usb_ctx->endpoint_in;
 	libusb_device_handle *handle = usb_ctx->handle;
@@ -431,7 +425,7 @@ int mbedtls_usb_recv(uint8_t *buf, uint32_t len)
 
 int mbedtls_usb_recv_timeout(uint8_t *buf, uint32_t len, uint32_t timeout)
 {
-	int ret = 0;
+	int ret = FT_SUCCESS;
 	int actual_len = 0;
 
 	uint8_t edp2in = usb_ctx->endpoint_in;
@@ -453,7 +447,7 @@ int mbedtls_usb_recv_timeout(uint8_t *buf, uint32_t len, uint32_t timeout)
 int mbedtls_usb_recv_timeout_with_ep(uint8_t *buf, uint32_t len,
 				     uint32_t timeout, uint8_t epin)
 {
-	int ret = 0;
+	int ret = FT_SUCCESS;
 	int actual_len = 0;
 
 	FF_LOGD("ep in=%x", epin);

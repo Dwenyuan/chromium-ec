@@ -5,6 +5,7 @@
 
 #define _POSIX_C_SOURCE 200809L
 
+#include "ff_common.h"
 #include "ff_log.h"
 #include "ff_util.h"
 
@@ -77,7 +78,7 @@ void ff_util_hexdump(uint8_t mak, const char *info, const uint8_t *buf,
 
 static void ft_get_time_local(char *time_buff)
 {
-	char buff[32];
+	char buff[64];
 	struct timeval tv;
 	struct tm timeinfo;
 
@@ -86,7 +87,9 @@ static void ft_get_time_local(char *time_buff)
 	localtime_r(&tv.tv_sec, &timeinfo);
 
 	strftime(buff, sizeof(buff), "%m-%d %H:%M:%S", &timeinfo);
-	sprintf(time_buff, "%s.%03ld", buff, tv.tv_usec / 1000);
+	snprintf(time_buff, sizeof(buff), "%s.%03ld", buff, tv.tv_usec / 1000);
+
+	buff[sizeof(buff) - 1] = 0;
 }
 
 int log_printf(log_level_t level, const char *tag, const char *fmt, ...)
@@ -120,5 +123,5 @@ int log_printf(log_level_t level, const char *tag, const char *fmt, ...)
 	}
 
 #endif
-	return 0;
+	return FT_SUCCESS;
 }

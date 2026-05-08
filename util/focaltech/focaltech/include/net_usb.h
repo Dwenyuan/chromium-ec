@@ -23,7 +23,6 @@ typedef struct {
 	uint8_t endpoint_out;
 } usb_context_t;
 
-
 #define MBEDTLS_ERR_NET_SOCKET_FAILED -0x0042 /**< Failed to open a socket. */
 #define MBEDTLS_ERR_NET_CONNECT_FAILED \
 	-0x0044 /**< The connection to the given server / port failed. */
@@ -37,8 +36,9 @@ typedef struct {
 	-0x004C /**< Reading information from the socket failed. */
 #define MBEDTLS_ERR_NET_SEND_FAILED \
 	-0x004E /**< Sending information through the socket failed. */
-#define MBEDTLS_ERR_NET_CONN_RESET -0x0050 /**< Connection was reset by peer. \
-					    */
+#define MBEDTLS_ERR_NET_CONN_RESET                 \
+	-0x0050 /**< Connection was reset by peer. \
+		 */
 #define MBEDTLS_ERR_NET_UNKNOWN_HOST \
 	-0x0052 /**< Failed to get an IP address for the given hostname. */
 #define MBEDTLS_ERR_NET_BUFFER_TOO_SMALL \
@@ -49,7 +49,7 @@ typedef struct {
 	-0x0047 /**< Polling the net context failed. */
 #define MBEDTLS_ERR_NET_BAD_INPUT_DATA -0x0049 /**< Input invalid. */
 
-
+#define FT_USB_DEVICE_REMOVE_MAGIC 0x55aa
 
 int mbedtls_usb_init(const uint32_t pid, const uint32_t vid);
 

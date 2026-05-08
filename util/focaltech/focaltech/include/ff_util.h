@@ -23,8 +23,6 @@ extern "C" {
 void ff_util_hexdump(uint8_t mak, const char *info, const uint8_t *buf,
 		     uint32_t len);
 
-
-
 #ifdef __cplusplus
 }
 #endif
