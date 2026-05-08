@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98879a7c_3f89f1d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1441652
+      },
+      "writtenOn": "2026-05-08T19:19:35Z",
+      "side": 1,
+      "message": "LGTM, but I don\u0027t know how to check if addresses are correct.",
+      "revId": "2f59739325bd0306821233d2d4ecce619a2cf8dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
