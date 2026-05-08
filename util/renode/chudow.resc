@@ -14,7 +14,7 @@ $bin?=$ORIGIN/chudow/ec.bin
 $elf_ro?=$ORIGIN/chudow/ec.RO.elf
 $elf_rw?=$ORIGIN/chudow/ec.RW.elf
 
-showAnalyzer usart2
+showAnalyzer usart3
 
 set mock_rom_func
 """
