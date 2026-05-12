@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "259d0f2a_e7e00203",
+        "filename": "zephyr/drivers/usbc/pdc_rts54xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2026-05-12T19:10:03Z",
+      "side": 1,
+      "message": "RTK changed the command name from SET_CONFIG to SET_MAX_PDP and republished the smbus interface spec. In versions V3.3.30 and later the command is called SET_MAX_PDP so I\u0027m leaving this as is. Let me know if you have any concerns.\n\nSee b/489303123#comment24",
+      "parentUuid": "cbd82e66_a74a0a08",
+      "range": {
+        "startLine": 200,
+        "startChar": 32,
+        "endLine": 200,
+        "endChar": 43
+      },
+      "revId": "ea81a80ea928b94a45b11bdac8fb6e086375173c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82eb008a_a0f8e0d2",
@@ -71,6 +95,24 @@
       "writtenOn": "2026-05-12T17:51:52Z",
       "side": 1,
       "message": "Nit - pd_get_usb_pd_3a_ports returns an int.  Explicitly check to make this a boolean expression\n\n\n```suggestion\n\t\tif (pd_get_usb_pd_3a_ports() !\u003d 0)\n```",
+      "revId": "ea81a80ea928b94a45b11bdac8fb6e086375173c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60561a45_b2e8d34a",
+        "filename": "zephyr/subsys/pd_controller/pdc_power_mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3402,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2026-05-12T19:10:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82eb008a_a0f8e0d2",
       "revId": "ea81a80ea928b94a45b11bdac8fb6e086375173c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
