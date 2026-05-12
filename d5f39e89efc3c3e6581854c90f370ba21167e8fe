@@ -129,6 +129,30 @@
       },
       "revId": "d5f39e89efc3c3e6581854c90f370ba21167e8fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bc5d1b9_1075cb1b",
+        "filename": "zephyr/program/fpmcu/helipilot/gpio.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 3387694
+      },
+      "writtenOn": "2026-05-12T03:02:39Z",
+      "side": 1,
+      "message": "I can check out to ec-legacy, but when I use repo upload, it will upload lots of patches.\nI have tried to use git push and got failed upload result too.",
+      "parentUuid": "51de8926_d4a15d87",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 50
+      },
+      "revId": "d5f39e89efc3c3e6581854c90f370ba21167e8fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
