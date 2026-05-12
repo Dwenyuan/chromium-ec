@@ -39,7 +39,8 @@ __override uint32_t board_override_feature_flags0(uint32_t flags0)
 /*
  * Map keyboard connector pins to EC GPIO pins for factory test.
  * Pins mapped to {-1, -1} are skipped.
- * The connector has 30 pins total, and there is no pin 0.
+ * The connector has 40 pins total, and there is no pin 0.
+ * TODO: need to check the pins defined
  */
 const int keyboard_factory_scan_pins[][2] = {
 	{ -1, -1 },	  { GPIO_KSOH, 4 }, { GPIO_KSOH, 0 }, { GPIO_KSOH, 1 },
