@@ -33,6 +33,46 @@
       "message": "Sorry, I\u0027ve looked at it carefully, and there are other issues.",
       "revId": "ea81a80ea928b94a45b11bdac8fb6e086375173c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbd82e66_a74a0a08",
+        "filename": "zephyr/drivers/usbc/pdc_rts54xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2026-05-12T17:51:52Z",
+      "side": 1,
+      "message": "The Realtek spec documents this command as SET_CONFIG, better to use Realtek\u0027s name.",
+      "range": {
+        "startLine": 200,
+        "startChar": 32,
+        "endLine": 200,
+        "endChar": 43
+      },
+      "revId": "ea81a80ea928b94a45b11bdac8fb6e086375173c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82eb008a_a0f8e0d2",
+        "filename": "zephyr/subsys/pd_controller/pdc_power_mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3402,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2026-05-12T17:51:52Z",
+      "side": 1,
+      "message": "Nit - pd_get_usb_pd_3a_ports returns an int.  Explicitly check to make this a boolean expression\n\n\n```suggestion\n\t\tif (pd_get_usb_pd_3a_ports() !\u003d 0)\n```",
+      "revId": "ea81a80ea928b94a45b11bdac8fb6e086375173c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
