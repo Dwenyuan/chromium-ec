@@ -160,6 +160,23 @@
       "parentUuid": "6d1a2bb3_6c33af7d",
       "revId": "ff59fd827b7cd5505e0e0f791a8ef5feb6ec5156",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1abbc64_b61d88cf",
+        "filename": "zephyr/program/fpmcu/ft9001/prj.conf",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-05-12T11:57:06Z",
+      "side": 1,
+      "message": "Please add a comment it is a maximum time window with this clock configuration.",
+      "revId": "ff59fd827b7cd5505e0e0f791a8ef5feb6ec5156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
