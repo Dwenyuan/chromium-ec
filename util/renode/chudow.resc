@@ -9,6 +9,7 @@ mach create $name
 $repl?=@platforms/cpus/focaltech_ft9001.repl
 machine LoadPlatformDescription $repl
 machine LoadPlatformDescriptionFromString "romfuncs: Memory.MappedMemory @ sysbus 0x04006000 { size: 0x2000 }"
+machine LoadPlatformDescriptionFromString "otp0: Memory.MappedMemory @ sysbus 0x08200000 { size: 0x800 }"
 
 $bin?=$ORIGIN/chudow/ec.bin
 $elf_ro?=$ORIGIN/chudow/ec.RO.elf
@@ -37,6 +38,7 @@ macro reset
 
     cpu0 FpuEnabled true
     sysbus LoadBinary $bin 0x10080000
+    sysbus LoadBinary chudow_otp_initial_state.bin 0x08200000
     sysbus LoadSymbolsFrom $elf_ro
     sysbus LoadSymbolsFrom $elf_rw
     cpu0 VectorTableOffset 0x10081000  # Vector table of RO image
