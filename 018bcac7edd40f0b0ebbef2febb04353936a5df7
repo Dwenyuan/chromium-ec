@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e88196d1_f974a603",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2026-05-13T13:09:57Z",
+      "side": 1,
+      "message": "just realized now, this commit is missing the CMakeFile and Kconfig needed to add this file to the build, looks like they ended up on the next commit up the stack but they should be here",
+      "revId": "018bcac7edd40f0b0ebbef2febb04353936a5df7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
