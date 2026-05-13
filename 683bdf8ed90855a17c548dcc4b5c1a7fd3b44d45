@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccb35e28_bcf1d67c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-05-13T16:26:00Z",
+      "side": 1,
+      "message": "In the latest CQ failure, the board mtlrvpp_m1723 is running out of flash space in the RW build. You should be able to reproduce this failure locally. I\u0027m guessing your CL added 10s of bytes to the code size, and it was already close enough that this pushed it over the edge.\n\nYou can look through https://chromium.googlesource.com/chromiumos/platform/ec/+/HEAD/docs/reducing_ec_image_size.md for tips on saving space for that board. I would do that as a CL before this one to unblock this one.",
+      "revId": "683bdf8ed90855a17c548dcc4b5c1a7fd3b44d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
