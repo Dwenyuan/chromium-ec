@@ -16,6 +16,24 @@
       "message": "indentation is off though",
       "revId": "dc640b26d4430a7b1fdd90160a460c82e6efd621",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8a3ca6c_3b860102",
+        "filename": "zephyr/app/ec/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-05-13T11:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f35cb35e_330f3e20",
+      "revId": "dc640b26d4430a7b1fdd90160a460c82e6efd621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
