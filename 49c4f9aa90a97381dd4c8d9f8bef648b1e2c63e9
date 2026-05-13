@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a98496e_a2d6aa5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-05-13T17:15:11Z",
+      "side": 1,
+      "message": "Although we just talked about this, I can\u0027t remember exactly what the goal is here or how it\u0027s going wrong from your POV. That being said, I did highlight one part of this that seems weird to me.",
+      "revId": "49c4f9aa90a97381dd4c8d9f8bef648b1e2c63e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d64eaa7e_b7b22076",
+        "filename": "zephyr/subsys/ucsi/ppm_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-05-13T17:15:11Z",
+      "side": 1,
+      "message": "IIUC, the logic here is that the OPM will give this command for each port, in some order. Each time the command returns, it could be the last one. So recompute the maximum number of alt modes each time a command comes back. When they\u0027ve all come back, the max will be the max across all ports.\n\nThis strikes me as odd in two ways.\n1. You\u0027re recomputing this value potentially multiple times before the value is correct.\n2. The value is stored in the attributes of a particular port, but it\u0027s only meaningful across ports. Furthermore, I think the effect of this will be that only the port that returns last will have the correct value. The others will be the max over N - M ports, depending on the order they came in.",
+      "revId": "49c4f9aa90a97381dd4c8d9f8bef648b1e2c63e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
