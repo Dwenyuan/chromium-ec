@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f765a95_d55e5315",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2026-05-13T00:19:58Z",
+      "side": 1,
+      "message": "This CL isn\u0027t hitting code coverage for a couple reasons\n\n1. 63% incremental coverage in the TI PDC driver. This is because branches to handle failed register accesses are not covered. This is a known issue.\n2. 0% incremental coverage in TI PDC emulator. The PDC policy tests are not run with the TI PDC driver, so tests added for max PDP to these testcase do not cover the additions to the TI PDC emulator.\n\nThis is blocking compliance certification for one of our devices so I am submitting with only 72% incremental coverage and will followup with a change to run our policy tests against the TI PDC emulator to improve coverage of the TI PDC driver.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "ed6c6cd5fe93edd68fb7f43b7d27ae140513cc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
