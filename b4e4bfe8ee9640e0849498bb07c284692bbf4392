@@ -22,6 +22,30 @@
       },
       "revId": "b4e4bfe8ee9640e0849498bb07c284692bbf4392",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b51ae91f_5b436b02",
+        "filename": "zephyr/dts/bindings/power/intel,ap-pwrseq.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-05-14T23:12:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d31c5af4_6dabf74a",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 13
+      },
+      "revId": "b4e4bfe8ee9640e0849498bb07c284692bbf4392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
