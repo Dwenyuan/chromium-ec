@@ -34,6 +34,24 @@
       "parentUuid": "ecea7073_df26ce4e",
       "revId": "90c1c0642897faa31db56c1fc99c801d59f2d58c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f6b05ca_4b058315",
+        "filename": "test/run_device_tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-05-15T08:51:23Z",
+      "side": 1,
+      "message": "I see your point, but will this test be executed it it\u0027s not listed here?",
+      "parentUuid": "2ab5d4fa_ce6cd26c",
+      "revId": "90c1c0642897faa31db56c1fc99c801d59f2d58c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
