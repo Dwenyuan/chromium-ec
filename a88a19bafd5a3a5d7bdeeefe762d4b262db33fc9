@@ -16,6 +16,24 @@
       "message": "I think the new test you wrote should obviate this one. You can probably get rid of this without loss of coverage.",
       "revId": "a88a19bafd5a3a5d7bdeeefe762d4b262db33fc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f4548bb_ff20484f",
+        "filename": "zephyr/test/drivers/default/src/integration/usbc/usb_pd_ctrl_msg.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 3923218
+      },
+      "writtenOn": "2026-05-15T20:41:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9415c82b_f4cf05ea",
+      "revId": "a88a19bafd5a3a5d7bdeeefe762d4b262db33fc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
