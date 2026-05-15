@@ -16,6 +16,24 @@
       "message": "Doesn\u0027t it duplicate this property?",
       "revId": "90c1c0642897faa31db56c1fc99c801d59f2d58c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ab5d4fa_ce6cd26c",
+        "filename": "test/run_device_tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1441652
+      },
+      "writtenOn": "2026-05-15T08:12:38Z",
+      "side": 1,
+      "message": "Partially.\n\nI didn\u0027t want to create a separate test entry for chudow in this script. Instead, I wanted to follow Zephyr approach using `platoform_allow`. Do you think it would be better to create tests here?",
+      "parentUuid": "ecea7073_df26ce4e",
+      "revId": "90c1c0642897faa31db56c1fc99c801d59f2d58c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
