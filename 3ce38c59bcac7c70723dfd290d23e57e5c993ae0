@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e8bd17e_117d43aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-05-18T17:02:47Z",
+      "side": 1,
+      "message": "@bleung@google.com to check whether this breaks FAFT.",
+      "revId": "3ce38c59bcac7c70723dfd290d23e57e5c993ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
