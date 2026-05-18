@@ -16,6 +16,23 @@
       "message": "Hi reviewers:\n\nThis is a WA for b/514121432 where we need to drop the SECURITY and CONFIG registers of SPI flash since we cannot really probe them now. (Need additional opcode, I created a separated bug b/514254290 for future works.) \n\nPlease let me know if there is any background needed for reviewing this, thanks!",
       "revId": "34532553fa37fb9b5ba2862b34f8d99d95e3866a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b8f0c96_965b1747",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000039
+      },
+      "writtenOn": "2026-05-18T17:45:40Z",
+      "side": 1,
+      "message": "Matt, can you please take a look, you probably have more insight into this.",
+      "revId": "34532553fa37fb9b5ba2862b34f8d99d95e3866a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
