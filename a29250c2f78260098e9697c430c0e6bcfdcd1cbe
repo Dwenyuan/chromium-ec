@@ -22,6 +22,29 @@
       },
       "revId": "a29250c2f78260098e9697c430c0e6bcfdcd1cbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "654c1c10_c316b988",
+        "filename": "zephyr/subsys/ucsi/ppm_driver.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2026-05-18T22:05:35Z",
+      "side": 1,
+      "message": "Nit - this should be done in a separate CL for cleaner git history.  Makes it easier to revert the moonstone change if required.",
+      "range": {
+        "startLine": 360,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 44
+      },
+      "revId": "a29250c2f78260098e9697c430c0e6bcfdcd1cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
