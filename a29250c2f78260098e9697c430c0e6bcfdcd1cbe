@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1e8061b_d7f741c7",
+        "filename": "zephyr/subsys/ucsi/ppm_driver.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2026-05-18T22:04:46Z",
+      "side": 1,
+      "message": "nit: This would be better in a separate patch. This portion of the CL is not related to moonstone.",
+      "range": {
+        "startLine": 360,
+        "startChar": 9,
+        "endLine": 360,
+        "endChar": 21
+      },
+      "revId": "a29250c2f78260098e9697c430c0e6bcfdcd1cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
