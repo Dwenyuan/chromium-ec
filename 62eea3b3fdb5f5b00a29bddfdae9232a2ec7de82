@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1fbccd1_a2629aba",
+        "filename": "zephyr/drivers/usbc/pdc_tps6699x.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1734,
+      "author": {
+        "id": 1523797
+      },
+      "writtenOn": "2026-05-19T21:03:24Z",
+      "side": 1,
+      "message": "This can be a static build time check, either in the DT bindings or in this driver\u0027s instantiation, to catch if `usb-comm-capable-as-device` is used with the TI driver",
+      "range": {
+        "startLine": 1729,
+        "startChar": 1,
+        "endLine": 1734,
+        "endChar": 2
+      },
+      "revId": "62eea3b3fdb5f5b00a29bddfdae9232a2ec7de82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b607c22c_46391fbe",
+        "filename": "zephyr/subsys/pd_controller/pdc_console.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1523797
+      },
+      "writtenOn": "2026-05-19T21:03:24Z",
+      "side": 1,
+      "message": "NIT - `/* C style comments */`",
+      "range": {
+        "startLine": 241,
+        "startChar": 1,
+        "endLine": 241,
+        "endChar": 48
+      },
+      "revId": "62eea3b3fdb5f5b00a29bddfdae9232a2ec7de82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
