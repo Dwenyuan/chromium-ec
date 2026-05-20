@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0759ff60_6ac9050c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000039
+      },
+      "writtenOn": "2026-05-20T16:52:05Z",
+      "side": 1,
+      "message": "both variants work fine, but I guess this change makes sense for consistency sake",
+      "revId": "d69e038bda925ba2a30415542f0c1963e260f150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
