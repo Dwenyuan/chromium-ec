@@ -69,6 +69,64 @@ int i2c_get_port_from_remote_port(int remote_port)
 	return remote_port;
 }
 
+int chip_i2c_xfer(const int port, const uint16_t addr_flags, const uint8_t *out,
+		  int out_size, uint8_t *in, int in_size, int flags)
+{
+	struct i2c_msg msg[2];
+	int num_msgs = 0;
+
+	/* Be careful to respect the flags passed in */
+	if (out_size) {
+		unsigned int wflags = I2C_MSG_WRITE;
+
+		msg[num_msgs].buf = (uint8_t *)out;
+		msg[num_msgs].len = out_size;
+
+		/* If this is the last write, add a stop */
+		if (!in_size && (flags & I2C_XFER_STOP))
+			wflags |= I2C_MSG_STOP;
+		msg[num_msgs].flags = wflags;
+		num_msgs++;
+	}
+	if (in_size) {
+		unsigned int rflags = I2C_MSG_READ;
+
+		msg[num_msgs].buf = (uint8_t *)in;
+		msg[num_msgs].len = in_size;
+		rflags = I2C_MSG_READ;
+
+		/* If a stop is requested, add it */
+		if (flags & I2C_XFER_STOP)
+			rflags |= I2C_MSG_STOP;
+
+		/*
+		 * If this read follows a write (above) then we need a
+		 * restart
+		 */
+		if (num_msgs || flags & I2C_XFER_RESTART)
+			rflags |= I2C_MSG_RESTART;
+		msg[num_msgs].flags = rflags;
+		num_msgs++;
+	}
+
+	/* Big endian flag is used in wrappers for this call */
+	if (addr_flags & ~(I2C_ADDR_MASK | I2C_FLAG_BIG_ENDIAN))
+		ccprintf("Ignoring flags from i2c addr_flags: %04x",
+			 addr_flags);
+
+	int ret = i2c_transfer(i2c_get_device_for_port(port), msg, num_msgs,
+			       I2C_STRIP_FLAGS(addr_flags));
+
+	switch (ret) {
+	case 0:
+		return EC_SUCCESS;
+	case -EIO:
+		return EC_ERROR_INVAL;
+	default:
+		return EC_ERROR_UNKNOWN;
+	}
+}
+
 #ifdef CONFIG_PLATFORM_EC_CONSOLE_CMD_I2C_PORTMAP
 static int command_i2c_portmap(int argc, const char **argv)
 {
