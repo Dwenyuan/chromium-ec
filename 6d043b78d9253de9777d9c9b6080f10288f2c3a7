@@ -34,6 +34,24 @@
       "parentUuid": "96adcadf_ef8ad74d",
       "revId": "6d043b78d9253de9777d9c9b6080f10288f2c3a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db4b3226_fe5d1787",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-05-21T19:59:44Z",
+      "side": 1,
+      "message": "Unfortunately, this is one of the most flash-constrained targets, so we\u0027ve probably already pulled a lot of the levers to shrink it.\n\nReally the only advice I have is to go through the [checklist](https://chromium.googlesource.com/chromiumos/platform/ec/+/HEAD/docs/reducing_ec_image_size.md). If there\u0027s anything in there we haven\u0027t already done, do that. If there\u0027s nothing left, we can brainstorm more extreme solutions.",
+      "parentUuid": "defd8f2a_0a194067",
+      "revId": "6d043b78d9253de9777d9c9b6080f10288f2c3a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
