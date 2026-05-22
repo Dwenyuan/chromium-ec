@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78bda5fe_36a5c570",
+        "filename": "common/fpsensor/fpsensor.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2026-05-22T12:33:50Z",
+      "side": 1,
+      "message": "Can we technically enter AP suspend during the enrollment (or auth session)? I think that there is nothing what prevents this from happening. In such case, we will end up with higher power usage in S3 - are there more drawbacks/consequences?",
+      "revId": "dc8a5673eaef58f800e9dc1b56c43b1c6579af88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
