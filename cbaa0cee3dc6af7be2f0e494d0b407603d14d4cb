@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adca8f31_c79ac512",
+        "filename": "zephyr/program/skywalker/padme/src/usbc_runtime.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1350966
+      },
+      "writtenOn": "2026-05-22T18:02:23Z",
+      "side": 1,
+      "message": "`return 0;` ends the function. Remove the `break;` statement.",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 8
+      },
+      "revId": "cbaa0cee3dc6af7be2f0e494d0b407603d14d4cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
