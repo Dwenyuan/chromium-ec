@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "142fcf9f_63c577ac",
+        "filename": "zephyr/program/skywalker/padme/src/usbc_runtime.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1350966
+      },
+      "writtenOn": "2026-05-22T18:03:44Z",
+      "side": 1,
+      "message": "No logs is made here so we can remove this line.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 47
+      },
+      "revId": "cbaa0cee3dc6af7be2f0e494d0b407603d14d4cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "adca8f31_c79ac512",
         "filename": "zephyr/program/skywalker/padme/src/usbc_runtime.c",
         "patchSetId": 7
