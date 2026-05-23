@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d2628820_14df40ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-05-23T02:42:02Z",
+      "side": 1,
+      "message": "[Gerrit AI Review] ✅ **LGTM with minor suggestions** — See inline comments for optional improvements. [[trajectory](go/traj/d75ea3f7-a6a5-4b12-a93f-9494b5dbb653)]\n\n### Review Summary\n\n- **Functionality**: The patch correctly implements PM locking for critical fingerprint operations (enrollment, image capture, and maintenance). This ensures the FPMCU stays awake to minimize response times and avoid state inconsistencies during these operations.\n- **Style \u0026 Consistency**: The use of `_pm` wrappers is a clean approach that maintains consistency with existing patterns. The addition of compatibility stubs for non-Zephyr builds is well-handled.\n- **Security**: No security issues were introduced.\n- **Logic**: The re-entrancy protection in `fp_enrollment_begin_pm` is robust, preventing unbalanced PM lock counts if multiple begin requests are sent.\n\n**Minor Suggestion**: Consider if the matching operation itself (`fp_process_match`) should also be explicitly wrapped in a PM lock to further guarantee minimal response time once a finger is detected.",
+      "revId": "dc8a5673eaef58f800e9dc1b56c43b1c6579af88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6412e39_7d083e2c",
+        "filename": "common/fpsensor/fpsensor.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-05-23T02:42:02Z",
+      "side": 1,
+      "message": "[Gerrit AI Review] The logic for handling re-entrant enrollment starts is robust. Using `enroll_pm_lock_held` ensures that we correctly manage the global PM lock state even if the host sends multiple begin requests.",
+      "revId": "dc8a5673eaef58f800e9dc1b56c43b1c6579af88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78bda5fe_36a5c570",
         "filename": "common/fpsensor/fpsensor.cc",
         "patchSetId": 10
@@ -50,6 +84,46 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "a13f7f56_44e2a31c",
+      "revId": "dc8a5673eaef58f800e9dc1b56c43b1c6579af88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d58bfd5_e5dfec62",
+        "filename": "common/fpsensor/fpsensor.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-05-23T02:42:02Z",
+      "side": 1,
+      "message": "[Gerrit AI Review] Consider whether `fp_process_match()` should also be explicitly protected by a PM lock. While the CPU is likely active during matching, explicitly locking PM for the duration of the algorithm would guarantee the \"reduced response time\" goal by preventing any low-power state transitions until the result is ready. Given matching is very brief (ms), the impact on power should be negligible.",
+      "revId": "dc8a5673eaef58f800e9dc1b56c43b1c6579af88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41ed7a6b_72d596c7",
+        "filename": "common/fpsensor/fpsensor.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-05-23T02:42:02Z",
+      "side": 1,
+      "message": "When writing state machines or event loops, it is best practice to keep the abstraction level consistent.\n\n* **Readability and Separation of Concerns:** By creating wrappers for image acquisition and enrollment, you established a clean pattern. The event loop manages *what* the sensor should do, and the wrappers handle *how* the power management accommodates it. Inlining the power management locks for `fp_maintenance()` breaks this pattern.\n* **Lock Scope:** It is best practice to hold sleep locks for the absolute minimum time required. The lock should only wrap the hardware operation, not the subsequent state cleanup (like clearing the `FP_MODE_SENSOR_MAINTENANCE` flag).\n* **Maintainability:** Having all locked sensor operations in dedicated wrapper functions means you only have to look at one distinct block of helper functions if the power management API changes in the future.\n\n---\n\n## The Fix\n\n**1. Create the wrapper function**\n\nAdd a new wrapper alongside your existing helper functions:\n\n```cpp\nstatic void fp_maintenance_pm(void)\n{\n\tpm_policy_state_all_lock_get();\n\tfp_maintenance();\n\tpm_policy_state_all_lock_put();\n}\n\n```\n\n**2. Update the event loop**\n\nReplace the inline locks in the `fp_task` loop with the new wrapper. This ensures the state update happens safely outside the lock:\n\n```cpp\n\t\t\t} else if (mode \u0026 FP_MODE_RESET_SENSOR) {\n\t\t\t\tfp_reset_and_clear_context();\n\t\t\t\tglobal_context.sensor_mode \u0026\u003d\n\t\t\t\t\t~FP_MODE_RESET_SENSOR;\n\t\t\t} else if (mode \u0026 FP_MODE_SENSOR_MAINTENANCE) {\n\t\t\t\tfp_maintenance_pm();\n\t\t\t\tglobal_context.sensor_mode \u0026\u003d\n\t\t\t\t\t~FP_MODE_SENSOR_MAINTENANCE;\n\t\t\t} else if (mode \u0026 FP_MODE_ENCRYPT_TEMPLATE) {\n\n```",
+      "range": {
+        "startLine": 407,
+        "startChar": 3,
+        "endLine": 411,
+        "endChar": 35
+      },
       "revId": "dc8a5673eaef58f800e9dc1b56c43b1c6579af88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
