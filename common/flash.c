@@ -1312,6 +1312,12 @@ static int command_flash_erase(int argc, const char **argv)
 	if (rv)
 		return rv;
 
+#ifdef CONFIG_ROLLBACK
+	if ((uint32_t)offset < CONFIG_ROLLBACK_OFF + CONFIG_ROLLBACK_SIZE &&
+	    (uint32_t)(offset + size) > CONFIG_ROLLBACK_OFF)
+		return EC_ERROR_ACCESS_DENIED;
+#endif
+
 	ccprintf("Erasing %d bytes at 0x%x...\n", size, offset);
 	return crec_flash_erase(offset, size);
 }
@@ -1332,6 +1338,13 @@ static int command_flash_write(int argc, const char **argv)
 	rv = parse_offset_size(argc, argv, 1, &offset, &size);
 	if (rv)
 		return rv;
+
+#ifdef CONFIG_ROLLBACK
+	if ((uint32_t)offset < CONFIG_ROLLBACK_OFF + CONFIG_ROLLBACK_SIZE &&
+	    (uint32_t)(offset + size) > CONFIG_ROLLBACK_OFF) {
+		return EC_ERROR_ACCESS_DENIED;
+	}
+#endif
 
 	if (size > shared_mem_size())
 		size = shared_mem_size();
@@ -1369,6 +1382,16 @@ static int command_flash_read(int argc, const char **argv)
 	rv = parse_offset_size(argc, argv, 1, &offset, &size);
 	if (rv)
 		return rv;
+
+#ifdef CONFIG_ROLLBACK
+	/* Prevent reading rollback regions via console commands to avoid
+	 * leaking the rollback secret.
+	 */
+	if ((uint32_t)offset < CONFIG_ROLLBACK_OFF + CONFIG_ROLLBACK_SIZE &&
+	    (uint32_t)(offset + size) > CONFIG_ROLLBACK_OFF) {
+		return EC_ERROR_ACCESS_DENIED;
+	}
+#endif
 
 	if (size > shared_mem_size())
 		size = shared_mem_size();
@@ -1566,6 +1589,15 @@ static enum ec_status flash_command_read(struct host_cmd_handler_args *args)
 	if (p->size > args->response_max)
 		return EC_RES_OVERFLOW;
 
+#ifdef CONFIG_ROLLBACK
+	/* Prevent reading rollback regions via host commands to avoid leaking
+	 * the rollback secret.
+	 */
+	if (offset < CONFIG_ROLLBACK_OFF + CONFIG_ROLLBACK_SIZE &&
+	    offset + p->size > CONFIG_ROLLBACK_OFF)
+		return EC_RES_ACCESS_DENIED;
+#endif
+
 	if (crec_flash_read(offset, p->size, args->response))
 		return EC_RES_ERROR;
 
@@ -1594,6 +1626,12 @@ static enum ec_status flash_command_write(struct host_cmd_handler_args *args)
 
 #ifdef CONFIG_INTERNAL_STORAGE
 	if (system_unsafe_to_overwrite(offset, p->size))
+		return EC_RES_ACCESS_DENIED;
+#endif
+
+#ifdef CONFIG_ROLLBACK
+	if (offset < CONFIG_ROLLBACK_OFF + CONFIG_ROLLBACK_SIZE &&
+	    offset + p->size > CONFIG_ROLLBACK_OFF)
 		return EC_RES_ACCESS_DENIED;
 #endif
 
@@ -1654,6 +1692,12 @@ static enum ec_status flash_command_erase(struct host_cmd_handler_args *args)
 
 #ifdef CONFIG_INTERNAL_STORAGE
 	if (system_unsafe_to_overwrite(offset, p->size))
+		return EC_RES_ACCESS_DENIED;
+#endif
+
+#ifdef CONFIG_ROLLBACK
+	if (offset < CONFIG_ROLLBACK_OFF + CONFIG_ROLLBACK_SIZE &&
+	    offset + p->size > CONFIG_ROLLBACK_OFF)
 		return EC_RES_ACCESS_DENIED;
 #endif
 
