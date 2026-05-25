@@ -696,6 +696,7 @@ enum vpd_cts_support {
  * <25:16> : Reserved
  * <15:0>  : USB Vendor ID
  */
+
 enum idh_ptype {
 	IDH_PTYPE_UNDEF,
 	IDH_PTYPE_HUB,
