@@ -20,6 +20,7 @@
 #include <zephyr/logging/log.h>
 #include <zephyr/smf.h>
 #include <zephyr/sys/atomic.h>
+
 #include <zephyr/sys/util.h>
 #include <zephyr/sys_clock.h>
 LOG_MODULE_REGISTER(pdc_rts54, CONFIG_USBC_LOG_LEVEL);
@@ -231,6 +232,8 @@ enum init_state_t {
 	INIT_PDC_GET_IC_STATUS,
 	/** Set the PDC Notifications */
 	INIT_PDC_SET_NOTIFICATION_ENABLE,
+	/** Get VDOs on the PDC */
+	INIT_PDC_GET_VDO,
 	/** Set VDOs on the PDC */
 	INIT_PDC_SET_VDO,
 	/** Reset the PDC */
@@ -429,6 +432,8 @@ struct pdc_data_t {
 	sys_slist_t ci_cb_list;
 	/** Information about the PDC */
 	struct pdc_info_t info;
+	/** ID Header VDO */
+	uint32_t idh;
 	/** Init done flag */
 	bool init_done;
 	/** Error recovery delay counter */
@@ -523,6 +528,9 @@ static int rts54_get_info(const struct device *dev, struct pdc_info_t *info,
 			  bool live);
 static int rts54_get_error_status(const struct device *dev,
 				  union error_status_t *es);
+static int rts54_get_vdo(const struct device *dev, union get_vdo_t vdo_req,
+			 uint8_t *vdo_req_list, uint32_t *vdo);
+static int rts54_get_vdo_idh(const struct device *dev);
 static int rts54_set_vdo_idh(const struct device *dev);
 
 /**
@@ -632,6 +640,7 @@ static void perform_pdc_init(struct pdc_data_t *data)
 {
 	data->init_retry_counter = 0;
 	data->error_status.raw_value = 0;
+	data->idh = 0;
 	/* Set initial local state of Init */
 	data->init_local_state = INIT_PDC_ENABLE;
 	set_state(data, ST_INIT);
@@ -845,6 +854,18 @@ static enum smf_state_result st_init_run(void *o)
 			set_state(data, ST_DISABLE);
 			return SMF_EVENT_HANDLED;
 		}
+		init_write_cmd_and_change_state(
+			data, cfg->usb_comm_capable_as_device ?
+				      INIT_PDC_GET_VDO :
+				      INIT_PDC_RESET);
+		return SMF_EVENT_HANDLED;
+	case INIT_PDC_GET_VDO:
+		rv = rts54_get_vdo_idh(data->dev);
+		if (rv) {
+			LOG_ERR("RTK%d:, Internal(INIT_PDC_GET_VDO)", cnum);
+			set_state(data, ST_DISABLE);
+			return SMF_EVENT_HANDLED;
+		}
 		init_write_cmd_and_change_state(data, INIT_PDC_SET_VDO);
 		return SMF_EVENT_HANDLED;
 	case INIT_PDC_SET_VDO:
@@ -885,6 +906,12 @@ static enum smf_state_result st_init_run(void *o)
 		} else if (!data->cci_event.command_completed) {
 			return SMF_EVENT_HANDLED;
 		}
+
+		// if (data->init_local_current_state == INIT_PDC_SET_VDO) {
+		// 	LOG_ERR("RTK%d: SET_VDO %s (err=%d)", cnum,
+		// 		data->cci_event.error ? "FAIL" : "OK",
+		// 		data->cci_event.error);
+		// }
 
 		if (data->cci_event.error) {
 			/* I2C read Error. No way to recover, so disable the PDC
@@ -1696,6 +1723,18 @@ static int rts54_post_command(const struct device *dev, enum cmd_t cmd,
 						NULL);
 }
 
+static void print_vdo(const struct device *dev, uint32_t vdo_val) {
+	char bin_str[33];
+	for (int i = 0; i < 32; i++) {
+		// Shift the bit down to the LSB and mask it
+		bin_str[i] = (vdo_val & (1U << (31 - i))) ? '1' : '0';
+	}
+	bin_str[32] = '\0';
+	printk("RTK%d: IDH Binary: %s\n",
+		((const struct pdc_config_t *)dev->config)->connector_number,
+		bin_str);
+}
+
 static int rts54_set_vdo(const struct device *dev, const vdo_config_t *config,
 			 const uint8_t *vdo_types, const uint32_t *vdos)
 {
@@ -1731,23 +1770,41 @@ static int rts54_set_vdo(const struct device *dev, const vdo_config_t *config,
 		payload[5 + (i * RTS54XX_VDO_TYPE_AND_VALUE_SIZE)] =
 			vdo_types[i];
 		payload[6 + (i * RTS54XX_VDO_TYPE_AND_VALUE_SIZE)] =
-			BYTE0(vdos[i]);
-		payload[7 + (i * RTS54XX_VDO_TYPE_AND_VALUE_SIZE)] =
-			BYTE1(vdos[i]);
-		payload[8 + (i * RTS54XX_VDO_TYPE_AND_VALUE_SIZE)] =
-			BYTE2(vdos[i]);
-		payload[9 + (i * RTS54XX_VDO_TYPE_AND_VALUE_SIZE)] =
 			BYTE3(vdos[i]);
+		payload[7 + (i * RTS54XX_VDO_TYPE_AND_VALUE_SIZE)] =
+			BYTE2(vdos[i]);
+		payload[8 + (i * RTS54XX_VDO_TYPE_AND_VALUE_SIZE)] =
+			BYTE1(vdos[i]);
+		payload[9 + (i * RTS54XX_VDO_TYPE_AND_VALUE_SIZE)] =
+			BYTE0(vdos[i]);
 	}
+
+	uint32_t vdo_val = payload[6+3]         | 
+	                  (payload[6+2] << 8)  | 
+	                  (payload[6+1] << 16) | 
+	                  (payload[6]   << 24);
+	printk("---second---");
+	print_vdo(dev, vdo_val);
 
 	total_size = RTS54XX_SET_VDO_MSG_SIZE(num_of_vdos);
 	return rts54_post_command(dev, CMD_SET_VDO, payload, total_size, NULL);
 }
 
+static int rts54_get_vdo_idh(const struct device *dev)
+{
+	struct pdc_data_t *data = dev->data;
+	union get_vdo_t vdo_req;
+	uint8_t vdo_req_list[] = { VDO_ID_HEADER };
+
+	vdo_req.num_vdos = 1;
+	vdo_req.vdo_origin = VDO_ORIGIN_PORT;
+
+	return rts54_get_vdo(dev, vdo_req, vdo_req_list, &data->idh);
+}
+
 static int rts54_set_vdo_idh(const struct device *dev)
 {
 	struct pdc_data_t *data = dev->data;
-	const struct pdc_config_t *cfg = dev->config;
 	uint32_t idh[1];
 	vdo_config_t config = { .raw = 0 };
 	uint8_t vdo_type[] = { VDO_INDEX_IDH };
@@ -1755,13 +1812,23 @@ static int rts54_set_vdo_idh(const struct device *dev)
 	/* ID Header VDO (Discovery Identity response)
 	 * Bit 31: USB Host capable
 	 * Bit 30: USB Device capable
-	 * We assume the port is Host capable.
+	* Surgically set bit 30: USB Device capable
 	 */
-	idh[0] = VDO_IDH(1, cfg->usb_comm_capable_as_device ? 1 : 0,
-			 IDH_PTYPE_UNDEF, 0, data->info.vid);
+	idh[0] = data->idh | BIT(30);
+
+	/* Set bits 27-29 to 010 (UFP: PDUSB Peripheral) */
+	idh[0] &= ~(7U << 27);
+	idh[0] |= (2U << 27);
+
+	/* Set bits 22:21 to 10b (Connector: Receptacle) */
+	idh[0] &= ~(3U << 21);
+	idh[0] |= (2U << 21);
 
 	config.fields.num_vdos = 1;
 	config.fields.origin = RTS54XX_PDC_ORIGIN;
+
+	printk("---first---");
+	print_vdo(dev, idh[0]);
 
 	return rts54_set_vdo(dev, &config, vdo_type, idh);
 }
@@ -2671,7 +2738,9 @@ static int rts54_get_vdo(const struct device *dev, union get_vdo_t vdo_req,
 {
 	struct pdc_data_t *data = dev->data;
 
-	if (get_state(data) != ST_IDLE) {
+	if (get_state(data) != ST_IDLE && !data->init_done) {
+		/* Allow GET_VDO during initialization */
+	} else if (get_state(data) != ST_IDLE) {
 		return -EBUSY;
 	}
 
