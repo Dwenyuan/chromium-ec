@@ -5,6 +5,7 @@
 
 /* I2C cross-platform code for Chrome EC */
 
+#include "battery_smart.h"
 #include "builtin/assert.h"
 #include "console.h"
 #include "crc8.h"
@@ -15,7 +16,6 @@
 #include "system.h"
 #include "task.h"
 #include "util.h"
-
 #ifdef CONFIG_ZEPHYR
 #include "i2c/i2c.h"
 
@@ -32,7 +32,7 @@
 #endif
 
 static mutex_t port_mutex[I2C_CONTROLLER_COUNT];
-
+static int fake_i2c_mode = 0;
 /* A bitmap of the controllers which are currently servicing a request. */
 static volatile uint32_t i2c_port_active_list;
 BUILD_ASSERT(ARRAY_SIZE(port_mutex) < 32);
@@ -368,17 +368,39 @@ int i2c_read16(const int port, const uint16_t addr_flags, int offset, int *data)
 	reg = offset & 0xff;
 	/* I2C read 16-bit word: transmit 8-bit offset, and read 16bits */
 	rv = platform_ec_i2c_read(port, addr_flags, reg, buf, sizeof(buf));
+	if (port == I2C_PORT_BATTERY) {
+		if (fake_i2c_mode == 1) {
+			return EC_ERROR_UNKNOWN;
+		}
+		if (fake_i2c_mode == 2 && offset != SB_TEMPERATURE) {
+			return EC_ERROR_UNKNOWN;
+		}
+		if (I2C_IS_BIG_ENDIAN(addr_flags))
+			*data = ((int)buf[0] << 8) | buf[1];
+		else
+			*data = ((int)buf[1] << 8) | buf[0];
+		return EC_SUCCESS;
+	} else {
+		if (rv)
+			return rv;
 
-	if (rv)
-		return rv;
+		if (I2C_IS_BIG_ENDIAN(addr_flags))
+			*data = ((int)buf[0] << 8) | buf[1];
+		else
+			*data = ((int)buf[1] << 8) | buf[0];
 
-	if (I2C_IS_BIG_ENDIAN(addr_flags))
-		*data = ((int)buf[0] << 8) | buf[1];
-	else
-		*data = ((int)buf[1] << 8) | buf[0];
-
-	return EC_SUCCESS;
+		return EC_SUCCESS;
+	}
 }
+
+static int cmd_fake_i2c_fail(int argc, const char **argv)
+{
+	fake_i2c_mode = strtoi(argv[1], NULL, 0);
+	CPRINTS("i2c_fail_mode=%d", strtoi(argv[1], NULL, 0));
+	return 0;
+}
+DECLARE_CONSOLE_COMMAND(i2c_fake_flags, cmd_fake_i2c_fail, NULL,
+			"0:reset 1:all fail 2:expect temp");
 
 int i2c_write16(const int port, const uint16_t addr_flags, int offset, int data)
 {

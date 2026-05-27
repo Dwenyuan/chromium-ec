@@ -22,7 +22,7 @@
 
 static int fake_state_of_charge = -1;
 static int fake_temperature = -1;
-
+int fake_batt_flags = -1;
 #ifdef CONFIG_SMBUS_PEC
 static void addr_flags_for_pec(uint16_t *addr_flags)
 {
@@ -602,6 +602,11 @@ void battery_get_params(struct batt_params *batt)
 		apply_fake_state_of_charge(&batt_new);
 
 	/* Update visible battery parameters */
+	if (fake_batt_flags >= 0) {
+		ccprintf("@@@override: 0x%x -> 0x%x\n", batt_new.flags,
+			 fake_batt_flags);
+		batt_new.flags = fake_batt_flags;
+	}
 	memcpy(batt, &batt_new, sizeof(*batt));
 }
 #endif /* !CONFIG_FUEL_GAUGE */

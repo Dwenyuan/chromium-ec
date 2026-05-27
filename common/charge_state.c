@@ -69,7 +69,7 @@
 static timestamp_t uvp_throttle_start_time;
 
 static uint8_t battery_level_shutdown;
-
+extern int fake_batt_flags;
 /*
  * State for charger_task(). Here so we can reset it on a HOOK_INIT, and
  * because stack space is more limited than .bss
@@ -590,6 +590,12 @@ __attribute__((weak)) uint8_t board_set_battery_level_shutdown(void)
 /* True if we know the charge is too low, or we know the voltage is too low. */
 static inline int battery_too_low(void)
 {
+	ccprintf("@@@curr.batt.flags=0x%x\n", curr.batt.flags);
+	ccprintf("@@@curr.batt.voltage=%dmV\n", batt_info->voltage_min);
+	ccprintf("@@@curr.batt.state_of_charge=%d\n",
+		 curr.batt.state_of_charge);
+	ccprintf("@@@battery_level_shutdown=%d\n", battery_level_shutdown);
+
 	return ((!(curr.batt.flags & BATT_FLAG_BAD_STATE_OF_CHARGE) &&
 		 curr.batt.state_of_charge < battery_level_shutdown) ||
 		(!(curr.batt.flags & BATT_FLAG_BAD_VOLTAGE) &&
@@ -626,7 +632,8 @@ static int is_battery_critical(void)
 		CPRINTS("Batt too cold: %dC", batt_temp_c);
 		return 1;
 	}
-
+	ccprintf("@@@curr.batt_is_charging=%d\n", curr.batt_is_charging);
+	ccprintf("@@@battery_too_low()=%d\n", battery_too_low());
 	if (battery_too_low() && !curr.batt_is_charging) {
 		CPRINTS("Low battery: %d%%, %dmV", curr.batt.state_of_charge,
 			curr.batt.voltage);
@@ -1252,6 +1259,8 @@ static void decide_charge_state(int *need_staticp, int *battery_criticalp)
 	 * probably do nothing for a bit, and if it doesn't get better then flag
 	 * it as an error.
 	 */
+	ccprintf("@@@curr.chg.flags_decide=0x%x\n", curr.chg.flags);
+	ccprintf("@@@curr.batt.flags_decide=0x%x\n", curr.batt.flags);
 	if (curr.chg.flags & CHG_FLAG_BAD_ANY)
 		charge_problem(PR_CHG_FLAGS, curr.chg.flags);
 	if (curr.batt.flags & BATT_FLAG_BAD_ANY)
@@ -1517,7 +1526,7 @@ void charger_task(void *u)
 		if (curr.ac)
 			ocpc_get_adcs(&curr.ocpc);
 #endif /* CONFIG_OCPC */
-
+		CPRINTS("@@@@curr.batt.flags=0x%x", curr.batt.flags);
 		if ((prev_bp != curr.batt.is_present) ||
 		    ((prev_bf ^ curr.batt.flags) & BATT_FLAG_RESPONSIVE)) {
 			CPRINTS("Battery presence changed: %d->%d 0x%x->0x%x",
@@ -2370,3 +2379,23 @@ DECLARE_CONSOLE_COMMAND(chgstate, command_chgstate,
 			"[idle|discharge" CHGSTATE_DEBUG_HELP "]"
 			"\n[sustain <lower> <upper>]",
 			"Get/set charge state machine status");
+
+static int cmd_fake_flags(int argc, const char **argv)
+{
+	fake_batt_flags = strtoi(argv[1], NULL, 0);
+	ccprintf("fake_flags=0x%x\n", curr.batt.flags);
+	return 0;
+}
+
+DECLARE_CONSOLE_COMMAND(fake_flags, cmd_fake_flags, NULL,
+			"set battery flags: low_battery_config <flags>");
+
+static int cmd_fake_flags_reset(int argc, const char **argv)
+{
+	fake_batt_flags = -1;
+	ccprintf("fake_batt_flags reset\n");
+	return 0;
+}
+
+DECLARE_CONSOLE_COMMAND(fake_flags_reset, cmd_fake_flags_reset, NULL,
+			"set battery flags: low_battery_config <flags>");
