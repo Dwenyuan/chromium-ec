@@ -51,6 +51,7 @@
 		&ksi7_default
 		&kso0_default
 		&kso1_default
+		&kso2_default
 		&kso3_default
 		&kso4_default
 		&kso5_default
@@ -69,6 +70,7 @@
 		&ksi0_sleep
 		&ksi1_sleep
 		&ksi2_sleep
+		&ksi3_sleep
 		&ksi4_sleep
 		&ksi5_sleep
 		&ksi6_sleep
@@ -93,7 +95,7 @@
 	pinctrl-names = "default", "sleep";
 	row-size = <8>;
 	col-size = <16>;
-	kso-ignore-mask = <04>;
+	/* kso-ignore-mask = <04>; */
 	debounce-down-ms = <15>;
 	debounce-up-ms = <15>;
 	actual-key-mask = <
@@ -115,11 +117,13 @@
 		0xff  /* C15 */
 	>;
 
+	/*
 	kso-gpio {
 		compatible = "cros-ec,col-gpio";
 		col-num = <2>;
 		col-gpios = <&gpioksol 2 GPIO_ACTIVE_LOW>;
 	};
+	*/
 
 	boot-keys {
 		compatible = "cros-ec,boot-keys";
