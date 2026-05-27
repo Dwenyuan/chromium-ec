@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a09494ad_33ed71ec",
+        "filename": "common/mock/battery_mock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000407
+      },
+      "writtenOn": "2026-05-27T20:43:00Z",
+      "side": 1,
+      "message": "Why the production feature depends on this debug feature?",
+      "range": {
+        "startLine": 233,
+        "startChar": 1,
+        "endLine": 233,
+        "endChar": 37
+      },
+      "revId": "e8437fbd0f309269581674ca1c819722df600812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
