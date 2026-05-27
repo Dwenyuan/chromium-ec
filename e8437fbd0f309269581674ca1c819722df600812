@@ -22,6 +22,30 @@
       },
       "revId": "e8437fbd0f309269581674ca1c819722df600812",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "289da4e9_c17aee74",
+        "filename": "common/mock/battery_mock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 3391351
+      },
+      "writtenOn": "2026-05-27T21:41:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a09494ad_33ed71ec",
+      "range": {
+        "startLine": 233,
+        "startChar": 1,
+        "endLine": 233,
+        "endChar": 37
+      },
+      "revId": "e8437fbd0f309269581674ca1c819722df600812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
