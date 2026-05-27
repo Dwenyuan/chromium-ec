@@ -46,6 +46,30 @@
       },
       "revId": "6565ecc9e3f2ccec6385e740ea494333f7192b02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16397f39_461c2f4e",
+        "filename": "driver/battery/smart.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1000407
+      },
+      "writtenOn": "2026-05-27T20:43:56Z",
+      "side": 1,
+      "message": "Looks like you don\u0027t need this CL and do that in crrev/c/7866505 instead.",
+      "parentUuid": "9f698ee7_781e701d",
+      "range": {
+        "startLine": 641,
+        "startChar": 0,
+        "endLine": 641,
+        "endChar": 25
+      },
+      "revId": "6565ecc9e3f2ccec6385e740ea494333f7192b02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
