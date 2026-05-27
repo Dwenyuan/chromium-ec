@@ -46,6 +46,7 @@ test-list-y=\
        ftrapv \
        global_initialization \
        libc_printf \
+       iostream \
        libcxx \
        malloc \
        mpu \
