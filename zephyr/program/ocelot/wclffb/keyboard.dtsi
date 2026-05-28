@@ -125,6 +125,7 @@
 	};
 	*/
 
+	/*
 	boot-keys {
 		compatible = "cros-ec,boot-keys";
 		down-arrow-rc = <KBD_RC(6, 11)>;
@@ -140,6 +141,7 @@
 		h-rc = <KBD_RC(1, 6)>;
 		r-rc = <KBD_RC(7, 9)>;
 	};
+	*/
 
 	scancode-set2 {
 		compatible = "cros-ec,scancode-set2";
