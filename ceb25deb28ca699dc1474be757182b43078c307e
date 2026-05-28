@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4897dac0_f0a2a2aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-05-28T17:00:29Z",
+      "side": 1,
+      "message": "Is this logic copied from one of the board-specific implementations? I don\u0027t totally understand all of this, and maybe I\u0027m missing some context.",
+      "revId": "ceb25deb28ca699dc1474be757182b43078c307e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27e3049b_345fa993",
+        "filename": "common/usbc/svdm_rsp_dfp_only.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-05-28T17:00:29Z",
+      "side": 1,
+      "message": "This should be `enum idh_ptype`.",
+      "revId": "ceb25deb28ca699dc1474be757182b43078c307e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c523f436_5222e1c4",
+        "filename": "common/usbc/svdm_rsp_dfp_only.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-05-28T17:00:29Z",
+      "side": 1,
+      "message": "Nit: Now that you\u0027re using named arguments, the comments aren\u0027t really necessary. Since they make the line breaks weird now, I\u0027d just get rid of them.",
+      "revId": "ceb25deb28ca699dc1474be757182b43078c307e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4bb5732_951a6091",
+        "filename": "common/usbc/svdm_rsp_dfp_only.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-05-28T17:00:29Z",
+      "side": 1,
+      "message": "This is kind of orthogonal to this change, so maybe do it as a follow-up CL. But these macros are hard to read and easy to mess up. `usb_pd_vdo.h` has union structs for each of these VDOs, and it would probably be good to convert these constructions to use those instead of the macros.",
+      "revId": "ceb25deb28ca699dc1474be757182b43078c307e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58056b9f_51a283dc",
+        "filename": "common/usbc/svdm_rsp_dfp_only.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-05-28T17:00:29Z",
+      "side": 1,
+      "message": "Is it necessarily true that TBT capability means USB 3.2 UFP capability?\n\nNote that we have implemented TBT UFP responses for testing purposes for some boards, and I\u0027d like to see that here. However,\n1. That is gated by a shell command, and\n2. That affects the modal operation field and the TBT mode VDO, not the UFP capability field.\n\nI might have expected to see that stuff in a \"TBT3 UFP support\" CL, as opposed to USB 3.2 UFP support stuf.",
+      "revId": "ceb25deb28ca699dc1474be757182b43078c307e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e898751f_803cac21",
+        "filename": "common/usbc/svdm_rsp_dfp_only.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-05-28T17:00:29Z",
+      "side": 1,
+      "message": "I don\u0027t get this. If you include `usb_pd_vdo.h`, this will always be defined. `usb4_drd` is already based on a config check. I don\u0027t think you need to check any configs here.",
+      "revId": "ceb25deb28ca699dc1474be757182b43078c307e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
