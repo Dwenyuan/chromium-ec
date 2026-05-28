@@ -16,6 +16,24 @@
       "message": "uldrenite is Trulo platform. Is this cherry-pick for `Vader` series?",
       "revId": "f8ca9bf6923ea6d2103a6e6120291c9141fa93c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd318c7d_c0ae8758",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395690
+      },
+      "writtenOn": "2026-05-28T06:22:01Z",
+      "side": 1,
+      "message": "Yes, this modification is applied to the common code, not just for trulo. This is mainly because checking `table_mode_l` during cutoff (where the 180 SKU is floating) caused the 180 SKU cutoff fail.\"",
+      "parentUuid": "45ea6dea_5ae7f5b9",
+      "revId": "f8ca9bf6923ea6d2103a6e6120291c9141fa93c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
