@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d19083a_753cc444",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 3594165
+      },
+      "writtenOn": "2026-05-28T06:38:35Z",
+      "side": 1,
+      "message": "Since retry_max is guaranteed to be greater than 0 in all branches, the loop will execute at least once",
+      "parentUuid": "47a33400_551bc893",
+      "revId": "9d95691216401ae03edf9419c026e0d2667a6ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2f5968e_66888b0e",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad103575_ebef9d32",
+        "filename": "zephyr/drivers/imvp/rtq3700fh.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 3594165
+      },
+      "writtenOn": "2026-05-28T06:38:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2f5968e_66888b0e",
+      "revId": "9d95691216401ae03edf9419c026e0d2667a6ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97816fda_507de5c1",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-05-27T10:07:32Z",
       "side": 1,
       "message": "this is used uncodntionally, switch to `required: true`?",
+      "revId": "9d95691216401ae03edf9419c026e0d2667a6ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82117afa_63ddb0d9",
+        "filename": "zephyr/dts/bindings/imvp/richtek,rtq3700fh.yaml",
+        "patchSetId": 26
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3594165
+      },
+      "writtenOn": "2026-05-28T06:38:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97816fda_507de5c1",
       "revId": "9d95691216401ae03edf9419c026e0d2667a6ef5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
