@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5300baa_e915d22c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-05-29T07:48:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2628820_14df40ea",
+      "revId": "dc8a5673eaef58f800e9dc1b56c43b1c6579af88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6412e39_7d083e2c",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-05-23T02:42:02Z",
       "side": 1,
       "message": "[Gerrit AI Review] The logic for handling re-entrant enrollment starts is robust. Using `enroll_pm_lock_held` ensures that we correctly manage the global PM lock state even if the host sends multiple begin requests.",
+      "revId": "dc8a5673eaef58f800e9dc1b56c43b1c6579af88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edaf3ecb_6b7d1097",
+        "filename": "common/fpsensor/fpsensor.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-05-29T07:48:13Z",
+      "side": 1,
+      "message": "No changes requested in this comment. `enroll_pm_lock_held` is used to make sure FPMCU doesn\u0027t crash due to unbalanced enroll start and to inform about it.",
+      "parentUuid": "c6412e39_7d083e2c",
       "revId": "dc8a5673eaef58f800e9dc1b56c43b1c6579af88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7d6b6bc_7829d831",
+        "filename": "common/fpsensor/fpsensor.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-05-29T07:48:13Z",
+      "side": 1,
+      "message": "It\u0027s not needed during match. The FP thread is always active or ready in while matching so system won\u0027t enter low power mode.",
+      "parentUuid": "7d58bfd5_e5dfec62",
+      "revId": "dc8a5673eaef58f800e9dc1b56c43b1c6579af88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41ed7a6b_72d596c7",
@@ -118,6 +172,30 @@
       "writtenOn": "2026-05-23T02:42:02Z",
       "side": 1,
       "message": "When writing state machines or event loops, it is best practice to keep the abstraction level consistent.\n\n* **Readability and Separation of Concerns:** By creating wrappers for image acquisition and enrollment, you established a clean pattern. The event loop manages *what* the sensor should do, and the wrappers handle *how* the power management accommodates it. Inlining the power management locks for `fp_maintenance()` breaks this pattern.\n* **Lock Scope:** It is best practice to hold sleep locks for the absolute minimum time required. The lock should only wrap the hardware operation, not the subsequent state cleanup (like clearing the `FP_MODE_SENSOR_MAINTENANCE` flag).\n* **Maintainability:** Having all locked sensor operations in dedicated wrapper functions means you only have to look at one distinct block of helper functions if the power management API changes in the future.\n\n---\n\n## The Fix\n\n**1. Create the wrapper function**\n\nAdd a new wrapper alongside your existing helper functions:\n\n```cpp\nstatic void fp_maintenance_pm(void)\n{\n\tpm_policy_state_all_lock_get();\n\tfp_maintenance();\n\tpm_policy_state_all_lock_put();\n}\n\n```\n\n**2. Update the event loop**\n\nReplace the inline locks in the `fp_task` loop with the new wrapper. This ensures the state update happens safely outside the lock:\n\n```cpp\n\t\t\t} else if (mode \u0026 FP_MODE_RESET_SENSOR) {\n\t\t\t\tfp_reset_and_clear_context();\n\t\t\t\tglobal_context.sensor_mode \u0026\u003d\n\t\t\t\t\t~FP_MODE_RESET_SENSOR;\n\t\t\t} else if (mode \u0026 FP_MODE_SENSOR_MAINTENANCE) {\n\t\t\t\tfp_maintenance_pm();\n\t\t\t\tglobal_context.sensor_mode \u0026\u003d\n\t\t\t\t\t~FP_MODE_SENSOR_MAINTENANCE;\n\t\t\t} else if (mode \u0026 FP_MODE_ENCRYPT_TEMPLATE) {\n\n```",
+      "range": {
+        "startLine": 407,
+        "startChar": 3,
+        "endLine": 411,
+        "endChar": 35
+      },
+      "revId": "dc8a5673eaef58f800e9dc1b56c43b1c6579af88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85be03b7_431766ad",
+        "filename": "common/fpsensor/fpsensor.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-05-29T07:48:13Z",
+      "side": 1,
+      "message": "Make sense, done.",
+      "parentUuid": "41ed7a6b_72d596c7",
       "range": {
         "startLine": 407,
         "startChar": 3,
