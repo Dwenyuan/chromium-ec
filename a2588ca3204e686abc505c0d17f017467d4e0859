@@ -69,6 +69,24 @@
       "parentUuid": "711a9319_53e6803e",
       "revId": "a2588ca3204e686abc505c0d17f017467d4e0859",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53f880c5_b0ef118a",
+        "filename": "power/qcom_exp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 3391351
+      },
+      "writtenOn": "2026-05-29T11:19:43Z",
+      "side": 1,
+      "message": "understood, updated",
+      "parentUuid": "aaa348b7_3ff8e94d",
+      "revId": "a2588ca3204e686abc505c0d17f017467d4e0859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
