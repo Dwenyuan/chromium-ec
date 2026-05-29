@@ -51,6 +51,24 @@
       "parentUuid": "b60e6318_9a80bd25",
       "revId": "a2588ca3204e686abc505c0d17f017467d4e0859",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaa348b7_3ff8e94d",
+        "filename": "power/qcom_exp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1552197
+      },
+      "writtenOn": "2026-05-29T09:12:26Z",
+      "side": 1,
+      "message": "This is to indicate that we are falling back to cold reboot instead of warm.",
+      "parentUuid": "711a9319_53e6803e",
+      "revId": "a2588ca3204e686abc505c0d17f017467d4e0859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
