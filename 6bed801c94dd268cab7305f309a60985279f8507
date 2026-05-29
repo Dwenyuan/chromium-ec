@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7bf7a12_2aa501ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532003
+      },
+      "writtenOn": "2026-05-29T11:39:29Z",
+      "side": 1,
+      "message": "possible to implement this logic using a Kconfig which may be useful for bluey to select ?\n\ni\u0027m not sure if QC able to fix this issue before FSI?\n\nthoughts ?",
+      "revId": "6bed801c94dd268cab7305f309a60985279f8507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
