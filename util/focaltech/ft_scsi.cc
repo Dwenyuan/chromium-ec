@@ -3,23 +3,26 @@
  * found in the LICENSE file.
  */
 
+#include "ft_scsi.h"
+
 #include <endian.h>
 
 #include <bit>
 
 #include "ft_log.h"
 #include "ft_util.h"
-#include "usb_context.h"
-// To prevent the formatter from rearranging the header include order.
-#include "ft_scsi.h"
+#include "usb_device.h"
 
 namespace {
 
 constexpr uint32_t kUsbMsCbwSignature = 0x43425355;
 constexpr uint32_t kUsbMsCswSignature = 0x53425355;
-constexpr uint8_t kBotDirectionIn = static_cast<uint8_t>(LIBUSB_ENDPOINT_IN);
-constexpr uint8_t kBotDirectionOut = static_cast<uint8_t>(LIBUSB_ENDPOINT_OUT);
+constexpr uint8_t kBotDirectionIn = 0x80;
+constexpr uint8_t kBotDirectionOut = 0x00;
 constexpr uint8_t kBotCommandPassed = 0x00;
+
+using namespace std::chrono_literals;
+constexpr auto kResetWaitTimeout = 200ms;
 
 struct BulkCbWrap {
   uint32_t signature;
@@ -68,7 +71,7 @@ std::expected<BulkCbWrap, FtError> SendCbw(
   auto send_res = device.Send(cbw_span, timeout_ms);
 
   if (!send_res || *send_res != sizeof(cbw)) {
-    LOGE("CBW transfer failed.");
+    FT_LOGE("CBW transfer failed.");
     return std::unexpected(FtError::kResultFail);
   }
   return cbw;
@@ -83,18 +86,18 @@ std::expected<void, FtError> ReceiveAndValidateCsw(
   auto recv_res = device.Recv(csw_span, timeout_ms);
 
   if (!recv_res || *recv_res != sizeof(csw)) {
-    LOGE("CSW transfer failed.");
+    FT_LOGE("CSW transfer failed.");
     return std::unexpected(FtError::kResultFail);
   }
 
   if (le32toh(csw.signature) != kUsbMsCswSignature ||
       le32toh(csw.tag) != le32toh(cbw.tag)) {
-    LOGE("CSW signature/tag mismatch.");
+    FT_LOGE("CSW signature/tag mismatch.");
     return std::unexpected(FtError::kResultFail);
   }
 
   if (csw.status != kBotCommandPassed) {
-    LOGW("Command failed with CSW status: {:02x}", csw.status);
+    FT_LOGW("Command failed with CSW status: {:02x}", csw.status);
     return std::unexpected(FtError::kResultFail);
   }
   return {};
@@ -125,7 +128,7 @@ std::expected<void, FtError> SendBulkDataOut(
   if (!cbw_res) return std::unexpected(cbw_res.error());
 
   if (dir == TransferDirection::kSendOnly) {
-    if (auto res = device.ResetComplete(kResetWaitTimeout); !res) {
+    if (auto res = device.WaitForReset(kResetWaitTimeout); !res) {
       return std::unexpected(FtError::kResultFail);
     }
     return {};
@@ -134,7 +137,7 @@ std::expected<void, FtError> SendBulkDataOut(
   if (!data_buffer.empty()) {
     auto send_res = device.Send(data_buffer, timeout_ms);
     if (!send_res || *send_res != static_cast<int>(data_buffer.size())) {
-      LOGE("Data OUT transfer failed.");
+      FT_LOGE("Data OUT transfer failed.");
       return std::unexpected(FtError::kResultFail);
     }
   }
@@ -152,7 +155,7 @@ std::expected<void, FtError> ReceiveBulkDataIn(
   if (!data_buffer.empty()) {
     auto recv_res = device.Recv(data_buffer, timeout_ms);
     if (!recv_res) {
-      LOGE("Data IN transfer failed.");
+      FT_LOGE("Data IN transfer failed.");
       return std::unexpected(recv_res.error());
     }
   }

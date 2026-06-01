@@ -18,13 +18,15 @@ enum class LogLevel {
   kError,
 };
 
+namespace ft_log {
 constexpr LogLevel kCurrentLogLevel = LogLevel::kDebug;
 constexpr const char* kLogTag = "focaltech";
+}  // namespace ft_log
 
 template <typename... Args>
 void FtLog(LogLevel level, const std::source_location& loc,
            std::format_string<Args...> fmt, Args&&... args) {
-  if (level < kCurrentLogLevel) {
+  if (level < ft_log::kCurrentLogLevel) {
     return;
   }
 
@@ -63,7 +65,7 @@ void FtLog(LogLevel level, const std::source_location& loc,
   }
 
   std::print("{}[{:%m-%d %H:%M:%S}] {} [{}][{}:{}] ", color, now, level_str,
-             kLogTag, file, loc.line());
+             ft_log::kLogTag, file, loc.line());
   std::println(fmt, std::forward<Args>(args)...);
 
   if (!color.empty()) {
@@ -72,15 +74,15 @@ void FtLog(LogLevel level, const std::source_location& loc,
 }
 
 // Convenience macros for standardizing call sites.
-#define LOGE(fmt, ...) \
+#define FT_LOGE(fmt, ...) \
   FtLog(LogLevel::kError, std::source_location::current(), fmt, ##__VA_ARGS__)
-#define LOGW(fmt, ...) \
+#define FT_LOGW(fmt, ...) \
   FtLog(LogLevel::kWarning, std::source_location::current(), fmt, ##__VA_ARGS__)
-#define LOGI(fmt, ...) \
+#define FT_LOGI(fmt, ...) \
   FtLog(LogLevel::kInfo, std::source_location::current(), fmt, ##__VA_ARGS__)
-#define LOGD(fmt, ...) \
+#define FT_LOGD(fmt, ...) \
   FtLog(LogLevel::kDebug, std::source_location::current(), fmt, ##__VA_ARGS__)
-#define LOGV(fmt, ...) \
+#define FT_LOGV(fmt, ...) \
   FtLog(LogLevel::kVerbose, std::source_location::current(), fmt, ##__VA_ARGS__)
 
 #endif  // UTIL_FOCALTECH_FT_LOG_H_

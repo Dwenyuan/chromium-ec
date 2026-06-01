@@ -3,8 +3,8 @@
  * found in the LICENSE file.
  */
 
-#ifndef FT_HELP_H_
-#define FT_HELP_H_
+#ifndef UTIL_FOCALTECH_FT_HELP_H_
+#define UTIL_FOCALTECH_FT_HELP_H_
 
 #include <string_view>
 
@@ -35,4 +35,4 @@ Options:
 )";
 }
 
-#endif
+#endif  // UTIL_FOCALTECH_FT_HELP_H_

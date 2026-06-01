@@ -15,8 +15,8 @@
 
 #include "ft_log.h"
 #include "ft_scsi.h"
-#include "ft_util.h"
-#include "usb_context.h"
+#include "updater.h"
+#include "usb_device.h"
 
 namespace {
 
@@ -50,30 +50,33 @@ constexpr uint32_t kCodeValidMagic = 0x3AEC3721;
 
 constexpr uint8_t kSoftPor = 0;
 
-struct FtConfigPage {
-  uint32_t code_valid_control_word;
-  uint8_t reserved[28];
-  uint32_t code_start_address;
-} __attribute__((packed));
+using namespace std::chrono_literals;
+// Before bootloader v1.8, erasing the flash takes about 4.4 seconds.
+constexpr auto kErasePageTimeout = 6000ms;
+constexpr auto kDownloadPageTimeout = 1000ms;
+constexpr auto kVerifyHashTimeout = 1000ms;
+constexpr auto kMcuResetTimeout = 3000ms;
+constexpr auto kGenericInfoTimeout = 200ms;
 
 std::expected<std::vector<uint8_t>, FtError> ReadFileToVector(
     std::string_view path) {
+  constexpr size_t kConfigPageSize = sizeof(FtConfigPage);
   std::ifstream file(std::string{path}, std::ios::binary | std::ios::ate);
   if (!file) {
-    LOGE("Cannot open file: {}", path);
+    FT_LOGE("Cannot open file: {}", path);
     return std::unexpected(FtError::kNoSuchFile);
   }
 
   auto size = file.tellg();
-  if (size <= 0 || size > kFtEcBinSizeMax) {
-    LOGE("Invalid file size: {}", static_cast<int64_t>(size));
+  if (size < kConfigPageSize || size > kFtEcBinSizeMax) {
+    FT_LOGE("Invalid file size: {}", static_cast<int64_t>(size));
     return std::unexpected(FtError::kParameterError);
   }
 
   std::vector<uint8_t> buffer(size);
   file.seekg(0, std::ios::beg);
   if (!file.read(reinterpret_cast<char*>(buffer.data()), size)) {
-    LOGE("Failed to read file payload.");
+    FT_LOGE("Failed to read file payload.");
     return std::unexpected(FtError::kResultFail);
   }
 
@@ -125,7 +128,7 @@ static std::expected<void, FtError> FtDownloadPage(
                            data.subspan(0, per_len), TransferDirection::kOut,
                            kDownloadPageTimeout, per_len);
   if (!res) {
-    LOGE("Write bin error");
+    FT_LOGE("Write bin error");
     return res;
   }
 
@@ -133,7 +136,7 @@ static std::expected<void, FtError> FtDownloadPage(
   res = SendActionOut(device, kFtSubcmdCodeBin, downaddr, {},
                       TransferDirection::kOut, kDownloadPageTimeout, per_len,
                       kFtWriteSramAddr);
-  if (!res) LOGE("Code bin error");
+  if (!res) FT_LOGE("Code bin error");
   return res;
 }
 
@@ -166,7 +169,7 @@ static std::expected<void, FtError> FtDownloadBin(const UsbDevice& device,
   size_t frame = 0;
 
   if (target_addr == kFocalBootCfgAddr || target_addr == kFocalRomCfgAddr) {
-    LOGI("Write config page last");
+    FT_LOGI("Write config page last");
     downaddr += per_len;
     p += per_len;
     len -= per_len;
@@ -179,7 +182,7 @@ static std::expected<void, FtError> FtDownloadBin(const UsbDevice& device,
     len -= per_len;
     p += per_len;
     downaddr += per_len;
-    LOGD("Download frame {}/{}", ++frame, total_frame);
+    FT_LOGD("Download frame {}/{}", ++frame, total_frame);
   }
 
   if (len > 0) {
@@ -189,11 +192,11 @@ static std::expected<void, FtError> FtDownloadBin(const UsbDevice& device,
   }
 
   if (target_addr == kFocalBootCfgAddr || target_addr == kFocalRomCfgAddr) {
-    LOGI("Write config page");
+    FT_LOGI("Write config page");
     auto page_res = FtDownloadPage(device, target_addr, kFocalConfigSize,
                                    {write_buffer.data(), kFocalConfigSize});
     if (!page_res) return page_res;
-    LOGD("Download frame {}/{}", ++frame, total_frame);
+    FT_LOGD("Download frame {}/{}", ++frame, total_frame);
   }
 
   return {};
@@ -218,25 +221,25 @@ std::expected<void, FtError> FtVerifyData(const UsbDevice& device,
                       kVerifyHashTimeout, firmware_data.size(), 0, hash_mode);
 
   if (!io_res.has_value()) {
-    LOGE("Verification command failed over USB.");
+    FT_LOGE("Verification command failed over USB.");
     return std::unexpected(io_res.error());
   }
 
   auto local_hash = CalculateSha256(firmware_data);
   if (!std::ranges::equal(local_hash, device_hash)) {
-    LOGE("Hash mismatch. Local: {:02x}{:02x}... Device: {:02x}{:02x}...",
-         local_hash[0], local_hash[1], device_hash[0], device_hash[1]);
+    FT_LOGE("Hash mismatch. Local: {:02x}{:02x}... Device: {:02x}{:02x}...",
+            local_hash[0], local_hash[1], device_hash[0], device_hash[1]);
     return std::unexpected(FtError::kResultFail);
   }
 
-  LOGD("Verification successful.");
+  FT_LOGD("Verification successful.");
   return {};
 }
 
 static std::expected<void, FtError> FtMcuReset(const UsbDevice& device,
                                                uint32_t target_addr) {
   if (target_addr != kFocalRomCfgAddr && target_addr != kFocalBootCfgAddr) {
-    LOGE("Reset address invalid: {:#x}", target_addr);
+    FT_LOGE("Reset address invalid: {:#x}", target_addr);
     return std::unexpected(FtError::kParameterError);
   }
   // Passing 0s for length and aux_address to reach the flags parameter
@@ -254,28 +257,28 @@ static std::expected<void, FtError> FtGetBootVersion(const UsbDevice& device) {
 
   auto res = ReceiveBulkDataIn(device, cmd, data, kGenericInfoTimeout);
   if (!res) {
-    LOGE("Failed to read boot version");
+    FT_LOGE("Failed to read boot version");
     return res;
   }
 
   // Ensure null termination
   data.back() = '\0';
   std::string version(reinterpret_cast<char*>(data.data()));
-  LOGI("Boot version: {}", version);
+  FT_LOGI("Boot version: {}", version);
   return {};
 }
 static std::expected<bool, FtError> IsEcBinHasConfigPage(
     std::string_view file_path, uint32_t& code_start_addr) {
   std::ifstream file(std::string{file_path}, std::ios::binary);
   if (!file) {
-    LOGE("Cannot open {}", file_path);
+    FT_LOGE("Cannot open {}", file_path);
     return std::unexpected(FtError::kNoSuchFile);
   }
 
   FtConfigPage config{};
   file.read(reinterpret_cast<char*>(&config), sizeof(config));
   if (!file.good() && !file.eof()) {
-    LOGE("Failed to read config page");
+    FT_LOGE("Failed to read config page");
     return std::unexpected(FtError::kResultFail);
   }
 
@@ -284,7 +287,7 @@ static std::expected<bool, FtError> IsEcBinHasConfigPage(
   }
 
   code_start_addr = config.code_start_address;
-  LOGD("Config page found: start=0x{:x}", code_start_addr);
+  FT_LOGD("Config page found: start=0x{:x}", code_start_addr);
   return true;
 }
 
@@ -299,8 +302,8 @@ std::expected<void, FtError> UpdateFw(const UsbDevice& device,
       // Erase the config page so the device stays in its safe bootloader/rom
       // state
       FtErasePage(device, kFocalConfigSize, target_addr);
-      LOGW("Update aborted. Staying in {} mode",
-           target_addr == kFocalBootCfgAddr ? "boot" : "rom");
+      FT_LOGW("Update aborted. Staying in {} mode",
+              target_addr == kFocalBootCfgAddr ? "boot" : "rom");
     }
     return std::unexpected(err);
   };
@@ -309,7 +312,7 @@ std::expected<void, FtError> UpdateFw(const UsbDevice& device,
   auto config_res = IsEcBinHasConfigPage(info.ec_bin, code_start_addr);
   if (!config_res) return std::unexpected(config_res.error());
   if (!*config_res) {
-    LOGE("Firmware lacks config page, cannot upgrade");
+    FT_LOGE("Firmware lacks config page, cannot upgrade");
     return std::unexpected(FtError::kParameterError);
   }
 
@@ -317,52 +320,52 @@ std::expected<void, FtError> UpdateFw(const UsbDevice& device,
   if (info.current_mode == FtDeviceMode::kBoot) {
     target_addr = kFocalBootCfgAddr;
     if (code_start_addr != kFocalBootRunAddr) {
-      LOGE("EC binary not for bootloader mode");
+      FT_LOGE("EC binary not for bootloader mode");
       return std::unexpected(FtError::kParameterError);
     }
   } else if (info.current_mode == FtDeviceMode::kRom) {
     if (code_start_addr == kFocalBootRunAddr) {
-      LOGE("EC binary not for ROM mode");
+      FT_LOGE("EC binary not for ROM mode");
       return std::unexpected(FtError::kParameterError);
     }
     if (code_start_addr != kFocalRomRunAddr) {
-      LOGE("EC binary start address mismatch");
+      FT_LOGE("EC binary start address mismatch");
       return std::unexpected(FtError::kParameterError);
     }
   } else {
-    LOGE("Invalid mode for update");
+    FT_LOGE("Invalid mode for update");
     return std::unexpected(FtError::kInvalidMode);
   }
 
   auto res = FtGetBootVersion(device);
   if (!res) {
-    LOGE("Get boot version failed");
+    FT_LOGE("Get boot version failed");
     return abort_update(res.error());
   }
 
   if (info.ec_bin.empty()) {
-    LOGE("ec bin is null");
+    FT_LOGE("ec bin is null");
     return abort_update(res.error());
   }
-  LOGI("Begin firmware update: {}", info.ec_bin);
+  FT_LOGI("Begin firmware update: {}", info.ec_bin);
   // Download, verify, reset
   res = FtDownloadBin(device, info.ec_bin, target_addr);
   if (!res) {
-    LOGE("Download failed");
+    FT_LOGE("Download failed");
     return abort_update(res.error());
   }
 
   res = FtVerifyData(device, info.ec_bin, target_addr);
   if (!res) {
-    LOGE("Verification failed");
+    FT_LOGE("Verification failed");
     return abort_update(res.error());
   }
 
-  LOGI("Firmware flashed successfully");
+  FT_LOGI("Firmware flashed successfully");
 
   res = FtMcuReset(device, target_addr);
   if (!res) {
-    LOGE("MCU reset failed");
+    FT_LOGE("MCU reset failed");
     return abort_update(res.error());
   }
 
@@ -375,11 +378,11 @@ std::expected<void, FtError> UpdateFw(const UsbDevice& device,
 std::expected<FtFlashWpArea, FtError> FtGetFlashProtect(
     const UsbDevice& device, FtDeviceMode current_mode) {
   if (current_mode != FtDeviceMode::kBoot) {
-    LOGE("Get flash protect should only be done in boot mode");
+    FT_LOGE("Get flash protect should only be done in boot mode");
     return std::unexpected(FtError::kInvalidMode);
   }
 
-  LOGI("Getting flash write protect area...");
+  FT_LOGI("Getting flash write protect area...");
 
   std::vector<uint8_t> data(
       512, 0);  // Device returns 512 bytes, first byte holds area
@@ -387,12 +390,12 @@ std::expected<FtFlashWpArea, FtError> FtGetFlashProtect(
   auto res = ReceiveActionIn(device, kFtSubcmdFlashWpGet, 0, data,
                              kGenericInfoTimeout);
   if (!res) {
-    LOGE("Failed to get flash protect status");
+    FT_LOGE("Failed to get flash protect status");
     return std::unexpected(res.error());
   }
 
   auto wp_area = static_cast<FtFlashWpArea>(data[0]);
-  LOGI("Flash write-protect area = {}", static_cast<int>(wp_area));
+  FT_LOGI("Flash write-protect area = {}", static_cast<int>(wp_area));
   return wp_area;
 }
 
@@ -404,17 +407,17 @@ std::expected<void, FtError> FtSetFlashProtect(const UsbDevice& device,
                                                FtFlashWpArea wp_area,
                                                FtDeviceMode current_mode) {
   if (current_mode != FtDeviceMode::kBoot) {
-    LOGE("Get flash protect should only be done in boot mode");
+    FT_LOGE("Get flash protect should only be done in boot mode");
     return std::unexpected(FtError::kInvalidMode);
   }
 
   if (wp_area <= FtFlashWpArea::kUnknown ||
       wp_area >= FtFlashWpArea::kOutRange) {
-    LOGE("Invalid wp_area: {}", static_cast<int>(wp_area));
+    FT_LOGE("Invalid wp_area: {}", static_cast<int>(wp_area));
     return std::unexpected(FtError::kParameterError);
   }
 
-  LOGI("Setting flash write protect to area: {}", static_cast<int>(wp_area));
+  FT_LOGI("Setting flash write protect to area: {}", static_cast<int>(wp_area));
 
   std::vector<uint8_t> dummy(512, 0);  // Some firmware expects a buffer
 
@@ -422,19 +425,19 @@ std::expected<void, FtError> FtSetFlashProtect(const UsbDevice& device,
       device, kFtSubcmdFlashWpSet, static_cast<uint32_t>(wp_area), dummy,
       kGenericInfoTimeout, ~static_cast<uint32_t>(wp_area));
   if (!res) {
-    LOGE("Failed to set flash protect");
+    FT_LOGE("Failed to set flash protect");
     return std::unexpected(res.error());
   }
 
   // Verify the setting
   auto get_res = FtGetFlashProtect(device, current_mode);
   if (!get_res || *get_res != wp_area) {
-    LOGE("Flash protect verification failed");
+    FT_LOGE("Flash protect verification failed");
     return std::unexpected(FtError::kResultFail);
   }
 
-  LOGI("Flash write-protect successfully set to area {}",
-       static_cast<int>(wp_area));
+  FT_LOGI("Flash write-protect successfully set to area {}",
+          static_cast<int>(wp_area));
   return {};
 }
 
@@ -444,21 +447,21 @@ std::expected<void, FtError> FtSetFlashProtect(const UsbDevice& device,
 std::expected<void, FtError> FtBackToRomBoot(const UsbDevice& device,
                                              FtDeviceMode current_mode) {
   if (current_mode != FtDeviceMode::kBoot) {
-    LOGE("Current mode cannot switch to ROM via back command");
+    FT_LOGE("Current mode cannot switch to ROM via back command");
     return std::unexpected(FtError::kInvalidMode);
   }
   auto erase_res = FtErasePage(device, kFocalConfigSize, kFocalRomCfgAddr);
   if (!erase_res) {
-    LOGE("Failed to erase ROM config page");
+    FT_LOGE("Failed to erase ROM config page");
     return std::unexpected(erase_res.error());
   }
 
   auto reset_res = FtMcuReset(device, kFocalRomCfgAddr);
   if (!reset_res) {
-    LOGE("Failed to reset MCU to ROM");
+    FT_LOGE("Failed to reset MCU to ROM");
     return std::unexpected(reset_res.error());
   }
 
-  LOGD("Device switched to ROM boot mode");
+  FT_LOGD("Device switched to ROM boot mode");
   return {};
 }

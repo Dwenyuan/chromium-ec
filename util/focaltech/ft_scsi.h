@@ -10,7 +10,9 @@
 #include <cstring>
 #include <span>
 
-#include "usb_context.h"
+#include "usb_device.h"
+
+enum class TransferDirection { kIn, kOut, kSendOnly };
 
 std::array<uint8_t, 16> BuildFtCmd(uint8_t opcode, uint8_t subcmd,
                                    uint32_t address = 0, uint32_t length = 0,
