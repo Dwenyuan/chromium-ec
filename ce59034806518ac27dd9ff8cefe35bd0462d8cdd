@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1ddd004_93a6fc12",
+        "filename": "zephyr/scripts/led_policy.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1000407
+      },
+      "writtenOn": "2026-06-04T18:23:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e6e0f39_6e2f1b4f",
+      "range": {
+        "startLine": 317,
+        "startChar": 12,
+        "endLine": 321,
+        "endChar": 0
+      },
+      "revId": "ce59034806518ac27dd9ff8cefe35bd0462d8cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f479681_63239b00",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aa75817_22b1b556",
+        "filename": "zephyr/scripts/led_policy.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1000407
+      },
+      "writtenOn": "2026-06-04T18:23:12Z",
+      "side": 1,
+      "message": "Infinite patterns (cycle_count \u003d\u003d 0) needs to be distinguished from finite patterns. For example, an infinite pattern with a 1000ms loop is different from a pattern that runs once for 1000ms, as the latter would stop and cause the overshoot bug.\n\nAgree that outputting to strings is not straightforward. The latest patch updated to use a tuple (is_infinite, total_ms) for comparison.",
+      "parentUuid": "2f479681_63239b00",
+      "range": {
+        "startLine": 326,
+        "startChar": 12,
+        "endLine": 330,
+        "endChar": 64
+      },
+      "revId": "ce59034806518ac27dd9ff8cefe35bd0462d8cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61c8471b_f37dd782",
@@ -60,6 +108,30 @@
       "writtenOn": "2026-06-04T17:42:41Z",
       "side": 1,
       "message": "Make `led_id_durations` a `collections.defaultdict(dict)` so you don\u0027t need to handle edge cases like this.",
+      "range": {
+        "startLine": 332,
+        "startChar": 12,
+        "endLine": 333,
+        "endChar": 45
+      },
+      "revId": "ce59034806518ac27dd9ff8cefe35bd0462d8cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c189b82_e3f06750",
+        "filename": "zephyr/scripts/led_policy.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1000407
+      },
+      "writtenOn": "2026-06-04T18:23:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61c8471b_f37dd782",
       "range": {
         "startLine": 332,
         "startChar": 12,
