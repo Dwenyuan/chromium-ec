@@ -27,6 +27,8 @@ void motion_base_interrupt(enum gpio_signal signal)
 
 static void sensor_init(void)
 {
+	int id;
+
 	base_use_alt_sensor = cros_cbi_ufsc_check_match(
 		CBI_UFSC_VALUE_ID(DT_NODELABEL(ufsc_base_lis2dw12)));
 
@@ -34,5 +36,14 @@ static void sensor_init(void)
 		base_use_alt_sensor ? "lis2dw12" : "lis2de12tr");
 
 	motion_sensors_check_ufsc();
+
+	/*
+	 * If alt_sensors are not being used, then the lid_accel sensor, must
+	 * use forced_mode and the interrupt must be disabled.
+	 */
+	if (!base_use_alt_sensor) {
+		id = SENSOR_ID(DT_NODELABEL(lid_accel));
+		motion_sensors[id].flags |= MOTIONSENSE_FLAG_IN_FORCED_MODE;
+	}
 }
 DECLARE_HOOK(HOOK_INIT, sensor_init, HOOK_PRIO_POST_I2C);
