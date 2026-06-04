@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e6e0f39_6e2f1b4f",
+        "filename": "zephyr/scripts/led_policy.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1523797
+      },
+      "writtenOn": "2026-06-04T17:42:41Z",
+      "side": 1,
+      "message": "These can be one-liner comprehensions:\n\n```py\nsum_period \u003d sum(\n    color_node.props[\"period-ms\"].val\n    for color_node in pattern_node.children.values()\n    if \"period-ms\" in color_node.props\n)\n```",
+      "range": {
+        "startLine": 317,
+        "startChar": 12,
+        "endLine": 321,
+        "endChar": 0
+      },
+      "revId": "ce59034806518ac27dd9ff8cefe35bd0462d8cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f479681_63239b00",
+        "filename": "zephyr/scripts/led_policy.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1523797
+      },
+      "writtenOn": "2026-06-04T17:42:41Z",
+      "side": 1,
+      "message": "Why do we create and compare strings for duration? Can this not just be `total_duration \u003d sum_period * max(1, cycle_count)`?",
+      "range": {
+        "startLine": 326,
+        "startChar": 12,
+        "endLine": 330,
+        "endChar": 64
+      },
+      "revId": "ce59034806518ac27dd9ff8cefe35bd0462d8cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61c8471b_f37dd782",
+        "filename": "zephyr/scripts/led_policy.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1523797
+      },
+      "writtenOn": "2026-06-04T17:42:41Z",
+      "side": 1,
+      "message": "Make `led_id_durations` a `collections.defaultdict(dict)` so you don\u0027t need to handle edge cases like this.",
+      "range": {
+        "startLine": 332,
+        "startChar": 12,
+        "endLine": 333,
+        "endChar": 45
+      },
+      "revId": "ce59034806518ac27dd9ff8cefe35bd0462d8cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
