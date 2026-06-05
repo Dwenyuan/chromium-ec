@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c92cab16_05d8a0f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3879739
+      },
+      "writtenOn": "2026-06-05T15:11:40Z",
+      "side": 1,
+      "message": "Yes, it was originally present in brya/usb_pd_policy.c, but has since been removed when moving to CONFIG_SVDM_RSP_DFP_ONLY",
+      "parentUuid": "4897dac0_f0a2a2aa",
+      "revId": "ceb25deb28ca699dc1474be757182b43078c307e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27e3049b_345fa993",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "710c734e_8af49fa1",
+        "filename": "common/usbc/svdm_rsp_dfp_only.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 3879739
+      },
+      "writtenOn": "2026-06-05T15:11:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "27e3049b_345fa993",
+      "revId": "ceb25deb28ca699dc1474be757182b43078c307e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c523f436_5222e1c4",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-05-28T17:00:29Z",
       "side": 1,
       "message": "Nit: Now that you\u0027re using named arguments, the comments aren\u0027t really necessary. Since they make the line breaks weird now, I\u0027d just get rid of them.",
+      "revId": "ceb25deb28ca699dc1474be757182b43078c307e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83107fc5_9ae4434e",
+        "filename": "common/usbc/svdm_rsp_dfp_only.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 3879739
+      },
+      "writtenOn": "2026-06-05T15:11:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c523f436_5222e1c4",
       "revId": "ceb25deb28ca699dc1474be757182b43078c307e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
