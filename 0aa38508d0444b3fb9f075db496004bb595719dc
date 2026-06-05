@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caa4a223_d1e08965",
+        "filename": "common/usbc/svdm_rsp_dfp_only.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-06-05T18:22:32Z",
+      "side": 1,
+      "message": "Nit: This should have a `_tbt` name to match the others.",
+      "revId": "0aa38508d0444b3fb9f075db496004bb595719dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dfb59fc_b5c38d84",
+        "filename": "common/usbc/svdm_rsp_dfp_only.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-06-05T18:22:32Z",
+      "side": 1,
+      "message": "Given the complexity of the code below, I think this should be a guard clause.",
+      "revId": "0aa38508d0444b3fb9f075db496004bb595719dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63affa06_09d804c3",
+        "filename": "common/usbc/svdm_rsp_dfp_only.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-06-05T18:22:32Z",
+      "side": 1,
+      "message": "You should be able to directly assign from the `.raw` value here.",
+      "revId": "0aa38508d0444b3fb9f075db496004bb595719dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

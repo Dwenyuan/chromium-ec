@@ -155,6 +155,24 @@
       "message": "I don\u0027t get this. If you include `usb_pd_vdo.h`, this will always be defined. `usb4_drd` is already based on a config check. I don\u0027t think you need to check any configs here.",
       "revId": "ceb25deb28ca699dc1474be757182b43078c307e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9ad6a99_fd67fc82",
+        "filename": "common/usbc/svdm_rsp_dfp_only.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-06-05T18:22:32Z",
+      "side": 1,
+      "message": "No longer present in patchset 5.",
+      "parentUuid": "e898751f_803cac21",
+      "revId": "ceb25deb28ca699dc1474be757182b43078c307e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
