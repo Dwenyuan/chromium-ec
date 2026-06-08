@@ -140,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15ca9dd8_74523d4c",
+        "filename": "common/usbc/svdm_rsp_dfp_only.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-06-08T18:03:44Z",
+      "side": 1,
+      "message": "I believe the latest patchset is now exclusive to TBT-as-UFP. If we need USB 3.2 as UFP, we can address that in another CL. I suspect that we don\u0027t.",
+      "parentUuid": "58056b9f_51a283dc",
+      "revId": "ceb25deb28ca699dc1474be757182b43078c307e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e898751f_803cac21",
