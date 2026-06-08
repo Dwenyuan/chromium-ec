@@ -3670,6 +3670,7 @@ static void pe_snk_apply_transition_current(int port)
 		 * require iSnkStdby. Citation needed.
 		 */
 		current_limit = PD_MIN_MA;
+		CPRINTS("TRANSITION_CEIL=%d", current_limit);
 	}
 	/* charge_manager_invalidate_suppliers makes sure that no other supplier
 	 * will keep the limit above 0. charge_manager_force_ceil makes sure the

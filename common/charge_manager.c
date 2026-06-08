@@ -1081,6 +1081,7 @@ static void charge_manager_refresh(void)
 		/* Enable or disable charge ramp */
 		charger_set_hw_ramp(chg_ramp_allowed(new_port, new_supplier));
 #endif
+		CPRINTS("BOARD_SET_LIMIT np%d ns%d ni%d nv%d p%d s%d i%d v%d", new_port, new_supplier, new_charge_current, new_charge_voltage, charge_port, charge_supplier, charge_current, charge_voltage);
 		board_set_charge_limit(new_port, new_supplier,
 				       new_charge_current,
 				       new_charge_current_uncapped,
@@ -1512,6 +1513,7 @@ void charge_manager_force_ceil(int port, int ceil)
 		 * a better port, supplier, or PDO. That means most of
 		 * charge_manager_refresh doesn't need to be called.
 		 */
+		CPRINTS("FORCE_COMMIT current %d->%d", charge_current, ceil);
 		charge_current = ceil;
 		charge_ceil[port][CEIL_REQUESTOR_PD] = ceil;
 		CPRINTS("CL: p%d s%d i%d v%d (forced)", port,
