@@ -794,6 +794,7 @@ static enum ec_error_list bq25710_set_input_current_limit(int chgnum,
 							  int input_current)
 {
 	int num_steps = iin_host_current_to_reg(input_current);
+	CPRINTF("b125710 input_current: %d", input_current);
 
 #if defined(CONFIG_CHARGER_BQ25710) || defined(CONFIG_CHARGER_BQ25720)
 	return raw_write16(chgnum, BQ25710_REG_IIN_HOST,
