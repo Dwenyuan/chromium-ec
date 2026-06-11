@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e416d491_71af2c45",
+        "filename": "common/usbc/svdm_rsp_dfp_only.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 3879739
+      },
+      "writtenOn": "2026-06-11T16:41:36Z",
+      "side": 1,
+      "message": "Corrected DFP-only non-TBT VDO indexing in Identity response (previously not assigned to index 4).",
+      "revId": "a92dec9bcef2ebe800171a2b61f9e366171d4be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
