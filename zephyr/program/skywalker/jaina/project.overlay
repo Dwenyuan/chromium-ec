@@ -225,3 +225,8 @@
 		};
 	};
 };
+
+&cros_policy {
+	max-discharge-current-ma = <700>;
+	max-discharge-power-mw = <41000>;
+};
