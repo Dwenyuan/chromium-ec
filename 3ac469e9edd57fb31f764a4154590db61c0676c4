@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae08d7fc_4fa15e2f",
+        "filename": "zephyr/scripts/firmware_builder_lib.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2026-06-11T20:57:29Z",
+      "side": 1,
+      "message": "Nit - create a helper routines for applying patches and copying files to make this easier to read.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "3ac469e9edd57fb31f764a4154590db61c0676c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
