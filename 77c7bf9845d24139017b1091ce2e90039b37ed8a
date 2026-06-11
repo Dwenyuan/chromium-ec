@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61663516_d19be1e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2026-06-11T22:13:49Z",
+      "side": 1,
+      "message": "Hi Debasmitha,\n\nAbe and I were looking at this CL and we noticed that there also needs to be a CL to switch rex/screebo over to this config. Could you help with that too?\n\nI\u0027d like to test this new USB4 support path on the Rex/Screebo system, which is the latest TCPMv2 system that supports USB4.",
+      "revId": "77c7bf9845d24139017b1091ce2e90039b37ed8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
