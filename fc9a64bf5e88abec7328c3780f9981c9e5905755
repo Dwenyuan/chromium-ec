@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "677278c7_929802c0",
+        "filename": "zephyr/program/calypso/mensa/gpios.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1262393
+      },
+      "writtenOn": "2026-06-12T02:16:02Z",
+      "side": 1,
+      "message": "Can it separate other patch for pwr_en control?",
+      "range": {
+        "startLine": 165,
+        "startChar": 3,
+        "endLine": 165,
+        "endChar": 60
+      },
+      "revId": "fc9a64bf5e88abec7328c3780f9981c9e5905755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
