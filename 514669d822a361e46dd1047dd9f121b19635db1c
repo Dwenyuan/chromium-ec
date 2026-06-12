@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a78d268d_7c7052e0",
+        "filename": "util/lease_and_test_ec.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1530058
+      },
+      "writtenOn": "2026-06-12T20:05:56Z",
+      "side": 1,
+      "message": "This is on the user\u0027s workstation. This is for scenarios where I may want to run this script in parallel and happens to use the same board/model (accidentally), it will try to reuse an existing lease on the same DUT that a test is currently executing.  This should prevent that from happening and clobbering a running test.  \n\nI have a `--keep-lease` argument that will retain the DUT after the test completes. For running multiple times in a row, this saves time from leasing the DUT again.",
+      "parentUuid": "a54824ff_c07fae4b",
+      "range": {
+        "startLine": 169,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 22
+      },
+      "revId": "514669d822a361e46dd1047dd9f121b19635db1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45536e7f_379729a6",
         "filename": "util/lease_and_test_ec.py",
         "patchSetId": 2
