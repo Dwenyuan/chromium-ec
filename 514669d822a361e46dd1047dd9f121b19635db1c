@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15fd3f5d_01b152c4",
+        "filename": "util/lease_and_test_ec.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2026-06-12T19:48:28Z",
+      "side": 1,
+      "message": "I\u0027ve seen dut lease take a long time (minutes).  You might consider adding a timeout.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 9
+      },
+      "revId": "514669d822a361e46dd1047dd9f121b19635db1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a54824ff_c07fae4b",
+        "filename": "util/lease_and_test_ec.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2026-06-12T19:48:28Z",
+      "side": 1,
+      "message": "Is this a local lock on the user\u0027s workstation?  Why is this needed?",
+      "range": {
+        "startLine": 169,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 22
+      },
+      "revId": "514669d822a361e46dd1047dd9f121b19635db1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45536e7f_379729a6",
+        "filename": "util/lease_and_test_ec.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2026-06-12T19:48:28Z",
+      "side": 1,
+      "message": "Nit - move to a helper for readability and reduce nesting.\nYou can use early exits to simplify the boolean checks.",
+      "range": {
+        "startLine": 660,
+        "startChar": 0,
+        "endLine": 677,
+        "endChar": 31
+      },
+      "revId": "514669d822a361e46dd1047dd9f121b19635db1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
