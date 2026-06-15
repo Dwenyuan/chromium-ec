@@ -46,6 +46,23 @@
       },
       "revId": "fc9a64bf5e88abec7328c3780f9981c9e5905755",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "772785d4_a0f7a9ee",
+        "filename": "zephyr/program/calypso/mensa/project.overlay",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1547258
+      },
+      "writtenOn": "2026-06-15T07:52:14Z",
+      "side": 1,
+      "message": "This file doesn\u0027t exist yet in lightbar repo (google-private). Please submit the CL to add it and set the appropriate Cq-Depend.",
+      "revId": "fc9a64bf5e88abec7328c3780f9981c9e5905755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
