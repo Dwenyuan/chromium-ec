@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f3a5079_6b8ab80e",
+        "filename": "util/lease_and_test_ec.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2026-06-15T15:26:54Z",
+      "side": 1,
+      "message": "`crosfleet` supports a `-json` flag (e.g., `crosfleet dut leases -json`).",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 0
+      },
+      "revId": "da5fec2de7b66124ea4db84dd8a17860c07a98b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "938ba1c5_88defba1",
+        "filename": "util/lease_and_test_ec.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2026-06-15T15:26:54Z",
+      "side": 1,
+      "message": "Disabling software sync and flashing a new firmware will result in RO image being tested. This probably isn\u0027t intended. Reading the current AP image and swapping in the EC image and leaving EC sync on would be more accurate.",
+      "revId": "da5fec2de7b66124ea4db84dd8a17860c07a98b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ea37fbf_5d3fb2fe",
+        "filename": "util/lease_and_test_ec.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2026-06-15T15:26:54Z",
+      "side": 1,
+      "message": "The flags being set should be documented.",
+      "range": {
+        "startLine": 267,
+        "startChar": 43,
+        "endLine": 267,
+        "endChar": 49
+      },
+      "revId": "da5fec2de7b66124ea4db84dd8a17860c07a98b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18cc724d_df1c2a23",
+        "filename": "util/lease_and_test_ec.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2026-06-15T15:26:54Z",
+      "side": 1,
+      "message": "Hardcoding the path to `~/chromiumos/...` assumes a specific home directory structure. It might be better to use an environment variable.",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 0
+      },
+      "revId": "da5fec2de7b66124ea4db84dd8a17860c07a98b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d830e27_276b19f6",
+        "filename": "util/lease_and_test_ec.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2026-06-15T15:26:54Z",
+      "side": 1,
+      "message": "Probably should be an option for different RW and RO versions.",
+      "revId": "da5fec2de7b66124ea4db84dd8a17860c07a98b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
