@@ -22,6 +22,30 @@
       },
       "revId": "fc9a64bf5e88abec7328c3780f9981c9e5905755",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c97c11fc_78a1b1ce",
+        "filename": "zephyr/program/calypso/mensa/gpios.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1286280
+      },
+      "writtenOn": "2026-06-15T02:38:46Z",
+      "side": 1,
+      "message": "Since this is for the UART functionality, I don\u0027t think a separate CL is necessary.",
+      "parentUuid": "677278c7_929802c0",
+      "range": {
+        "startLine": 165,
+        "startChar": 3,
+        "endLine": 165,
+        "endChar": 60
+      },
+      "revId": "fc9a64bf5e88abec7328c3780f9981c9e5905755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
