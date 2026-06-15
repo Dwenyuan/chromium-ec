@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f2008d9_2ea098ab",
+        "filename": "util/lease_and_test_ec.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2026-06-15T23:30:11Z",
+      "side": 1,
+      "message": "Ack. This should be a bug on crosfleet cli tool.",
+      "parentUuid": "e2244707_70d0d295",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 0
+      },
+      "revId": "da5fec2de7b66124ea4db84dd8a17860c07a98b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "938ba1c5_88defba1",
@@ -208,6 +232,24 @@
       "side": 1,
       "message": "I\u0027m able to utilize `swap_ec_rw` for handling `RW`. I\u0027m unable to find a reliable path for stuffing an `RO` image into the AP binary. jetski suggests using `futility load_fmap ...` but the `EC_RO` section doesn\u0027t seem to exist, so it falls back to `flashrom`.  At that point I prefer using `./util/flash_ec`.  Let me know if you have any suggestions here.",
       "parentUuid": "1d830e27_276b19f6",
+      "revId": "da5fec2de7b66124ea4db84dd8a17860c07a98b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62292c9d_aa341e95",
+        "filename": "util/lease_and_test_ec.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2026-06-15T23:30:11Z",
+      "side": 1,
+      "message": "flashrom is the only reliable on device way I know to flash only EC RO. Is this really a problem?",
+      "parentUuid": "6dc7499a_89797d1c",
       "revId": "da5fec2de7b66124ea4db84dd8a17860c07a98b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
