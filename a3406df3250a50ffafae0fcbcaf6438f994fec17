@@ -16,6 +16,29 @@
       "message": "With the addition of this CL, the names of `CONFIG_SVDM_RSP_DFP_ONLY` and `sxdm_rsp_dfp_only.c` no longer make sense. For testing purposes, that doesn\u0027t matter, but you should add a CL to change the names to remove \"DFP only.\" I would suggest doing it after this CL, before you add this config to TBT3/USB4 boards. That way, those CLs will make sense.",
       "revId": "a3406df3250a50ffafae0fcbcaf6438f994fec17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bc38807_361b3311",
+        "filename": "common/usbc/svdm_rsp_dfp_only.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-06-15T19:47:08Z",
+      "side": 1,
+      "message": "Minor cleanup for a future CL: None of this comment is accurate as of this CL. The part about Zephyr-only was already outdated. So are the description and help text in `Kconfig.svdm_rsp`.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 3
+      },
+      "revId": "a3406df3250a50ffafae0fcbcaf6438f994fec17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
