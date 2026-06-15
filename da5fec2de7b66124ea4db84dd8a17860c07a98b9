@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2244707_70d0d295",
+        "filename": "util/lease_and_test_ec.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1530058
+      },
+      "writtenOn": "2026-06-15T19:32:46Z",
+      "side": 1,
+      "message": "The lease_id isn\u0027t included in the json output, so we\u0027d still need to query the text output to get the lease_id.",
+      "parentUuid": "5f3a5079_6b8ab80e",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 0
+      },
+      "revId": "da5fec2de7b66124ea4db84dd8a17860c07a98b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "938ba1c5_88defba1",
         "filename": "util/lease_and_test_ec.py",
         "patchSetId": 3
@@ -37,6 +61,24 @@
       "writtenOn": "2026-06-15T15:26:54Z",
       "side": 1,
       "message": "Disabling software sync and flashing a new firmware will result in RO image being tested. This probably isn\u0027t intended. Reading the current AP image and swapping in the EC image and leaving EC sync on would be more accurate.",
+      "revId": "da5fec2de7b66124ea4db84dd8a17860c07a98b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3393e466_7ca28baf",
+        "filename": "util/lease_and_test_ec.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1530058
+      },
+      "writtenOn": "2026-06-15T19:32:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "938ba1c5_88defba1",
       "revId": "da5fec2de7b66124ea4db84dd8a17860c07a98b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +96,30 @@
       "writtenOn": "2026-06-15T15:26:54Z",
       "side": 1,
       "message": "The flags being set should be documented.",
+      "range": {
+        "startLine": 267,
+        "startChar": 43,
+        "endLine": 267,
+        "endChar": 49
+      },
+      "revId": "da5fec2de7b66124ea4db84dd8a17860c07a98b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e545257_66fd8e32",
+        "filename": "util/lease_and_test_ec.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1530058
+      },
+      "writtenOn": "2026-06-15T19:32:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ea37fbf_5d3fb2fe",
       "range": {
         "startLine": 267,
         "startChar": 43,
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2116081_1923adcc",
+        "filename": "util/lease_and_test_ec.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1530058
+      },
+      "writtenOn": "2026-06-15T19:32:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18cc724d_df1c2a23",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 0
+      },
+      "revId": "da5fec2de7b66124ea4db84dd8a17860c07a98b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d830e27_276b19f6",
@@ -100,6 +190,24 @@
       "writtenOn": "2026-06-15T15:26:54Z",
       "side": 1,
       "message": "Probably should be an option for different RW and RO versions.",
+      "revId": "da5fec2de7b66124ea4db84dd8a17860c07a98b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dc7499a_89797d1c",
+        "filename": "util/lease_and_test_ec.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1530058
+      },
+      "writtenOn": "2026-06-15T19:32:46Z",
+      "side": 1,
+      "message": "I\u0027m able to utilize `swap_ec_rw` for handling `RW`. I\u0027m unable to find a reliable path for stuffing an `RO` image into the AP binary. jetski suggests using `futility load_fmap ...` but the `EC_RO` section doesn\u0027t seem to exist, so it falls back to `flashrom`.  At that point I prefer using `./util/flash_ec`.  Let me know if you have any suggestions here.",
+      "parentUuid": "1d830e27_276b19f6",
       "revId": "da5fec2de7b66124ea4db84dd8a17860c07a98b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
