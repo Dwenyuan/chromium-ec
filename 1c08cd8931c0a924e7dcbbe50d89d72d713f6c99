@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abd40937_9d5891fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1531147
+      },
+      "writtenOn": "2026-06-15T14:02:48Z",
+      "side": 1,
+      "message": "```suggestion\nfuel_gauge: update for upstream changes\n```",
+      "revId": "1c08cd8931c0a924e7dcbbe50d89d72d713f6c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
