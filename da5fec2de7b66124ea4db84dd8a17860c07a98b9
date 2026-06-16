@@ -252,6 +252,24 @@
       "parentUuid": "6dc7499a_89797d1c",
       "revId": "da5fec2de7b66124ea4db84dd8a17860c07a98b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "682bff27_1c0dac26",
+        "filename": "util/lease_and_test_ec.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1530058
+      },
+      "writtenOn": "2026-06-16T03:23:38Z",
+      "side": 1,
+      "message": "No, I\u0027m more accustomed to using `flash_ec`.  Added support for flash_rom for RO image.",
+      "parentUuid": "62292c9d_aa341e95",
+      "revId": "da5fec2de7b66124ea4db84dd8a17860c07a98b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
