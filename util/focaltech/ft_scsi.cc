@@ -6,6 +6,7 @@
 #include "ft_scsi.h"
 
 #include <bit>
+#include <utility>
 
 #include "ft_log.h"
 #include "ft_util.h"

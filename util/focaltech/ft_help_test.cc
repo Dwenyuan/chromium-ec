@@ -15,11 +15,9 @@ TEST(FtHelpTest, HelpStringNotEmpty) { EXPECT_FALSE(kCmdHelpString.empty()); }
 
 TEST(FtHelpTest, HelpStringContainsExpectedCommands) {
   std::string_view help = kCmdHelpString;
-  EXPECT_TRUE(help.find("enter_bootloader") != std::string_view::npos);
   EXPECT_TRUE(help.find("enter_rom") != std::string_view::npos);
   EXPECT_TRUE(help.find("flash_get_protect") != std::string_view::npos);
   EXPECT_TRUE(help.find("flash_set_protect") != std::string_view::npos);
-  EXPECT_TRUE(help.find("get_ec_version") != std::string_view::npos);
   EXPECT_TRUE(help.find("<firmware.bin>") != std::string_view::npos);
 }
 

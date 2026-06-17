@@ -20,8 +20,6 @@ namespace focaltech {
 enum class DeviceMode {
   kRom,
   kBoot,
-  kTest,
-  kEc,
 };
 
 using namespace std::chrono_literals;
@@ -30,9 +28,6 @@ inline constexpr auto kDeviceRebootTimeout = 3s;
 inline std::expected<DeviceMode, Error> GetDeviceMode(const UsbDeviceId& id) {
   if (id == kFocalRomId) return DeviceMode::kRom;
   if (id == kFocalBootId) return DeviceMode::kBoot;
-  if (id == kFocalEcTestId) return DeviceMode::kTest;
-  if (id == kFocalEcPid9865Id || id == kFocalEcPid9869Id)
-    return DeviceMode::kEc;
   return std::unexpected(Error::kNoSuchDevice);
 }
 

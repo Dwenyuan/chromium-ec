@@ -22,9 +22,6 @@ inline constexpr uint16_t kGoogleVid = 0x18D1;
 
 inline constexpr UsbDeviceId kFocalRomId = {0x2FD0, 0x0000};
 inline constexpr UsbDeviceId kFocalBootId = {0x2808, 0x0001};
-inline constexpr UsbDeviceId kFocalEcTestId = {kGoogleVid, 0xFACE};
-inline constexpr UsbDeviceId kFocalEcPid9865Id = {kGoogleVid, 0x5403};
-inline constexpr UsbDeviceId kFocalEcPid9869Id = {kGoogleVid, 0x5404};
 
 using ScopedContext = std::unique_ptr<libusb_context, decltype(&libusb_exit)>;
 using ScopedDevice =
@@ -52,13 +49,12 @@ class LibusbTransport : public UsbTransport {
   std::expected<void, Error> WaitForReset(
       std::chrono::milliseconds timeout) override;
 
-  ~LibusbTransport() override = default;
+  ~LibusbTransport() override;
 
  private:
-  explicit LibusbTransport(ScopedContext ctx, libusb_device* dev,
-                           UsbDeviceId id);
+  LibusbTransport(ScopedContext ctx, libusb_device* dev, UsbDeviceId id);
 
-  std::expected<void, Error> EnsureOpened();
+  std::expected<void, Error> Open();
   std::expected<size_t, Error> HandleTransferError(int libusb_error) const;
 
   ScopedContext ctx_;

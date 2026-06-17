@@ -6,6 +6,7 @@
 #include "ft_util.h"
 
 #include <fstream>
+#include <string>
 #include <vector>
 
 #include "ft_log.h"

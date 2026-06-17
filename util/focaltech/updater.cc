@@ -129,7 +129,7 @@ std::expected<void, Error> DownloadBin(const UsbDevice& device,
   if (is_config_update) {
     FT_LOGI("Write config page");
     auto page_res = DownloadPage(device, target_addr, kFocalConfigSize,
-                                 {buffer.data(), kFocalConfigSize});
+                                 buffer.first(kFocalConfigSize));
     if (!page_res) return page_res;
     FT_LOGD("Download frame {}/{}", ++frame, total_frame);
   }

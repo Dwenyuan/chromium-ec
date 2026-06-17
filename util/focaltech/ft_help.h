@@ -10,7 +10,7 @@
 
 namespace focaltech {
 
-constexpr std::string_view kToolVersion = "v1.0.5";
+constexpr std::string_view kToolVersion = "v1.0.6";
 
 inline constexpr std::string_view kCmdHelpString = R"(
 Usage: {} <command> [arguments]
@@ -18,10 +18,8 @@ Usage: {} <command> [arguments]
 Commands:
   <firmware.bin>         Update firmware using the specified .bin file.
                          (Requires ROM or Bootloader mode).
-  enter_bootloader       Command the MCU to enter bootloader mode.
-                         (Valid from EC mode: PID 0x5403, 0x5404).
   enter_rom              Command the MCU to enter ROM boot mode.
-                         (Valid from test FW [0xFACE] or bootloader).
+                         (Valid from bootloader mode).
   flash_get_protect      Get the current flash write protection area.
                          (Requires bootloader mode).
   flash_set_protect <area>  Set the flash write protection area.
@@ -30,8 +28,8 @@ Commands:
                            none: Disable all write protection.
                            boot: Protect only the bootloader.
                            ro:   Protect the bootloader and RO region.
-                           all:  Protect the entire flash (Bootloader, RO, and RW).
-  get_ec_version         Read and display the current EC build version.
+                           all:  Protect the entire flash (Bootloader, RO,
+                                 and RW).
 
 Options:
   -h, --help             Show this help message and exit.

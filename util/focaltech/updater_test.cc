@@ -10,6 +10,7 @@
 
 #include <array>
 #include <bit>
+#include <cstddef>
 #include <cstdio>
 #include <cstring>
 #include <fstream>
@@ -232,16 +233,6 @@ TEST_F(UpdaterTest, UpdateFw_VerifyFails_AbortsAndErasesConfig) {
   EXPECT_TRUE(std::ranges::contains(erased, kBootCfgAddr));
 }
 
-TEST_F(UpdaterTest, UpdateFw_FailsInEcMode) {
-  ConfigPage config{.code_valid_control_word = kCodeValidMagic,
-                    .code_start_address = kBootRunAddr};
-  auto fw_data = ConfigPageToBytes(config);
-
-  auto res = UpdateFw(*device_, fw_data, DeviceMode::kEc);
-  EXPECT_FALSE(res.has_value());
-  EXPECT_EQ(res.error(), Error::kInvalidMode);
-}
-
 TEST_F(UpdaterTest, GetFlashProtection_FailsNotInBootMode) {
   auto res = GetFlashProtection(*device_, DeviceMode::kRom);
   EXPECT_FALSE(res.has_value());
@@ -249,15 +240,8 @@ TEST_F(UpdaterTest, GetFlashProtection_FailsNotInBootMode) {
 }
 
 TEST_F(UpdaterTest, ReturnToRomBoot_FailsInInvalidMode) {
-  auto res = ReturnToRomBoot(*device_, DeviceMode::kEc);
-  EXPECT_FALSE(res.has_value());
-  EXPECT_EQ(res.error(), Error::kInvalidMode);
-
-  res = ReturnToRomBoot(*device_, DeviceMode::kTest);
-  EXPECT_FALSE(res.has_value());
-  EXPECT_EQ(res.error(), Error::kInvalidMode);
-
-  res = ReturnToRomBoot(*device_, DeviceMode::kRom);
+  // ReturnToRomBoot only works from bootloader mode.
+  auto res = ReturnToRomBoot(*device_, DeviceMode::kRom);
   EXPECT_FALSE(res.has_value());
   EXPECT_EQ(res.error(), Error::kInvalidMode);
 }

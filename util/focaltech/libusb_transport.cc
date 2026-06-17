@@ -8,6 +8,7 @@
 #include <libusb.h>
 
 #include <chrono>
+#include <cstddef>
 #include <memory>
 #include <optional>
 #include <span>
@@ -26,8 +27,8 @@ constexpr auto kUsbEnumerationDelay = 200ms;
 constexpr auto kPollinterval = 100ms;
 constexpr uint8_t kDefaultUsbConfigIndex = 0;
 
-// libusb_kernel_driver_active returns 1 if a kernel driver is bound.
-constexpr int kKernelDriverActive = 1;
+// libusb_set_auto_detach_kernel_driver expects 1 to enable.
+constexpr int kEnableAutoDetach = 1;
 
 struct LibusbDeviceListDeleter {
   void operator()(libusb_device** list) const {
@@ -57,11 +58,6 @@ std::optional<FoundDevice> FindFocalDevice(std::span<libusb_device*> devices) {
 
     if (GetDeviceMode(current_id).has_value()) {
       return FoundDevice{.handle = dev, .id = current_id};
-    }
-
-    if (current_id.vid == kGoogleVid) {
-      FT_LOGI("Found Google device {:04x}:{:04x}, but not Focal. Skipping.",
-              current_id.vid, current_id.pid);
     }
   }
   return std::nullopt;
@@ -151,19 +147,24 @@ std::expected<LibusbTransport, Error> LibusbTransport::Create() {
 
   FT_LOGI("Found device VID {:04x}: PID {:04x}", found->id.vid, found->id.pid);
 
-  return LibusbTransport(std::move(ctx), found->handle, found->id);
+  LibusbTransport transport(std::move(ctx), found->handle, found->id);
+  auto open_res = transport.Open();
+  if (!open_res) {
+    return std::unexpected(open_res.error());
+  }
+  return transport;
 }
 
 LibusbTransport::LibusbTransport(ScopedContext ctx, libusb_device* dev,
                                  UsbDeviceId id)
     : ctx_(std::move(ctx)), device_(dev, libusb_unref_device), device_id_(id) {}
 
-std::expected<void, Error> LibusbTransport::EnsureOpened() {
+std::expected<void, Error> LibusbTransport::Open() {
   if (opened_) {
     return {};
   }
 
-  FT_LOGD("start open usb device");
+  FT_LOGD("Opening USB device");
 
   if (!device_) {
     FT_LOGE("Invalid device pointer");
@@ -187,17 +188,12 @@ std::expected<void, Error> LibusbTransport::EnsureOpened() {
   endpoint_out_ = ep_info->ep_bulk_out;
   interface_num_ = ep_info->interface_num;
 
-  // Check for active kernel driver with exact equality.
-  // libusb_kernel_driver_active returns 1 if active, 0 if not, and negative
-  // error codes on failure. Treating negative values as "active" would be
-  // incorrect, so we check for exactly 1.
-  if (libusb_kernel_driver_active(handle_.get(), interface_num_) ==
-      kKernelDriverActive) {
-    if (libusb_detach_kernel_driver(handle_.get(), interface_num_) !=
-        LIBUSB_SUCCESS) {
-      FT_LOGE("Failed to detach kernel driver");
-      return std::unexpected(Error::kResultFail);
-    }
+  // Enable auto-detach. libusb will automatically detach the kernel driver
+  // on claim, and reattach it on release.
+  r = libusb_set_auto_detach_kernel_driver(handle_.get(), kEnableAutoDetach);
+  if (r != LIBUSB_SUCCESS) {
+    FT_LOGW("libusb_set_auto_detach_kernel_driver failed: {}", r);
+    // Continue anyway, as the interface may still work.
   }
 
   if (libusb_claim_interface(handle_.get(), interface_num_) != LIBUSB_SUCCESS) {
@@ -210,19 +206,11 @@ std::expected<void, Error> LibusbTransport::EnsureOpened() {
   return {};
 }
 
-/* Only locate the Focal device to support the following scenario:
-1. The system image contains this tool that automatically detects whether the
-fingerprint device is in bootloader mode and automatically upgrades the
-firmware.
-2. After the upgrade, the fingerprint device is in DeviceMode::kEc,
-and this tool must not perform USB claim / libusb_detach_kernel_driver
-operations on the fingerprint device, as that could affect fingerprint
-functionality. */
 std::expected<size_t, Error> LibusbTransport::Send(
     std::span<const uint8_t> data, std::chrono::milliseconds timeout) {
-  auto open_res = EnsureOpened();
-  if (!open_res) {
-    return std::unexpected(open_res.error());
+  if (!opened_) {
+    FT_LOGE("Device not opened");
+    return std::unexpected(Error::kNoSuchDevice);
   }
 
   int actual = 0;
@@ -236,9 +224,9 @@ std::expected<size_t, Error> LibusbTransport::Send(
 
 std::expected<size_t, Error> LibusbTransport::Recv(
     std::span<uint8_t> data, std::chrono::milliseconds timeout) {
-  auto open_res = EnsureOpened();
-  if (!open_res) {
-    return std::unexpected(open_res.error());
+  if (!opened_) {
+    FT_LOGE("Device not opened");
+    return std::unexpected(Error::kNoSuchDevice);
   }
 
   int actual = 0;
@@ -251,9 +239,9 @@ std::expected<size_t, Error> LibusbTransport::Recv(
 
 std::expected<void, Error> LibusbTransport::WaitForReset(
     std::chrono::milliseconds timeout) {
-  auto open_res = EnsureOpened();
-  if (!open_res) {
-    return std::unexpected(open_res.error());
+  if (!opened_) {
+    FT_LOGE("Device not opened");
+    return std::unexpected(Error::kNoSuchDevice);
   }
 
   const auto start = std::chrono::steady_clock::now();
@@ -281,12 +269,26 @@ std::expected<void, Error> LibusbTransport::WaitForReset(
 std::expected<size_t, Error> LibusbTransport::HandleTransferError(
     int libusb_error) const {
   if (!handle_) return std::unexpected(Error::kNoSuchDevice);
-  libusb_reset_device(handle_.get());
+  int r = libusb_reset_device(handle_.get());
+  if (r != LIBUSB_SUCCESS) {
+    FT_LOGW("libusb_reset_device failed: {}", r);
+  }
   std::this_thread::sleep_for(kUsbEnumerationDelay);
 
   if (libusb_error == LIBUSB_ERROR_NO_DEVICE)
     return std::unexpected(Error::kNoSuchDevice);
   return std::unexpected(Error::kResultFail);
+}
+
+LibusbTransport::~LibusbTransport() {
+  if (opened_ && handle_) {
+    // Releasing the interface signals libusb to automatically reattach
+    // the host OS kernel driver, bringing the sensor back online.
+    int r = libusb_release_interface(handle_.get(), interface_num_);
+    if (r != LIBUSB_SUCCESS) {
+      FT_LOGV("Failed to release interface during cleanup: {}", r);
+    }
+  }
 }
 
 }  // namespace focaltech
