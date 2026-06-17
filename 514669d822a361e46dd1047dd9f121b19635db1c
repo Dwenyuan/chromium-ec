@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "791d3b18_e0d69d09",
+        "filename": "util/lease_and_test_ec.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2026-06-17T17:48:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a78d268d_7c7052e0",
+      "range": {
+        "startLine": 169,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 22
+      },
+      "revId": "514669d822a361e46dd1047dd9f121b19635db1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45536e7f_379729a6",
