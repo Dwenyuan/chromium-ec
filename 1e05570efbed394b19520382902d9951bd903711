@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee881fe3_a1d1ad0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-06-18T17:43:27Z",
+      "side": 1,
+      "message": "You also need to change a comment in `zephyr/test/drivers/usbc_svdm_dfp_only/src/usbc_svdm_dfp_only.c`.",
+      "revId": "1e05570efbed394b19520382902d9951bd903711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0a9ad402_61566e73",
         "filename": "common/usbc/svdm_rsp_dfp_only.c",
         "patchSetId": 4
