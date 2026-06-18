@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e413aa4c_66036d07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-06-18T17:37:43Z",
+      "side": 1,
+      "message": "You also need to change at least `Kconfig.svdm_rsp`.",
+      "revId": "1e05570efbed394b19520382902d9951bd903711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a9ad402_61566e73",
+        "filename": "common/usbc/svdm_rsp_dfp_only.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-06-18T17:37:43Z",
+      "side": 1,
+      "message": "The name of this file should change too.",
+      "revId": "1e05570efbed394b19520382902d9951bd903711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec9c5354_84f9749c",
+        "filename": "common/usbc/svdm_rsp_dfp_only.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-06-18T17:37:43Z",
+      "side": 1,
+      "message": "With the TBT UFP support, this isn\u0027t specific to Discover Identity responses. The name should just be SVDM_RSP.",
+      "revId": "1e05570efbed394b19520382902d9951bd903711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
