@@ -35,6 +35,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b2ebb0e_14ff26ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3879739
+      },
+      "writtenOn": "2026-06-19T16:45:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e413aa4c_66036d07",
+      "revId": "1e05570efbed394b19520382902d9951bd903711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffbf3d9f_ce252380",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3879739
+      },
+      "writtenOn": "2026-06-19T16:45:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee881fe3_a1d1ad0f",
+      "revId": "1e05570efbed394b19520382902d9951bd903711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a9ad402_61566e73",
@@ -69,6 +105,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfc29acd_3d482c2c",
+        "filename": "common/usbc/svdm_rsp_dfp_only.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3879739
+      },
+      "writtenOn": "2026-06-19T16:45:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36327f0e_5fc2ef37",
+      "revId": "1e05570efbed394b19520382902d9951bd903711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf4aacc3_c28dc934",
+        "filename": "common/usbc/svdm_rsp_dfp_only.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3879739
+      },
+      "writtenOn": "2026-06-19T16:45:11Z",
+      "side": 1,
+      "message": "Agreed, I will rename it in a separate CL.",
+      "parentUuid": "0a9ad402_61566e73",
+      "revId": "1e05570efbed394b19520382902d9951bd903711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec9c5354_84f9749c",
@@ -82,6 +154,24 @@
       "writtenOn": "2026-06-18T17:37:43Z",
       "side": 1,
       "message": "With the TBT UFP support, this isn\u0027t specific to Discover Identity responses. The name should just be SVDM_RSP.",
+      "revId": "1e05570efbed394b19520382902d9951bd903711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7a57641_8ad0f506",
+        "filename": "common/usbc/svdm_rsp_dfp_only.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3879739
+      },
+      "writtenOn": "2026-06-19T16:45:11Z",
+      "side": 1,
+      "message": "I will do it in a separate CL",
+      "parentUuid": "ec9c5354_84f9749c",
       "revId": "1e05570efbed394b19520382902d9951bd903711",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
