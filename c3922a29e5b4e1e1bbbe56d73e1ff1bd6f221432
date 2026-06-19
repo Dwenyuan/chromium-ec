@@ -16,6 +16,24 @@
       "message": "Technically, this commit is a no-op, because `Kconfig.svdm_rsp` will block this config from being enabled for any USB4 boards. I think you should probably leave that for a future commit, but leave a TODO on the `depends` lines in the Kconfig file in this commit.",
       "revId": "c3922a29e5b4e1e1bbbe56d73e1ff1bd6f221432",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62581163_15534e73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3879739
+      },
+      "writtenOn": "2026-06-19T16:17:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3005f073_0f9c74b5",
+      "revId": "c3922a29e5b4e1e1bbbe56d73e1ff1bd6f221432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
