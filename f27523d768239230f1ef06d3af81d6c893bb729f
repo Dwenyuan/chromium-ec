@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03982b48_cc63da7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-06-22T19:05:57Z",
+      "side": 1,
+      "message": "The current structure of these commits will break the build at this commit, because it removes a name from `config_chip.h` without updating `config.h` to match. See my comments on the next commit for details.",
+      "revId": "f27523d768239230f1ef06d3af81d6c893bb729f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
