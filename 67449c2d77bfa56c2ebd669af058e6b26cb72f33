@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c01f0c1_1dbd9bcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-06-24T22:30:48Z",
+      "side": 1,
+      "message": "@bleung@google.com This sets the USB 2.0 DFP bit in addition to the USB 3.2 bit. I think we probably should have been setting both of them all along. Does this look correct to you?\n\nIf so, I think we can merge this without waiting for the later CLs. Except for the USB 2.0 bit, it should be a no-op by itself, since no USB4 boards will enable it with just this CL.",
+      "revId": "67449c2d77bfa56c2ebd669af058e6b26cb72f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
