@@ -36,8 +36,15 @@ config PLATFORM_EC_HOST_INTERFACE_ESPI
 config PLATFORM_EC_HOST_INTERFACE_HECI
 	bool "HECI"
 	depends on AP
+	select EC_HOST_CMD_BACKEND_HECI if EC_HOST_CMD
 	help
 	  Enable the Host Embedded Controller Interface (HECI).
+
+	  When CONFIG_EC_HOST_CMD=y is also selected, this transparently
+	  switches to the upstream Zephyr ec_host_cmd HECI backend
+	  (subsys/mgmt/ec_host_cmd/backends/ec_host_cmd_backend_heci.c).
+	  Otherwise the legacy zephyr/shim/src/host_command_heci.c
+	  ISHTP client is used.
 
 
 config PLATFORM_EC_HOST_INTERFACE_LPC

@@ -6,6 +6,7 @@
 #include "common.h"
 #include "hooks.h"
 #include "host_command.h"
+#include "host_command_heci.h"
 #include "hwtimer.h"
 
 #include <zephyr/device.h>
@@ -13,6 +14,31 @@
 #include <zephyr/logging/log.h>
 
 #include <heci.h>
+
+#ifdef CONFIG_EC_HOST_CMD_BACKEND_HECI
+/*
+ * Migrated to upstream Zephyr ec_host_cmd HECI backend
+ * (subsys/mgmt/ec_host_cmd/backends/ec_host_cmd_backend_heci.c).
+ *
+ * The legacy ISHTP client implementation in this file is compiled out;
+ * we keep only the public ABI symbols expected by the rest of the EC
+ * tree (heci_send_mkbp_event, EC_CMD_HOST_SLEEP_EVENT handler).
+ */
+#include <zephyr/mgmt/ec_host_cmd/backend.h>
+
+LOG_MODULE_REGISTER(cros_ec_heci, LOG_LEVEL_INF);
+
+int heci_send_mkbp_event(uint32_t *timestamp)
+{
+	int ret = ec_host_cmd_backend_heci_send_mkbp_event();
+
+	if (timestamp) {
+		*timestamp = __hw_clock_source_read();
+	}
+	return ret == 0 ? EC_SUCCESS : EC_ERROR_UNKNOWN;
+}
+
+#else /* !CONFIG_EC_HOST_CMD_BACKEND_HECI -- legacy ISHTP client */
 
 LOG_MODULE_REGISTER(cros_ec_heci, LOG_LEVEL_INF);
 
@@ -249,6 +275,8 @@ static int cros_ec_ishtp_client_init(void)
 }
 
 SYS_INIT(cros_ec_ishtp_client_init, APPLICATION, 99);
+
+#endif /* CONFIG_EC_HOST_CMD_BACKEND_HECI */
 
 static enum ec_status
 host_command_host_sleep_event(struct host_cmd_handler_args *args)
