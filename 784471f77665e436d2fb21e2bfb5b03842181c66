@@ -16,6 +16,29 @@
       "message": "Automatically set CQ+1 by AutoRunner. See go/chromeos-cqw:auto-runner-doc for details. \nReport Bugs/Feedback: go/cros-auto-runner-bug. \n",
       "revId": "784471f77665e436d2fb21e2bfb5b03842181c66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e51867d6_e680cd88",
+        "filename": "third_party/linux/METADATA",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-06-25T21:15:08Z",
+      "side": 1,
+      "message": "Can you add a comment after this to provide more context for people that only see the code?\n\ne.g.,\n\n```\n# EC repository only imports overflow.h from the Linux kernel.\n# It does not contain or use the cacheinfo subsystem, which \n# is the subject of CVE-2023-53254.\nmitigated_security_patch: \"CVE-2023-53254\" \n```",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 44
+      },
+      "revId": "784471f77665e436d2fb21e2bfb5b03842181c66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
