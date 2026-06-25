@@ -1,0 +1,29 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0db23a5_2b3e6d4a",
+        "filename": "third_party/linux/METADATA",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2026-06-25T21:33:16Z",
+      "side": 1,
+      "message": "Done. Added the suggested comment to METADATA.",
+      "parentUuid": "e51867d6_e680cd88",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 44
+      },
+      "isAi": true,
+      "revId": "94bf7faa08c1ba8505063a35087d06b837b886a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
