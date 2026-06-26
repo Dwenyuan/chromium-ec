@@ -22,6 +22,30 @@
       },
       "revId": "03daf178b206250430ca0cbf638dfee02f8a0716",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08d0f768_a6ce9094",
+        "filename": "zephyr/firmware_builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1531147
+      },
+      "writtenOn": "2026-06-26T14:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4620acf9_a453108b",
+      "range": {
+        "startLine": 850,
+        "startChar": 4,
+        "endLine": 851,
+        "endChar": 69
+      },
+      "revId": "03daf178b206250430ca0cbf638dfee02f8a0716",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
