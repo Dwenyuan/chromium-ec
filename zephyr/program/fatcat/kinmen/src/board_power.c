@@ -55,7 +55,7 @@ static int board_ap_power_action_g3_run(void *data)
 {
 	if (ap_pwrseq_sm_is_event_set(data, AP_PWRSEQ_EVENT_POWER_STARTUP)) {
 		power_signal_set(PWR_EN_PP5000_A, 1);
-
+#if 0
 		/* Indication to soc on recovery boot */
 		if (system_is_manual_recovery()) {
 			gpio_pin_set_dt(
@@ -66,7 +66,7 @@ static int board_ap_power_action_g3_run(void *data)
 				GPIO_DT_FROM_NODELABEL(gpio_cse_early_rec_sw),
 				0);
 		}
-
+#endif
 		update_ap_boot_time(ARAIL);
 	}
 

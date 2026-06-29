@@ -189,7 +189,6 @@
  * Aliases to common names
  */
 gpio_ec_pch_wake_odl: &gpio_ec_soc_wake_odl {};
-cse_early_rec_sw: &gpio_ec_soc_rec_switch_odl {};
 
 &pinctrl {
 	i2c3_clk_gph1_default: i2c3_clk_gph1_default {

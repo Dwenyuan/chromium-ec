@@ -186,9 +186,6 @@
 			gpios = <&gpioj 6 (GPIO_INPUT | GPIO_ACTIVE_LOW)>;
 			no-auto-init;
 		};
-		gpio_cse_early_rec_sw: cse_early_rec_sw {
-			gpios = <&gpioj 3 (GPIO_OUTPUT | GPIO_OPEN_DRAIN | GPIO_ACTIVE_HIGH | GPIO_OUTPUT_INIT_LOW)>;
-		};
 		/* The legacy system code requires GPIO_ENTERING_RW symbol */
 		ec-entering-rw {
 			enum-name = "GPIO_ENTERING_RW";
