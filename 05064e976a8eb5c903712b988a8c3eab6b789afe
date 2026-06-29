@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f955d456_59098c13",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 4219742
+      },
+      "writtenOn": "2026-06-29T01:59:57Z",
+      "side": 1,
+      "message": "Okay, Added.",
+      "parentUuid": "42322bfc_9144fdfd",
+      "revId": "05064e976a8eb5c903712b988a8c3eab6b789afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b7f4a9a2_67e30e76",
         "filename": "zephyr/drivers/fingerprint/fingerprint_ft98xx_private.h",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2026-06-26T12:05:00Z",
       "side": 1,
       "message": "Please add the new argument for the image buffer size.",
+      "revId": "05064e976a8eb5c903712b988a8c3eab6b789afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ee3405b_242b9763",
+        "filename": "zephyr/drivers/fingerprint/fingerprint_ft98xx_private.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 4219742
+      },
+      "writtenOn": "2026-06-29T01:59:57Z",
+      "side": 1,
+      "message": "Okay, Added.",
+      "parentUuid": "b7f4a9a2_67e30e76",
       "revId": "05064e976a8eb5c903712b988a8c3eab6b789afe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
