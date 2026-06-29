@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39c98dcc_33752d7b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-06-29T05:33:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f955d456_59098c13",
+      "revId": "05064e976a8eb5c903712b988a8c3eab6b789afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7f4a9a2_67e30e76",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Okay, Added.",
       "parentUuid": "b7f4a9a2_67e30e76",
+      "revId": "05064e976a8eb5c903712b988a8c3eab6b789afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cfa3675_f4b3d613",
+        "filename": "zephyr/drivers/fingerprint/fingerprint_ft98xx_private.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2026-06-29T05:33:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ee3405b_242b9763",
       "revId": "05064e976a8eb5c903712b988a8c3eab6b789afe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
