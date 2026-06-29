@@ -52,6 +52,24 @@
       "parentUuid": "e951b56c_86c9ec98",
       "revId": "ff07689c79d5ee3bee784bfe8bf868bc45cf31dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f86b3f6f_9b5bb8ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3879739
+      },
+      "writtenOn": "2026-06-29T13:30:36Z",
+      "side": 1,
+      "message": "After doing a repo sync, the error is no longer reproducible.",
+      "parentUuid": "82c79f4d_5c9e0b75",
+      "revId": "ff07689c79d5ee3bee784bfe8bf868bc45cf31dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
