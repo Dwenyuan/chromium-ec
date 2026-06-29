@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5b6e6ab_bc735eec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288462
+      },
+      "writtenOn": "2026-06-29T08:46:20Z",
+      "side": 1,
+      "message": "Changes: \nuse port-index-on-chip property instead of IT5271_CONNECTOR_NUMBER;\nadd it52xx_set_sbu_mux_mode \u0026 it52xx_get_sbu_mux_mode api",
+      "revId": "83a10c843c34c19483740c07273e3114faa6f465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
