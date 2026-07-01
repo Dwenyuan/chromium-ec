@@ -33,6 +33,24 @@
       "message": "The PS8815 has its own auto-sleep mechanism, so disabling the TCPC low-power mode on the board does not prevent the chip from entering low-power mode.\nFurthermore, the AC adapter becomes completely dead and unable to charge when plugged in.",
       "revId": "d8fd254a0ef887180b446bbb68e8ac7557cab7e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "732cdd13_34ff7172",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2026-07-01T15:07:55Z",
+      "side": 1,
+      "message": "Thanks for checking.",
+      "parentUuid": "a213dc47_0b886343",
+      "revId": "d8fd254a0ef887180b446bbb68e8ac7557cab7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
