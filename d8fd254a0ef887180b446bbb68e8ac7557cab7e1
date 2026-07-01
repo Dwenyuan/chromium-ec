@@ -16,6 +16,23 @@
       "message": "This is an alternative to the PS8815 unstick loop. They\u0027re both kind of hacks, and IDK which one will work better. I think the \"right\" way to do this would actually be to disable LPM as a feature on PS8815, and the other TCPC on marasov could still go into LPM.",
       "revId": "d8fd254a0ef887180b446bbb68e8ac7557cab7e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a213dc47_0b886343",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3496742
+      },
+      "writtenOn": "2026-07-01T05:58:44Z",
+      "side": 1,
+      "message": "The PS8815 has its own auto-sleep mechanism, so disabling the TCPC low-power mode on the board does not prevent the chip from entering low-power mode.\nFurthermore, the AC adapter becomes completely dead and unable to charge when plugged in.",
+      "revId": "d8fd254a0ef887180b446bbb68e8ac7557cab7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
