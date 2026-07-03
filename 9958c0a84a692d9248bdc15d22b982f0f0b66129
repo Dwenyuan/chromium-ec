@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bf1e59b_5af1665c",
+        "filename": "zephyr/program/bluey/mica/src/led.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1547258
+      },
+      "writtenOn": "2026-07-03T04:00:13Z",
+      "side": 1,
+      "message": "*lightbar_policy_alt.h* should be included by *lb_policy.h*, but not here. This will work once crrev.com/i/9491207 is merged. For now this is acceptable and we should do refactor later.",
+      "revId": "9958c0a84a692d9248bdc15d22b982f0f0b66129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
