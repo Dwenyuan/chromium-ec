@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec62836c_051e8e9a",
+        "filename": "test/run_device_tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1911,
+      "author": {
+        "id": 1530058
+      },
+      "writtenOn": "2026-07-06T18:46:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f693ce2_b7861c58",
+      "range": {
+        "startLine": 1910,
+        "startChar": 0,
+        "endLine": 1911,
+        "endChar": 19
+      },
+      "revId": "6c6089bc68e03d27d12fcc7e13f95e265e2116b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e63ad16_3ade4589",
+        "filename": "test/run_device_tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1911,
+      "author": {
+        "id": 1530058
+      },
+      "writtenOn": "2026-07-06T18:46:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3117b910_ebeec49b",
+      "range": {
+        "startLine": 1911,
+        "startChar": 0,
+        "endLine": 1911,
+        "endChar": 19
+      },
+      "revId": "6c6089bc68e03d27d12fcc7e13f95e265e2116b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92c538c5_6bc60ee5",
@@ -60,6 +108,30 @@
       "writtenOn": "2026-07-06T18:34:31Z",
       "side": 1,
       "message": "I think it\u0027s cleaner if we just have `build-only` here.",
+      "range": {
+        "startLine": 2124,
+        "startChar": 0,
+        "endLine": 2125,
+        "endChar": 23
+      },
+      "revId": "6c6089bc68e03d27d12fcc7e13f95e265e2116b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fcc3bab_ec9520f5",
+        "filename": "test/run_device_tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2125,
+      "author": {
+        "id": 1530058
+      },
+      "writtenOn": "2026-07-06T18:46:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92c538c5_6bc60ee5",
       "range": {
         "startLine": 2124,
         "startChar": 0,
