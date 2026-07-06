@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3117b910_ebeec49b",
+        "filename": "test/run_device_tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1911,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-06T18:34:31Z",
+      "side": 1,
+      "message": "Let\u0027s add a log message too since the test will be reported as \"passed\", even though it\u0027s not actually run:\n\n```\nlogging.info(\"Build complete. Skipping execution due to --build-only.\")\n```",
+      "range": {
+        "startLine": 1911,
+        "startChar": 0,
+        "endLine": 1911,
+        "endChar": 19
+      },
+      "revId": "6c6089bc68e03d27d12fcc7e13f95e265e2116b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f693ce2_b7861c58",
+        "filename": "test/run_device_tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1911,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-06T18:34:31Z",
+      "side": 1,
+      "message": "We should probably move this after the `if test.ro_image is not None:` below since technically that\u0027s part of the \"build\".",
+      "range": {
+        "startLine": 1910,
+        "startChar": 0,
+        "endLine": 1911,
+        "endChar": 19
+      },
+      "revId": "6c6089bc68e03d27d12fcc7e13f95e265e2116b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92c538c5_6bc60ee5",
+        "filename": "test/run_device_tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2125,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-06T18:34:31Z",
+      "side": 1,
+      "message": "I think it\u0027s cleaner if we just have `build-only` here.",
+      "range": {
+        "startLine": 2124,
+        "startChar": 0,
+        "endLine": 2125,
+        "endChar": 23
+      },
+      "revId": "6c6089bc68e03d27d12fcc7e13f95e265e2116b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
