@@ -19,6 +19,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70c17266_64535a14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-07-07T22:59:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "29f40bd8_632a08ed",
+      "revId": "f0e0f8aecfebe287867918670cce286c0da8c87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9e63d73_08186ed7",
@@ -33,6 +51,24 @@
       "side": 1,
       "message": "[Gerrit AI Review] You are absolutely correct that `std::span\u003cconst uint8_t, 32\u003e` lacks a default constructor, which unfortunately prevents FFF from compiling its history tracking structs.\n\nHowever, because C++ includes argument types in its name mangling, changing the mock\u0027s parameter to a dynamic span (`std::span\u003cconst uint8_t\u003e`) means you are creating a mock for a completely different function (an overload). The compiler sees `authenticate_fp_mode()` calling the function with a fixed-size span, so it links against the **real** `validate_request` in `fpsensor_auth_commands.cc` rather than this mock.\n\nAs a result, the real `validate_request` executes, inspects your dummy MAC (`{0xa5}`), and correctly returns an error (`EC_ERROR_ACCESS_DENIED` or `EC_ERROR_INVAL`). This causes your test to pass for the wrong reason! If you remove the `std::popcount` fix, the test will still pass.\n\nTo work around FFF\u0027s compilation limitation while still correctly overriding the symbol, you can use a manual mock instead:\n\n```cpp\n/* Manual mock to avoid FFF compilation issues with fixed-size spans */\nstatic int validate_request_call_count \u003d 0;\nstatic enum ec_error_list validate_request_return_val \u003d EC_SUCCESS;\n\nenum ec_error_list validate_request(\n\t\tstd::span\u003cconst uint8_t\u003e context,\n\t\tstd::span\u003cconst uint8_t\u003e operation,\n\t\tstd::span\u003cconst uint8_t, SHA256_DIGEST_LENGTH\u003e mac)\n{\n\tvalidate_request_call_count++;\n\treturn validate_request_return_val;\n}\n```\n\nBe sure to also update line 53 to use the new return value variable:\n```cpp\n\tvalidate_request_return_val \u003d EC_SUCCESS;\n```\n\nAnd update `fpsensor_state_before` (line 73) to reset the manual mock instead of using `RESET_FAKE`:\n```cpp\n\tvalidate_request_call_count \u003d 0;\n\tvalidate_request_return_val \u003d EC_SUCCESS;\n```",
       "isAi": true,
+      "revId": "f0e0f8aecfebe287867918670cce286c0da8c87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77dd8986_03c34c67",
+        "filename": "zephyr/test/fingerprint/task/src/fpsensor_state.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-07-07T22:59:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9e63d73_08186ed7",
       "revId": "f0e0f8aecfebe287867918670cce286c0da8c87b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
