@@ -22,6 +22,30 @@
       },
       "revId": "d069a46092179d0d28dd59569835fd0bbdba01f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a34384bb_68774a70",
+        "filename": "common/fpsensor/fpsensor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-07-07T22:14:18Z",
+      "side": 1,
+      "message": "created a separate CL for this:\nhttps://chromium-review.git.corp.google.com/c/chromiumos/platform/ec/+/8060804",
+      "parentUuid": "d74982b9_3d9ccf5d",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 32
+      },
+      "revId": "d069a46092179d0d28dd59569835fd0bbdba01f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
