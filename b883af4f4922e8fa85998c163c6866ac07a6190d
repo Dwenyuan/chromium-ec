@@ -1,0 +1,40 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6afc9330_9a7e311f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-07T20:25:26Z",
+      "side": 1,
+      "message": "[Gerrit AI Review] ✅ **LGTM with minor suggestions** — See inline comments for optional improvements. [[trajectory](go/traj/4e68af72-b0ca-49cc-9c30-9729a5827050)]\n\n**Review Summary**:\n* **Functionality**: The code correctly prevents enrollment when maximum capacity is reached and cleanly aborts the session, successfully resolving the issue identified in the previous patchset.\n* **Security**: Resolves a potential overflow risk by strictly enforcing `FP_MAX_FINGER_COUNT`.\n* **Style \u0026 Consistency**: The code matches the project conventions. (Left one minor inline comment regarding a typo).\n* **Testing**: The updated unit test accurately simulates hitting capacity mid-session and verifies both the correct MKBP event error code and the automatic teardown of the enrollment session.",
+      "isAi": true,
+      "revId": "b883af4f4922e8fa85998c163c6866ac07a6190d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f536f2f4_a7036149",
+        "filename": "zephyr/test/fingerprint/task/src/fpsensor_enroll.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-07T20:25:26Z",
+      "side": 1,
+      "message": "[Gerrit AI Review] Typo: `Artimoniously` -\u003e `Artificially`",
+      "isAi": true,
+      "revId": "b883af4f4922e8fa85998c163c6866ac07a6190d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
