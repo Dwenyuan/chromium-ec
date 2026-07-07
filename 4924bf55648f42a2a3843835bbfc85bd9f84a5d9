@@ -17,6 +17,52 @@
       "isAi": true,
       "revId": "4924bf55648f42a2a3843835bbfc85bd9f84a5d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d89036f0_fafdbff6",
+        "filename": "common/fpsensor/fpsensor_state.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-07T23:30:20Z",
+      "side": 1,
+      "message": "**Issue:**\nThe new check currently counts the bits of `flags_enabled`, which represents only the **newly requested** modes, rather than the resulting `mode` as a whole.\n\n```cpp\nif (std::popcount(flags_enabled \u0026 FP_MODES_WITH_AUTHENTICATION) \u003e 1) {\n    return EC_ERROR_ACCESS_DENIED;\n}\n\n```\n\nBecause of this, an attacker can bypass the patch by requesting the compound state across two sequential commands rather than one:\n\n1. **Request 1:** Client requests `mode \u003d FP_MODE_ENROLL_SESSION` (with a valid ENROLL MAC).\n*Result:* `flags_enabled` \u003d ENROLL. The popcount is 1. `sensor_mode` becomes ENROLL.\n2. **Request 2:** Client requests `mode \u003d FP_MODE_ENROLL_SESSION | FP_MODE_MATCH` (with a valid MATCH MAC).\n*Result:* `flags_changed` \u003d MATCH. `flags_enabled` \u003d MATCH. The popcount of `flags_enabled` is 1, so the check **passes**.\n\nBecause `flags_enabled` only contained `MATCH`, the ladder authenticates the MATCH MAC and allows the transition. `sensor_mode` is updated to `FP_MODE_ENROLL_SESSION | FP_MODE_MATCH`, putting the device exactly into the vulnerable compound state the patch intends to prevent.\n\n**Remediation:**\nEvaluate the popcount on the absolute `mode` payload rather than the diff (`flags_enabled`), ensuring the end state can never possess more than one authenticated flag.\n\n```cpp\n/*\n * Reject requests that would result in multiple auth-gated bits being set.\n * A single cryptographic MAC is tied to exactly one operation string.\n */\nif (std::popcount(mode \u0026 FP_MODES_WITH_AUTHENTICATION) \u003e 1) {\n    return EC_ERROR_ACCESS_DENIED; // or EC_ERROR_INVAL\n}\n\n```",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 2
+      },
+      "revId": "4924bf55648f42a2a3843835bbfc85bd9f84a5d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0fd45d5_2919e3dd",
+        "filename": "zephyr/test/fingerprint/task/src/fpsensor_state.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-07T23:30:20Z",
+      "side": 1,
+      "message": "**Issue 1: Missing Positive Test Case**\nThe test suite successfully verifies that the vulnerability is rejected (Negative Path), but it lacks a test ensuring that a standard, single-mode authenticated request succeeds (Positive Path).\n\n* **Remediation:** Add a test case like `test_single_fp_mode_auth_accepted` to ensure the `std::popcount` check doesn\u0027t inadvertently cause regressions on normal behavior.\n\n**Issue 2: Verify Two-Step Bypass Mitigation**\n\n* **Remediation:** Once the fix in section #1 is applied, add a test case to the Zephyr suite that intentionally attempts the two-step bypass outlined above to explicitly prove the state machine correctly defends against it.\n\n**Issue 3: Potential Null Pointer Dereference in Test**\nIn `fpsensor_state.cc` (test file):\n\n```cpp\nint rv \u003d ec_cmd_fp_mode_v1(NULL, \u0026params, \u0026response);\n\n```\n\n* **Remediation:** Check how the generated `ec_cmd_fp_mode_v1` wrapper handles a `NULL` `args` pointer. The actual implementation of `fp_command_mode` accesses `args-\u003eversion` and `args-\u003eparams`. Unless the Zephyr mock framework specifically intercepts this and synthesizes an `args` object, passing `NULL` here will likely cause a segmentation fault during execution.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 70
+      },
+      "revId": "4924bf55648f42a2a3843835bbfc85bd9f84a5d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
