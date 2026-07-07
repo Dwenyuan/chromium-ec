@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32b516fc_13dade50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-07T22:20:03Z",
+      "side": 1,
+      "message": "[Gerrit AI Review] ✅ **LGTM** — All checks pass. [[trajectory](go/traj/ee98b9e0-b69f-46c6-b223-d10c33dcd79b)]\n\n**Review Summary**\n- **Functionality**: The changes correctly add assertions to ensure the expected execution state of `mock_alg_enroll_finish`, verifying that the session is not prematurely cleared during transient failures and is correctly closed during terminal errors.\n- **Style**: The added code adheres to standard coding style guidelines and uses the standard testing macros correctly. The comments are clear and accurately describe the intent of the assertions.\n- **Security**: No security issues were introduced by this patch.\n- **Testing**: This patch enhances the existing unit tests by validating the internal state transitions.\n\nTAG\u003dagy\nCONV\u003d60dbbe14-1559-4a69-bd70-1a09763d9dd0",
+      "isAi": true,
+      "revId": "482088db3687415df149e66c86ceefb4eec249de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
