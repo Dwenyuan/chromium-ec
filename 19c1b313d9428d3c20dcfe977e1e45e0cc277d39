@@ -1,0 +1,40 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cac0473_a11380db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-07T21:43:14Z",
+      "side": 1,
+      "message": "[Gerrit AI Review] ❌ **Changes requested** — See inline comments for details. [[trajectory](go/traj/13a5e235-6bae-4b76-b62e-9f86e0bbc092)]\n\n### Review Summary\n**Functionality**: The logic correctly patches the flaw by identifying compound auth-gated mode requests and rejecting them immediately.\n**Security**: Resolves the authorization bypass issue by strictly enforcing one authenticated transition per MAC.\n**Style**: The logic is cleanly implemented and consistent with the codebase.\n**Testing**: ❌ The new unit test has a masking issue. Although it supplies a MAC, downstream cryptographic checks in `validate_request()` will unconditionally reject the dummy MAC if the popcount check is bypassed. This means the test cannot catch regressions if the popcount check is accidentally removed. See the inline comment for details.\n\nTAG\u003dagy\nCONV\u003d13a5e235-6bae-4b76-b62e-9f86e0bbc092",
+      "isAi": true,
+      "revId": "19c1b313d9428d3c20dcfe977e1e45e0cc277d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa831adb_c743b633",
+        "filename": "zephyr/test/fingerprint/task/src/fpsensor_state.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-07T21:43:14Z",
+      "side": 1,
+      "message": "[Gerrit AI Review] While the test correctly sends a `v1` request with a MAC payload, if the newly added popcount check is ever removed, the test will **still pass**. This is because `validate_request()` (called downstream) will independently return `EC_ERROR_ACCESS_DENIED` since `FP_AUTH_CHALLENGE_SET` is not set and the MAC is a dummy value.\n\nTo ensure this test correctly catches future regressions (i.e., fails if the popcount check is removed), consider mocking `validate_request()` to return `EC_SUCCESS` for this test suite. That way, the only reason the request gets denied is the compound mode check.",
+      "isAi": true,
+      "revId": "19c1b313d9428d3c20dcfe977e1e45e0cc277d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
