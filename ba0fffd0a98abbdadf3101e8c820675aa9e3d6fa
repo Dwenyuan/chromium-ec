@@ -1,0 +1,40 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2375a3ab_e32ae958",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-07T21:15:46Z",
+      "side": 1,
+      "message": "[Gerrit AI Review] ✅ **LGTM with minor suggestions** — See inline comments for optional improvements. [[trajectory](go/traj/19c26c56-c55e-4b3d-b46c-0c5bc8206bf7)]\n\n### Review Summary\n**Functionality**: The code correctly identifies and rejects compound auth-gated mode requests, patching the logic flaw described in the CL.\n**Security**: Successfully resolves a potential authorization bypass by strictly enforcing that a single MAC cannot authorize multiple auth-gated modes simultaneously.\n**Style**: The logic is cleanly implemented and consistent with the surrounding EC codebase.\n**Testing**: The new test correctly asserts that a compound request is rejected, but it currently relies on a v0 request. Since v0 requests lack a MAC, it is rejected by the pre-existing missing MAC check rather than the new popcount logic. An inline suggestion is provided to make the test more robust.\n\nTAG\u003dagy\nCONV\u003dc6e23b4c-5923-4b59-b7fc-b7bde669c520",
+      "isAi": true,
+      "revId": "ba0fffd0a98abbdadf3101e8c820675aa9e3d6fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0eacd85_190d28e8",
+        "filename": "zephyr/test/fingerprint/task/src/fpsensor_state.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-07T21:15:46Z",
+      "side": 1,
+      "message": "[Gerrit AI Review] Since `params` is declared as `struct ec_params_fp_mode` (which is a v0 request without a MAC), this request will not have a MAC associated with it (`mac \u003d std::nullopt`).\n\nBecause of the `!mac.has_value()` check in `authenticate_fp_mode` that executes right after your new logic, this test will return `EC_RES_ACCESS_DENIED` even if you remove the new popcount check entirely.\n\nTo ensure this test correctly exercises the fix and catches regressions, consider:\n1. Using a `v1` request (`struct ec_params_fp_mode_v1`) with a dummy MAC.\n2. Mocking `validate_request` to return `EC_SUCCESS` (or asserting its call count remains 0). This ensures the rejection happens specifically because of the compound mode check rather than failing a subsequent MAC validation.",
+      "isAi": true,
+      "revId": "ba0fffd0a98abbdadf3101e8c820675aa9e3d6fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
