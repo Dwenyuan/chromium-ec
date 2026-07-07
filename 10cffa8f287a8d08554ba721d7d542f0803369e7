@@ -19,6 +19,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9587389d_093c5d79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-07-07T23:11:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e6e6d058_5d4fa09f",
+      "revId": "10cffa8f287a8d08554ba721d7d542f0803369e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a9f8eef_51a935d2",
@@ -33,6 +51,24 @@
       "side": 1,
       "message": "[Gerrit AI Review] `__attribute__((weak))` does the exact opposite of what the comment claims. A weak symbol tells the linker to prioritize a *strong* symbol (like the real `validate_request` in `fpsensor_auth_commands.cc`) over this mock. \n\nBecause the real function is strong and this mock is weak, the linker is still choosing the real function! The mock is completely ignored, `validate_request_call_count` stays at `0`, and the real function rejects your dummy MAC, causing the test to pass for the wrong reason.\n\nTo fix this, simply remove `__attribute__((weak))` so this mock becomes a normal strong symbol:\n```cpp\nenum ec_error_list validate_request(std::span\u003cconst uint8_t\u003e context,\n```\nIn Zephyr tests, test object files are linked before the production static library archive, so a strong symbol here will correctly shadow the production function without causing a multiple definition error.",
       "isAi": true,
+      "revId": "10cffa8f287a8d08554ba721d7d542f0803369e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "662b916d_a730d801",
+        "filename": "zephyr/test/fingerprint/task/src/fpsensor_state.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-07-07T23:11:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a9f8eef_51a935d2",
       "revId": "10cffa8f287a8d08554ba721d7d542f0803369e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
