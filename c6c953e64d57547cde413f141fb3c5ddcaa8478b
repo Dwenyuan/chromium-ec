@@ -1,0 +1,58 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5691213d_ebcae195",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-07T18:39:14Z",
+      "side": 1,
+      "message": "[Gerrit AI Review] ❌ **Changes requested** — See inline comments for details. [[trajectory](go/traj/f8236fff-8daf-4cc3-94df-50a778a4aa61)]\n\n**Review Summary**:\n* **Functionality**: The logic correctly identifies the edge case where `templ_valid` reaches capacity during enrollment. However, there is a missing step to cleanly abort the session by clearing the `FP_MODE_ENROLL_SESSION` flag.\n* **Security**: The fix successfully hardens the code against a potential buffer overflow that could occur if `global_context.templ_valid` reaches max capacity while an enrollment session is active.\n* **Style \u0026 Consistency**: The code matches the project\u0027s existing style and correctly returns an internal error code.\n* **Testing**: The added unit test fails to exercise the new code. The `ec_cmd_fp_mode` test command is rejected by an earlier capacity check in `validate_fp_mode` before it reaches `fp_process_enroll`. The test needs to be updated to trigger the new logic directly.",
+      "isAi": true,
+      "revId": "c6c953e64d57547cde413f141fb3c5ddcaa8478b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b60025e7_bc450e40",
+        "filename": "common/fpsensor/fpsensor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-07T18:39:14Z",
+      "side": 1,
+      "message": "[Gerrit AI Review] When returning this error, the `FP_MODE_ENROLL_SESSION` flag remains active in `global_context.sensor_mode` (since it\u0027s not cleared here). This means the sensor remains stuck in an enrollment session state and will continue to attempt (and reject) enrollment on subsequent finger touches.\n\nWhile other enrollment errors (like a bad image) also return early without clearing the session to let the user try again, reaching maximum capacity is a terminal error. Consider whether `global_context.sensor_mode \u0026\u003d ~FP_MODE_ENROLL_SESSION;` (and `enroll_session \u0026\u003d ~FP_MODE_ENROLL_SESSION;`) should be explicitly cleared here to safely abort the session and prevent further processing.",
+      "isAi": true,
+      "revId": "c6c953e64d57547cde413f141fb3c5ddcaa8478b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cd90653_778d746a",
+        "filename": "zephyr/test/fingerprint/task/src/fpsensor_enroll.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-07T18:39:14Z",
+      "side": 1,
+      "message": "[Gerrit AI Review] This test does not actually exercise the new capacity check added to `fp_process_enroll()`.\n\nThe `ec_cmd_fp_mode` function delegates to `fp_set_sensor_mode`, which calls `validate_fp_mode` in `fpsensor_state.cc`. `validate_fp_mode` already has an existing check that returns `EC_ERROR_INVAL` when `FP_MODE_ENROLL_SESSION` is requested and `global_context.templ_valid \u003e\u003d FP_MAX_FINGER_COUNT`. As a result, this test will pass even if you completely remove your changes in `fpsensor.cc`.\n\nTo properly test the new logic in `fp_process_enroll`, you should:\n1. Start an enrollment session with `global_context.templ_valid \u003c FP_MAX_FINGER_COUNT` (so `ec_cmd_fp_mode` succeeds).\n2. Manually set `global_context.templ_valid \u003d FP_MAX_FINGER_COUNT` *after* the session is active (simulating a concurrent template load or confirmation).\n3. Simulate a finger touch to invoke the `fp_process_enroll` path (e.g., via `mock_alg_enroll_step_fake` and `fingerprint_run_callback`, similar to how it is done in `test_enroll_step`).\n4. Verify that the resulting MKBP event is `EC_MKBP_FP_ENROLL` with error code `EC_MKBP_FP_ERR_ENROLL_INTERNAL`.",
+      "isAi": true,
+      "revId": "c6c953e64d57547cde413f141fb3c5ddcaa8478b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
