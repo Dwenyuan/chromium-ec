@@ -17,6 +17,29 @@
       "isAi": true,
       "revId": "482088db3687415df149e66c86ceefb4eec249de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc6ed3f2_e32cac15",
+        "filename": "zephyr/test/fingerprint/task/src/fpsensor_enroll.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-07T23:38:20Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we add the check to all the tests in this file? I think they\u0027re all doing enrollment?",
+      "range": {
+        "startLine": 403,
+        "startChar": 0,
+        "endLine": 403,
+        "endChar": 60
+      },
+      "revId": "482088db3687415df149e66c86ceefb4eec249de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
