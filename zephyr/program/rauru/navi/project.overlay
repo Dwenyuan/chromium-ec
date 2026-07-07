@@ -19,6 +19,13 @@
 #include <cros/thermistor/thermistor.dtsi>
 
 / {
+	named-bbram-regions {
+		board-batt-keep {
+		offset = <0x10>;
+		size = <0x04>;
+		};
+	};
+
 	aliases {
 		tcs3400-int = &als_clear;
 	};
