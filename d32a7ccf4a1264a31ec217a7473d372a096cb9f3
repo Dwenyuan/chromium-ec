@@ -1,0 +1,58 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "834551cf_8e782beb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-07T20:30:29Z",
+      "side": 1,
+      "message": "[Gerrit AI Review] ❌ **Changes requested** — See inline comments for details.\n\n**Review Summary**:\n* **Functionality**: The logic correctly identifies the capacity limit and aborts the session, but fails to notify the underlying fingerprint algorithm that the session has been aborted (via `fp_enrollment_finish(nullptr)`), potentially leaving it in a dangling state.\n* **Security**: Resolves a potential overflow risk by strictly enforcing `FP_MAX_FINGER_COUNT`.\n* **Style \u0026 Consistency**: The code matches the project conventions.\n* **Testing**: The test successfully verifies the session is torn down but should also verify that the algorithm\u0027s state was correctly finalized.\n\nTAG\u003dagy\nCONV\u003db78f1e97-e3b7-44c1-8922-e852f37e7eb9",
+      "isAi": true,
+      "revId": "d32a7ccf4a1264a31ec217a7473d372a096cb9f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b188e6e_a083cfbe",
+        "filename": "common/fpsensor/fpsensor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-07T20:30:29Z",
+      "side": 1,
+      "message": "[Gerrit AI Review] By clearing `enroll_session` directly here without calling `fp_enrollment_finish(nullptr)`, you bypass the cleanup logic in `fp_task`. Since `enroll_session` is now 0, if the host subsequently sends a command to stop the enrollment session, `fp_task` will evaluate `(mode ^ enroll_session) \u0026 FP_MODE_ENROLL_SESSION` as false and will *not* call `fp_enrollment_finish(nullptr)`. This leaves the underlying algorithm in a dangling enrollment state.\n\nYou should explicitly abort the algorithm\u0027s enrollment state by calling `fp_enrollment_finish(nullptr)` before clearing the flags.\n\n```cpp\n\t\tfp_enrollment_finish(nullptr);\n\t\tglobal_context.sensor_mode \u0026\u003d ~FP_MODE_ENROLL_SESSION;\n\t\tenroll_session \u0026\u003d ~FP_MODE_ENROLL_SESSION;\n```",
+      "isAi": true,
+      "revId": "d32a7ccf4a1264a31ec217a7473d372a096cb9f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6099506a_7dfa6669",
+        "filename": "zephyr/test/fingerprint/task/src/fpsensor_enroll.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-07T20:30:29Z",
+      "side": 1,
+      "message": "[Gerrit AI Review] To ensure the algorithm\u0027s state is properly cleaned up when the session is automatically aborted, please assert that `enroll_finish` was called.\n\n```cpp\n\tzassert_equal(mock_alg_enroll_finish_fake.call_count, 1,\n\t\t      \"Algorithm enrollment state should be aborted\");\n```",
+      "isAi": true,
+      "revId": "d32a7ccf4a1264a31ec217a7473d372a096cb9f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
