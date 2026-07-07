@@ -21,6 +21,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4943b19d_e1f53457",
+        "filename": "common/fpsensor/fpsensor_state.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-07T21:50:12Z",
+      "side": 1,
+      "message": "I think you can use `std::popcount` since we\u0027re compiling with C++23.",
+      "range": {
+        "startLine": 271,
+        "startChar": 5,
+        "endLine": 271,
+        "endChar": 23
+      },
+      "revId": "19c1b313d9428d3c20dcfe977e1e45e0cc277d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa831adb_c743b633",
         "filename": "zephyr/test/fingerprint/task/src/fpsensor_state.cc",
         "patchSetId": 2
