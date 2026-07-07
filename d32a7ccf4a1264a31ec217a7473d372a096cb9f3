@@ -19,6 +19,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59fb2ef4_232d8d3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-07-07T20:36:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "834551cf_8e782beb",
+      "revId": "d32a7ccf4a1264a31ec217a7473d372a096cb9f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b188e6e_a083cfbe",
@@ -37,6 +55,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b13703ef_a48c42e4",
+        "filename": "common/fpsensor/fpsensor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-07-07T20:36:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b188e6e_a083cfbe",
+      "revId": "d32a7ccf4a1264a31ec217a7473d372a096cb9f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6099506a_7dfa6669",
@@ -51,6 +87,24 @@
       "side": 1,
       "message": "[Gerrit AI Review] To ensure the algorithm\u0027s state is properly cleaned up when the session is automatically aborted, please assert that `enroll_finish` was called.\n\n```cpp\n\tzassert_equal(mock_alg_enroll_finish_fake.call_count, 1,\n\t\t      \"Algorithm enrollment state should be aborted\");\n```",
       "isAi": true,
+      "revId": "d32a7ccf4a1264a31ec217a7473d372a096cb9f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e9c99d8_1a3b010d",
+        "filename": "zephyr/test/fingerprint/task/src/fpsensor_enroll.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-07-07T20:36:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6099506a_7dfa6669",
       "revId": "d32a7ccf4a1264a31ec217a7473d372a096cb9f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
