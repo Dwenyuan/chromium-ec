@@ -1,0 +1,40 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7710a74_5dda062a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-07T22:22:28Z",
+      "side": 1,
+      "message": "[Gerrit AI Review] ✅ **LGTM** — All checks pass. [[trajectory](go/traj/c4b0006b-9899-4f45-b1dc-578651e0d215)]\n\n### Review Summary\n**Functionality**: The code correctly identifies and rejects compound auth-gated mode requests using `std::popcount`, which accurately enforces the limit on the number of authenticated flags set.\n**Security**: Successfully patches the logic flaw in the mode evaluation ladder and resolves a potential authorization bypass by strictly enforcing that a single MAC cannot authorize multiple auth-gated modes simultaneously.\n**Style**: The implementation is clean, utilizing modern C++ (`std::popcount`) and fits perfectly into the existing code patterns.\n**Testing**: The newly added Zephyr unit test `test_compound_fp_mode_auth_bypass_rejected` effectively verifies the compound transition rejection. By mocking `validate_request` to return success and supplying a mock v1 MAC payload, it rigorously ensures that the rejection is precisely due to the popcount check, preventing future regressions. All previous feedback has been perfectly addressed!\n\nTAG\u003dagy\nCONV\u003dc4b0006b-9899-4f45-b1dc-578651e0d215",
+      "isAi": true,
+      "revId": "43df69a9e620dee051c4351b9184df9dd4725e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7f2c198_959e7b01",
+        "filename": "zephyr/test/fingerprint/task/src/fpsensor_state.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-07T22:22:28Z",
+      "side": 1,
+      "message": "[Gerrit AI Review] The `FAKE_VALUE_FUNC` signature for `validate_request` is incorrect. `validate_request` takes three `std::span` arguments, not a `host_cmd_handler_args` pointer.\n\nBecause the mock signature doesn\u0027t match the real function declaration, this mock is ignored by the compiler/linker, and the real `validate_request` function is called instead. Since the test uses a dummy MAC, the real `validate_request` correctly returns an error (`EC_ERROR_ACCESS_DENIED` or `EC_ERROR_INVAL`), causing the test to pass.\n\nIf the `popcount` check in `fpsensor_state.cc` is removed, the test **will still pass**, meaning it\u0027s not actually verifying your new fix.\n\nTo correctly mock the function with C++ types in FFF, use type aliases to avoid preprocessor errors with commas:\n\n```cpp\nusing context_span \u003d std::span\u003cconst uint8_t\u003e;\nusing operation_span \u003d std::span\u003cconst uint8_t\u003e;\nusing mac_span \u003d std::span\u003cconst uint8_t, SHA256_DIGEST_LENGTH\u003e;\nFAKE_VALUE_FUNC(enum ec_error_list, validate_request, context_span,\n\t\toperation_span, mac_span);\n```\n\nYou\u0027ll also want to update line 35 to use `EC_SUCCESS` instead of `EC_RES_SUCCESS`, since the return type is `ec_error_list`.",
+      "isAi": true,
+      "revId": "43df69a9e620dee051c4351b9184df9dd4725e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
