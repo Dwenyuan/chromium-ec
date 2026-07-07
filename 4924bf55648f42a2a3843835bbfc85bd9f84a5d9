@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0fae3b0_b4a05333",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-07T23:13:33Z",
+      "side": 1,
+      "message": "[Gerrit AI Review] ✅ **LGTM** — All checks pass. [[trajectory](go/traj/e5dfbab1-355a-4a75-9654-eb68624f390c)]\n\n### Review Summary\n**Functionality**: The code correctly identifies and rejects compound auth-gated mode requests using `std::popcount`, which accurately enforces the limit on the number of authenticated flags set.\n**Security**: Successfully patches the logic flaw in the mode evaluation ladder and resolves a potential authorization bypass by strictly enforcing that a single MAC cannot authorize multiple auth-gated modes simultaneously.\n**Style**: The implementation is clean, utilizing modern C++ (`std::popcount`) and fits perfectly into the existing code patterns.\n**Testing**: The Zephyr unit test `test_compound_fp_mode_auth_bypass_rejected` effectively verifies the compound transition rejection. By utilizing a manual mock for `validate_request` as suggested in previous iterations, the test rigorously ensures that the rejection is specifically due to the popcount check, preventing future regressions. All previous feedback has been perfectly addressed!\n\nTAG\u003dagy\nCONV\u003de5dfbab1-355a-4a75-9654-eb68624f390c",
+      "isAi": true,
+      "revId": "4924bf55648f42a2a3843835bbfc85bd9f84a5d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
