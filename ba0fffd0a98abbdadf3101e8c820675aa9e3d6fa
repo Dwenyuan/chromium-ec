@@ -19,6 +19,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca7bf67d_407ae097",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-07-07T21:39:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2375a3ab_e32ae958",
+      "revId": "ba0fffd0a98abbdadf3101e8c820675aa9e3d6fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0eacd85_190d28e8",
@@ -33,6 +51,24 @@
       "side": 1,
       "message": "[Gerrit AI Review] Since `params` is declared as `struct ec_params_fp_mode` (which is a v0 request without a MAC), this request will not have a MAC associated with it (`mac \u003d std::nullopt`).\n\nBecause of the `!mac.has_value()` check in `authenticate_fp_mode` that executes right after your new logic, this test will return `EC_RES_ACCESS_DENIED` even if you remove the new popcount check entirely.\n\nTo ensure this test correctly exercises the fix and catches regressions, consider:\n1. Using a `v1` request (`struct ec_params_fp_mode_v1`) with a dummy MAC.\n2. Mocking `validate_request` to return `EC_SUCCESS` (or asserting its call count remains 0). This ensures the rejection happens specifically because of the compound mode check rather than failing a subsequent MAC validation.",
       "isAi": true,
+      "revId": "ba0fffd0a98abbdadf3101e8c820675aa9e3d6fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f59eae5_2cedd2c3",
+        "filename": "zephyr/test/fingerprint/task/src/fpsensor_state.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-07-07T21:39:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0eacd85_190d28e8",
       "revId": "ba0fffd0a98abbdadf3101e8c820675aa9e3d6fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
