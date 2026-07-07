@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cd43740_28ef899d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-07-07T20:22:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5691213d_ebcae195",
+      "revId": "c6c953e64d57547cde413f141fb3c5ddcaa8478b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b60025e7_bc450e40",
@@ -54,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2af7bbdd_f482ce56",
+        "filename": "common/fpsensor/fpsensor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-07-07T20:22:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b60025e7_bc450e40",
+      "revId": "c6c953e64d57547cde413f141fb3c5ddcaa8478b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cd90653_778d746a",
@@ -68,6 +104,24 @@
       "side": 1,
       "message": "[Gerrit AI Review] This test does not actually exercise the new capacity check added to `fp_process_enroll()`.\n\nThe `ec_cmd_fp_mode` function delegates to `fp_set_sensor_mode`, which calls `validate_fp_mode` in `fpsensor_state.cc`. `validate_fp_mode` already has an existing check that returns `EC_ERROR_INVAL` when `FP_MODE_ENROLL_SESSION` is requested and `global_context.templ_valid \u003e\u003d FP_MAX_FINGER_COUNT`. As a result, this test will pass even if you completely remove your changes in `fpsensor.cc`.\n\nTo properly test the new logic in `fp_process_enroll`, you should:\n1. Start an enrollment session with `global_context.templ_valid \u003c FP_MAX_FINGER_COUNT` (so `ec_cmd_fp_mode` succeeds).\n2. Manually set `global_context.templ_valid \u003d FP_MAX_FINGER_COUNT` *after* the session is active (simulating a concurrent template load or confirmation).\n3. Simulate a finger touch to invoke the `fp_process_enroll` path (e.g., via `mock_alg_enroll_step_fake` and `fingerprint_run_callback`, similar to how it is done in `test_enroll_step`).\n4. Verify that the resulting MKBP event is `EC_MKBP_FP_ENROLL` with error code `EC_MKBP_FP_ERR_ENROLL_INTERNAL`.",
       "isAi": true,
+      "revId": "c6c953e64d57547cde413f141fb3c5ddcaa8478b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bbc9cf1_c082cac4",
+        "filename": "zephyr/test/fingerprint/task/src/fpsensor_enroll.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-07-07T20:22:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cd90653_778d746a",
       "revId": "c6c953e64d57547cde413f141fb3c5ddcaa8478b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
