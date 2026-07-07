@@ -19,6 +19,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3446986e_d325f789",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-07-07T20:27:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6afc9330_9a7e311f",
+      "revId": "b883af4f4922e8fa85998c163c6866ac07a6190d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f536f2f4_a7036149",
@@ -33,6 +51,24 @@
       "side": 1,
       "message": "[Gerrit AI Review] Typo: `Artimoniously` -\u003e `Artificially`",
       "isAi": true,
+      "revId": "b883af4f4922e8fa85998c163c6866ac07a6190d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15dae6bf_dc6ed9de",
+        "filename": "zephyr/test/fingerprint/task/src/fpsensor_enroll.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-07-07T20:27:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f536f2f4_a7036149",
       "revId": "b883af4f4922e8fa85998c163c6866ac07a6190d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
