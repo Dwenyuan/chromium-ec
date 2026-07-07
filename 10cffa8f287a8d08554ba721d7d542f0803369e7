@@ -1,0 +1,40 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6e6d058_5d4fa09f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-07T23:02:20Z",
+      "side": 1,
+      "message": "[Gerrit AI Review] ❌ **Changes requested** — See inline comments for details. [[trajectory](go/traj/dc741c25-54a6-41ad-9ae1-67e22151f776)]\n\n### Review Summary\n**Functionality**: The logic properly identifies and rejects compound auth-gated mode requests using `std::popcount`, addressing the logic flaw.\n**Security**: Resolves the authorization bypass issue by strictly enforcing one authenticated transition per MAC.\n**Style**: The fix is clean and well-integrated.\n**Testing**: ❌ The new unit test\u0027s manual mock is marked as `__attribute__((weak))`, which causes the linker to prioritize the strong symbol (the real production function) over it. As a result, the mock is ignored, the real function evaluates and rejects the dummy MAC, and the test still passes even if the `popcount` check is removed. See the inline comment for the fix.\n\nTAG\u003dagy\nCONV\u003d87f6d9b9-1510-4405-b68f-364f7413fbd2",
+      "isAi": true,
+      "revId": "10cffa8f287a8d08554ba721d7d542f0803369e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a9f8eef_51a935d2",
+        "filename": "zephyr/test/fingerprint/task/src/fpsensor_state.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-07T23:02:20Z",
+      "side": 1,
+      "message": "[Gerrit AI Review] `__attribute__((weak))` does the exact opposite of what the comment claims. A weak symbol tells the linker to prioritize a *strong* symbol (like the real `validate_request` in `fpsensor_auth_commands.cc`) over this mock. \n\nBecause the real function is strong and this mock is weak, the linker is still choosing the real function! The mock is completely ignored, `validate_request_call_count` stays at `0`, and the real function rejects your dummy MAC, causing the test to pass for the wrong reason.\n\nTo fix this, simply remove `__attribute__((weak))` so this mock becomes a normal strong symbol:\n```cpp\nenum ec_error_list validate_request(std::span\u003cconst uint8_t\u003e context,\n```\nIn Zephyr tests, test object files are linked before the production static library archive, so a strong symbol here will correctly shadow the production function without causing a multiple definition error.",
+      "isAi": true,
+      "revId": "10cffa8f287a8d08554ba721d7d542f0803369e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
