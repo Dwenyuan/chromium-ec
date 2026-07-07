@@ -19,6 +19,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e5c90b1_d7dede57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-07-07T21:57:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3cac0473_a11380db",
+      "revId": "19c1b313d9428d3c20dcfe977e1e45e0cc277d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4943b19d_e1f53457",
@@ -32,6 +50,30 @@
       "writtenOn": "2026-07-07T21:50:12Z",
       "side": 1,
       "message": "I think you can use `std::popcount` since we\u0027re compiling with C++23.",
+      "range": {
+        "startLine": 271,
+        "startChar": 5,
+        "endLine": 271,
+        "endChar": 23
+      },
+      "revId": "19c1b313d9428d3c20dcfe977e1e45e0cc277d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50b8a9bd_87031a9b",
+        "filename": "common/fpsensor/fpsensor_state.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-07-07T21:57:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4943b19d_e1f53457",
       "range": {
         "startLine": 271,
         "startChar": 5,
@@ -56,6 +98,24 @@
       "side": 1,
       "message": "[Gerrit AI Review] While the test correctly sends a `v1` request with a MAC payload, if the newly added popcount check is ever removed, the test will **still pass**. This is because `validate_request()` (called downstream) will independently return `EC_ERROR_ACCESS_DENIED` since `FP_AUTH_CHALLENGE_SET` is not set and the MAC is a dummy value.\n\nTo ensure this test correctly catches future regressions (i.e., fails if the popcount check is removed), consider mocking `validate_request()` to return `EC_SUCCESS` for this test suite. That way, the only reason the request gets denied is the compound mode check.",
       "isAi": true,
+      "revId": "19c1b313d9428d3c20dcfe977e1e45e0cc277d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19f7fa70_75006cdf",
+        "filename": "zephyr/test/fingerprint/task/src/fpsensor_state.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-07-07T21:57:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa831adb_c743b633",
       "revId": "19c1b313d9428d3c20dcfe977e1e45e0cc277d39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
