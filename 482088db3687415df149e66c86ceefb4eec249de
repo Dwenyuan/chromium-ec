@@ -21,6 +21,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8cfe588_15fa5bb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-07T23:39:44Z",
+      "side": 1,
+      "message": "Can we put this change before https://crrev.com/c/8058444? It will help ensure the state is correct before we make the new changes added in https://crrev.com/c/8058444.",
+      "revId": "482088db3687415df149e66c86ceefb4eec249de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc6ed3f2_e32cac15",
         "filename": "zephyr/test/fingerprint/task/src/fpsensor_enroll.cc",
         "patchSetId": 2
