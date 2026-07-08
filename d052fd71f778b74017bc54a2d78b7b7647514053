@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38c1f518_b2bf668b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-08T00:21:02Z",
+      "side": 1,
+      "message": "[Gerrit AI Review] ✅ **LGTM** — All checks pass. [[trajectory](go/traj/9e5d4233-bde5-4b13-9ec7-2c00775e6af3)]\n\n### Review Summary\n**Functionality**: The code correctly uses `std::popcount` to detect and reject compound auth-gated mode requests. The logic operates on the absolute `mode` payload rather than the diff (`flags_enabled`), thoroughly addressing the logic flaw.\n**Security**: The patch effectively mitigates the authorization bypass by enforcing that a single MAC can only authorize one auth-gated mode transition at a time. The state transition logic correctly defends against a two-step bypass.\n**Style**: The fix is cleanly implemented and nicely utilizes C++23 features (`std::popcount`). The tests are well-documented and thoughtfully architected.\n**Testing**: The Zephyr unit test suite has been perfectly updated. The manual mock works correctly and acts as a strong symbol to cleanly override the production function, bypassing the FFF limitations with fixed-size spans. The newly added positive path test and two-step bypass mitigation test ensure robust coverage and will prevent regressions. Excellent work addressing all the feedback!\n\nTAG\u003dagy\nCONV\u003d0ff5fe9a-b222-4176-975d-b336023bd2fd",
+      "isAi": true,
+      "revId": "d052fd71f778b74017bc54a2d78b7b7647514053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
