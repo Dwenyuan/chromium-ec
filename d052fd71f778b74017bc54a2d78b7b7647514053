@@ -17,6 +17,23 @@
       "isAi": true,
       "revId": "d052fd71f778b74017bc54a2d78b7b7647514053",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae3da61e_1ca20068",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-07-08T19:00:43Z",
+      "side": 1,
+      "message": "@tomhughes@chromium.org\nI am able to enroll up to 3 fingers and match successful on Karis (buccaneer) with an ec-legacy firmware built with this changes",
+      "revId": "d052fd71f778b74017bc54a2d78b7b7647514053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
