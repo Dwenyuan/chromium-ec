@@ -56,6 +56,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8335851f_59a40721",
+        "filename": "common/fpsensor/fpsensor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-08T22:20:10Z",
+      "side": 1,
+      "message": "I think both points below make sense. I wonder if a simpler fix would be to reject it in the handler for `EC_CMD_FP_MODE` as suggested. Then we could still keep this check as a defense-in-depth as a followup CL.\n\n----\n\n**1. Late Validation Causes Poor User Experience (UX)**\n\n* **Issue:** The capacity check is implemented in `fp_process_enroll()`. This function is triggered by an interrupt *after* the user places their finger on the sensor. This means the host (OS) has already successfully put the sensor into `FP_MODE_ENROLL_SESSION`, prompted the user to touch the sensor, and only upon physical interaction does the enrollment fail with an internal error.\n* **Suggestion:** The defense-in-depth here is good, but the primary guardrail should be placed in the handler for `EC_CMD_FP_MODE`. If the host attempts to set `FP_MODE_ENROLL_SESSION` while `global_context.templ_valid \u003e\u003d FP_MAX_FINGER_COUNT`, the command itself should be rejected immediately (e.g., returning `EC_RES_UNAVAILABLE` or `EC_RES_OVERFLOW`).\n\n**2. Potential Null Pointer Dereference in Vendor Library**\n\n* **Issue:** The patch calls `fp_enrollment_finish(nullptr);` to abort the session. Because `global_context.templ_valid` is at its maximum, `fp_template[global_context.templ_valid]` would cause an out-of-bounds read, so passing `nullptr` makes logical sense. However, `fp_enrollment_finish()` interfaces with proprietary fingerprint algorithm libraries. You must verify that the specific vendor library implementation safely handles a `NULL` pointer as an \"abort\" signal.\n* **Suggestion:** Check the API contract for the algorithm library. If it expects a valid memory buffer to write a template into regardless of the session state, passing `nullptr` will cause a crash. If the library has a dedicated abort function (e.g., `fp_enrollment_abort()`), use that instead. If it does safely handle `nullptr`, consider adding a brief comment: `/* Pass nullptr to signal session abort to the algorithm */`.",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 2
+      },
+      "revId": "b642fc06d0489ffa1ec579a8f177f393321c11b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5801ed09_6f3493af",
         "filename": "zephyr/test/fingerprint/task/src/fpsensor_enroll.cc",
         "patchSetId": 9
