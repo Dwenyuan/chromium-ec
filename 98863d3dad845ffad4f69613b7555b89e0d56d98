@@ -17,6 +17,24 @@
       "isAi": true,
       "revId": "98863d3dad845ffad4f69613b7555b89e0d56d98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4964cef_af1217fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-07-08T00:55:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a61c3514_0a5c1f22",
+      "revId": "98863d3dad845ffad4f69613b7555b89e0d56d98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
