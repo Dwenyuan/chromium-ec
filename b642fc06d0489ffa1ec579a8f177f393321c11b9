@@ -134,6 +134,30 @@
       },
       "revId": "b642fc06d0489ffa1ec579a8f177f393321c11b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d254f9c3_f9ec11de",
+        "filename": "zephyr/test/fingerprint/task/src/fpsensor_enroll.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-07-08T22:39:22Z",
+      "side": 1,
+      "message": "added in https://chromium-review.git.corp.google.com/c/chromiumos/platform/ec/+/8066692/1",
+      "parentUuid": "5801ed09_6f3493af",
+      "range": {
+        "startLine": 579,
+        "startChar": 0,
+        "endLine": 580,
+        "endChar": 32
+      },
+      "revId": "b642fc06d0489ffa1ec579a8f177f393321c11b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
