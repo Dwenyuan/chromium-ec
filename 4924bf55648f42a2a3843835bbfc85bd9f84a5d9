@@ -19,6 +19,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ebcfef1_15693fc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-07-08T00:18:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e0fae3b0_b4a05333",
+      "revId": "4924bf55648f42a2a3843835bbfc85bd9f84a5d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d89036f0_fafdbff6",
@@ -42,6 +60,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "330380ee_cbe5e29f",
+        "filename": "common/fpsensor/fpsensor_state.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-07-08T00:18:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d89036f0_fafdbff6",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 2
+      },
+      "revId": "4924bf55648f42a2a3843835bbfc85bd9f84a5d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0fd45d5_2919e3dd",
@@ -55,6 +97,30 @@
       "writtenOn": "2026-07-07T23:30:20Z",
       "side": 1,
       "message": "**Issue 1: Missing Positive Test Case**\nThe test suite successfully verifies that the vulnerability is rejected (Negative Path), but it lacks a test ensuring that a standard, single-mode authenticated request succeeds (Positive Path).\n\n* **Remediation:** Add a test case like `test_single_fp_mode_auth_accepted` to ensure the `std::popcount` check doesn\u0027t inadvertently cause regressions on normal behavior.\n\n**Issue 2: Verify Two-Step Bypass Mitigation**\n\n* **Remediation:** Once the fix in section #1 is applied, add a test case to the Zephyr suite that intentionally attempts the two-step bypass outlined above to explicitly prove the state machine correctly defends against it.\n\n**Issue 3: Potential Null Pointer Dereference in Test**\nIn `fpsensor_state.cc` (test file):\n\n```cpp\nint rv \u003d ec_cmd_fp_mode_v1(NULL, \u0026params, \u0026response);\n\n```\n\n* **Remediation:** Check how the generated `ec_cmd_fp_mode_v1` wrapper handles a `NULL` `args` pointer. The actual implementation of `fp_command_mode` accesses `args-\u003eversion` and `args-\u003eparams`. Unless the Zephyr mock framework specifically intercepts this and synthesizes an `args` object, passing `NULL` here will likely cause a segmentation fault during execution.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 70
+      },
+      "revId": "4924bf55648f42a2a3843835bbfc85bd9f84a5d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68e425f0_38e3c47d",
+        "filename": "zephyr/test/fingerprint/task/src/fpsensor_state.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-07-08T00:18:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0fd45d5_2919e3dd",
       "range": {
         "startLine": 52,
         "startChar": 0,
