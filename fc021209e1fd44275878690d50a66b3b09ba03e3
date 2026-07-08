@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de29c1cc_14452bb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-08T00:57:39Z",
+      "side": 1,
+      "message": "[Gerrit AI Review] ✅ **LGTM** — All checks pass.\n\n**Review Summary**\n- **Functionality**: The patch correctly implements assertions verifying that `mock_alg_enroll_finish` is called exactly when it should be (and not during mid-enrollment or transient errors) across the `fpsensor_enroll` test cases.\n- **Security**: No security concerns are introduced.\n- **Style**: Code style is consistent, and the added assertions provide helpful contextual failure messages.\n- **Testing**: This patch enhances unit tests directly by checking internal state handling during enrollment sequences.\n\nTAG\u003dagy",
+      "isAi": true,
+      "revId": "fc021209e1fd44275878690d50a66b3b09ba03e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
