@@ -52,6 +52,29 @@
       "parentUuid": "98eafaf0_408e9a23",
       "revId": "b642fc06d0489ffa1ec579a8f177f393321c11b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5801ed09_6f3493af",
+        "filename": "zephyr/test/fingerprint/task/src/fpsensor_enroll.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-08T22:14:02Z",
+      "side": 1,
+      "message": "I think this Gemini feedback makes sense. How about putting it in a separate CL before this one?\n\n---\n\n**2. Incomplete State Reset in `fpsensor_before**`\n\n* **Issue:** In the test setup function `fpsensor_before()`, the patch adds `global_context.templ_valid \u003d 0;` to ensure test isolation. However, `global_context` is a struct containing other state variables (e.g., `templ_dirty`, `template_newly_enrolled`, `sensor_mode`). Selectively clearing only `templ_valid` leaves the context vulnerable to state pollution from previously run tests.\n* **Suggestion:** Replace the single assignment with a complete memory wipe of the struct to guarantee pristine test isolation:\n```cpp\nmemset(\u0026global_context, 0, sizeof(global_context));\n\n```\n\n\n*(Note: Ensure you restore any default initialization states if `global_context` requires them).*",
+      "range": {
+        "startLine": 579,
+        "startChar": 0,
+        "endLine": 580,
+        "endChar": 32
+      },
+      "revId": "b642fc06d0489ffa1ec579a8f177f393321c11b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
