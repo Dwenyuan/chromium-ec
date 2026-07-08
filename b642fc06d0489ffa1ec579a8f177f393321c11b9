@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98eafaf0_408e9a23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-07-08T18:51:54Z",
+      "side": 1,
+      "message": "@tomhughes, I am able to enroll and match with 3 fingers on Karis (buccaneer) when I build the legacy firmware. I verified that I am able to match",
+      "revId": "b642fc06d0489ffa1ec579a8f177f393321c11b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
