@@ -34,6 +34,24 @@
       "message": "@tomhughes@chromium.org\nI am able to enroll up to 3 fingers and match successful on Karis (buccaneer) with an ec-legacy firmware built with this changes",
       "revId": "d052fd71f778b74017bc54a2d78b7b7647514053",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "762f9ca4_83e40ce7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-08T22:33:01Z",
+      "side": 1,
+      "message": "This logic is [only used on new devices](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/platform/ec/common/fpsensor/fpsensor_state.cc;l\u003d252-255;drc\u003d8db7dff90aa377af656b29a2ef7573f1f5219412), so you\u0027ll need to test a non-legacy firmware on a new device.\n\nSimilar to the other CL, can you add any manual testing to the `TEST\u003d` line?",
+      "parentUuid": "ae3da61e_1ca20068",
+      "revId": "d052fd71f778b74017bc54a2d78b7b7647514053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
