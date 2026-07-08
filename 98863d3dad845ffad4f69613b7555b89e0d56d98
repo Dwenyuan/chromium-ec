@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a61c3514_0a5c1f22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-08T00:54:44Z",
+      "side": 1,
+      "message": "[Gerrit AI Review] ✅ **LGTM** — All checks pass. [[trajectory](go/traj/c5185306-be29-4ee6-9a52-7e20b5e44ee4)]\n\n**Review Summary**\n- **Functionality**: The changes correctly add assertions to ensure the expected execution state of `mock_alg_enroll_finish_fake.call_count`, verifying that the session is not prematurely cleared during transient failures and is correctly closed when appropriate. All relevant tests in `fpsensor_enroll.cc` now check this state.\n- **Style**: The added code adheres to standard coding style guidelines and uses the standard testing macros correctly. The comments are clear and accurately describe the intent of the assertions.\n- **Security**: No security issues were introduced by this patch.\n- **Testing**: This patch enhances the existing unit tests by validating the internal state transitions in the mocked fingerprint algorithm.\n\nTAG\u003dagy\nCONV\u003d88686c37-695a-4f0b-a11d-841697e95043",
+      "isAi": true,
+      "revId": "98863d3dad845ffad4f69613b7555b89e0d56d98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
