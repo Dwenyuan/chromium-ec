@@ -36,6 +36,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd4b465c_54531dc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-07-08T00:52:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "32b516fc_13dade50",
+      "revId": "482088db3687415df149e66c86ceefb4eec249de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b981f7e8_adf04598",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-07-08T00:52:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8cfe588_15fa5bb9",
+      "revId": "482088db3687415df149e66c86ceefb4eec249de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc6ed3f2_e32cac15",
@@ -49,6 +85,30 @@
       "writtenOn": "2026-07-07T23:38:20Z",
       "side": 1,
       "message": "Shouldn\u0027t we add the check to all the tests in this file? I think they\u0027re all doing enrollment?",
+      "range": {
+        "startLine": 403,
+        "startChar": 0,
+        "endLine": 403,
+        "endChar": 60
+      },
+      "revId": "482088db3687415df149e66c86ceefb4eec249de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c0b5f68_0937a246",
+        "filename": "zephyr/test/fingerprint/task/src/fpsensor_enroll.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-07-08T00:52:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc6ed3f2_e32cac15",
       "range": {
         "startLine": 403,
         "startChar": 0,
