@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c40b6ff0_c86bc5c0",
+        "filename": "common/fpsensor/fpsensor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-07-09T01:29:21Z",
+      "side": 1,
+      "message": "for 1, this already exists in the [current codebase](\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/platform/ec/common/fpsensor/fpsensor_state.cc;drc\u003dd243b2844332d8efbd583b44deb45480e923effc;l\u003d194) in `validate_fp_mode`\n\n```\n\tif ((mode \u0026 FP_MODE_ENROLL_SESSION) \u0026\u0026\n\t    global_context.templ_valid \u003e\u003d FP_MAX_FINGER_COUNT) {\n\t\tCPRINTS(\"Maximum number of fingers already enrolled: %d\",\n\t\t\tFP_MAX_FINGER_COUNT);\n\t\treturn EC_ERROR_INVAL;\n\t}\n```",
+      "parentUuid": "8335851f_59a40721",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 2
+      },
+      "revId": "b642fc06d0489ffa1ec579a8f177f393321c11b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5801ed09_6f3493af",
         "filename": "zephyr/test/fingerprint/task/src/fpsensor_enroll.cc",
         "patchSetId": 9
