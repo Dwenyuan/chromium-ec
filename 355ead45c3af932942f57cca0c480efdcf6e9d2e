@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4517b007_22f6a338",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-09T01:31:51Z",
+      "side": 1,
+      "message": "[Gerrit AI Review] ✅ **LGTM** — All checks pass. [[trajectory](go/traj/edc69a52-85d2-48c6-b061-69709df6f318)]\n\n**Review Summary**:\n* **Functionality**: The logic correctly identifies the edge case where `templ_valid` reaches maximum capacity and aborts the session, resolving the issue. By explicitly calling `fp_enrollment_finish(nullptr)` and clearing the `FP_MODE_ENROLL_SESSION` flags, the underlying algorithm is properly cleaned up, and the host is correctly notified.\n* **Security**: The patch strengthens the system by strictly preventing out-of-bounds finger templates and ensuring safe aborts of active enrollment sessions when limits are reached.\n* **Style \u0026 Consistency**: The code aligns with the project conventions. The fix is implemented symmetrically to other session teardown logic, effectively utilizing existing patterns.\n* **Testing**: The test coverage is thorough. The newly added test case accurately simulates hitting maximum capacity mid-session and successfully validates the event emission, error code, session state cleanup, and algorithm termination.\n\nTAG\u003dagy\nCONV\u003dedc69a52-85d2-48c6-b061-69709df6f318",
+      "isAi": true,
+      "revId": "355ead45c3af932942f57cca0c480efdcf6e9d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
