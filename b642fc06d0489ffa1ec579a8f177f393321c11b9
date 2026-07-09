@@ -139,6 +139,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b9c974f_90d2261e",
+        "filename": "common/fpsensor/fpsensor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1541085
+      },
+      "writtenOn": "2026-07-09T01:41:48Z",
+      "side": 1,
+      "message": "Safety of `nullptr` in fp_enrollment_finish Verified: An audit of the existing codebase confirms that passing nullptr to fp_enrollment_finish() is a standard, safe design pattern used to terminate or cancel enrollment sessions. Specifically, within fp_task(), when disabling an enrollment session, the system executes:\n\n```\n} else {\n    fp_enrollment_finish(nullptr);\n}\n```\n\nthe definition of the function [fp_enrollment_finish](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/platform/ec/include/fpsensor/fpsensor_alg.h;l\u003d66?q\u003dfp_enrollment_finish\u0026sq\u003d\u0026ss\u003dchromiumos%2Fchromiumos%2Fcodesearch:src%2Fplatform%2Fec%2F#:~:text\u003d65-,66,-67) clearly states\n\n```\n * @param[out] templ template buffer, which can be set to NULL to abort current\n * enrollment process.\n ```",
+      "parentUuid": "c40b6ff0_c86bc5c0",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 2
+      },
+      "revId": "b642fc06d0489ffa1ec579a8f177f393321c11b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5801ed09_6f3493af",
         "filename": "zephyr/test/fingerprint/task/src/fpsensor_enroll.cc",
         "patchSetId": 9
